@@ -1,0 +1,70 @@
+....................s................................................... [ 80%]
+...FF............                                                        [100%]
+=================================== FAILURES ===================================
+_____ test_official_checkpoint_loads_and_matches_manual_contextual_pooling _____
+
+    def test_official_checkpoint_loads_and_matches_manual_contextual_pooling() -> None:
+>       model, provenance = load_public_cbramod(CHECKPOINT)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_revision_public_cbramod.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+checkpoint_path = PosixPath('/root/autodl-tmp/eeg_lejepa/checkpoints/public/cbramod/pretrained_weights.pth')
+expected_channels = 64
+
+    def load_public_cbramod(
+        checkpoint_path: str | Path, *, expected_channels: int = 64
+    ) -> tuple[torch.nn.Module, dict[str, Any]]:
+        """Strictly load and freeze the official checkpoint after verifying its identity."""
+        if expected_channels <= 0:
+            raise ValueError("expected_channels must be positive.")
+        checkpoint = Path(checkpoint_path).resolve()
+        if not checkpoint.is_file():
+>           raise FileNotFoundError(f"CBraMod checkpoint is missing: {checkpoint}")
+E           FileNotFoundError: CBraMod checkpoint is missing: /root/autodl-tmp/eeg_lejepa/checkpoints/public/cbramod/pretrained_weights.pth
+
+src/eeg_slm/models/public_cbramod.py:61: FileNotFoundError
+____________ test_public_cbramod_rejects_wrong_checkpoint_and_input ____________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_public_cbramod_rejects_wr0')
+
+    def test_public_cbramod_rejects_wrong_checkpoint_and_input(tmp_path) -> None:
+        wrong = tmp_path / "wrong.pth"
+        wrong.write_bytes(b"not the official checkpoint")
+        with pytest.raises(ValueError, match="SHA-256 mismatch"):
+            load_public_cbramod(wrong)
+>       model, _ = load_public_cbramod(CHECKPOINT)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_revision_public_cbramod.py:65: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+checkpoint_path = PosixPath('/root/autodl-tmp/eeg_lejepa/checkpoints/public/cbramod/pretrained_weights.pth')
+expected_channels = 64
+
+    def load_public_cbramod(
+        checkpoint_path: str | Path, *, expected_channels: int = 64
+    ) -> tuple[torch.nn.Module, dict[str, Any]]:
+        """Strictly load and freeze the official checkpoint after verifying its identity."""
+        if expected_channels <= 0:
+            raise ValueError("expected_channels must be positive.")
+        checkpoint = Path(checkpoint_path).resolve()
+        if not checkpoint.is_file():
+>           raise FileNotFoundError(f"CBraMod checkpoint is missing: {checkpoint}")
+E           FileNotFoundError: CBraMod checkpoint is missing: /root/autodl-tmp/eeg_lejepa/checkpoints/public/cbramod/pretrained_weights.pth
+
+src/eeg_slm/models/public_cbramod.py:61: FileNotFoundError
+=============================== warnings summary ===============================
+../../miniconda3/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /root/miniconda3/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_revision_public_cbramod.py::test_official_checkpoint_loads_and_matches_manual_contextual_pooling
+FAILED tests/test_revision_public_cbramod.py::test_public_cbramod_rejects_wrong_checkpoint_and_input
+2 failed, 86 passed, 1 skipped, 1 warning in 122.51s (0:02:02)

@@ -1,0 +1,172 @@
+{
+  "status": "passed",
+  "analysis_role": "retrospective_stage_c_paired_effects_figure",
+  "statistical_unit": "subject",
+  "subject_points_per_contrast": 20,
+  "pretraining_seed_means_per_contrast": 3,
+  "n_input_rows": 960,
+  "input_sha256": "550b15dbfee7307185da3725038ae2724ee49e6816663614f93ed3110e885a8d",
+  "analysis_script_sha256": "b470b1b9c75735241e1ff46e49a03560d67d8188444c284329784ac6b812b237",
+  "output_sha256": {
+    "paired_effects.png": "026dad770c91a258d18c0ac53ec035db574f21fee53c300caf3a223dd1ff7692",
+    "paired_effects.pdf": "fee424f944ed97dfaa36968bc3953f02aa5b053a97e2d2c4118c84f496b88050"
+  },
+  "summary": [
+    {
+      "mode": "frozen_probe",
+      "task": "left_right",
+      "contrast": "SIGReg \u2212 random",
+      "n_subjects": 20,
+      "mean_delta_auc": 0.13149423845076022,
+      "sd_delta_auc_across_subjects": 0.07735362960052741,
+      "pretraining_seed_mean_delta_auc": [
+        0.14602123721688942,
+        0.12131571930484979,
+        0.1271457588305415
+      ]
+    },
+    {
+      "mode": "frozen_probe",
+      "task": "left_right",
+      "contrast": "Masked \u2212 random",
+      "n_subjects": 20,
+      "mean_delta_auc": 0.0006086485977790561,
+      "sd_delta_auc_across_subjects": 0.05896664694178153,
+      "pretraining_seed_mean_delta_auc": [
+        0.018067005458309825,
+        -0.005611550285463307,
+        -0.010629509379509353
+      ]
+    },
+    {
+      "mode": "frozen_probe",
+      "task": "left_right",
+      "contrast": "SIGReg \u2212 masked",
+      "n_subjects": 20,
+      "mean_delta_auc": 0.13088558985298118,
+      "sd_delta_auc_across_subjects": 0.09834583765002443,
+      "pretraining_seed_mean_delta_auc": [
+        0.12795423175857962,
+        0.12692726959031303,
+        0.13777526821005082
+      ]
+    },
+    {
+      "mode": "frozen_probe",
+      "task": "rest_vs_activity",
+      "contrast": "SIGReg \u2212 random",
+      "n_subjects": 20,
+      "mean_delta_auc": 0.14678518518518519,
+      "sd_delta_auc_across_subjects": 0.08346511219736832,
+      "pretraining_seed_mean_delta_auc": [
+        0.1495012345679012,
+        0.14177283950617278,
+        0.14908148148148145
+      ]
+    },
+    {
+      "mode": "frozen_probe",
+      "task": "rest_vs_activity",
+      "contrast": "Masked \u2212 random",
+      "n_subjects": 20,
+      "mean_delta_auc": -0.10514074074074076,
+      "sd_delta_auc_across_subjects": 0.09030382037416544,
+      "pretraining_seed_mean_delta_auc": [
+        -0.11284444444444444,
+        -0.0875604938271605,
+        -0.1150172839506173
+      ]
+    },
+    {
+      "mode": "frozen_probe",
+      "task": "rest_vs_activity",
+      "contrast": "SIGReg \u2212 masked",
+      "n_subjects": 20,
+      "mean_delta_auc": 0.2519259259259259,
+      "sd_delta_auc_across_subjects": 0.14254985440510473,
+      "pretraining_seed_mean_delta_auc": [
+        0.26234567901234573,
+        0.2293333333333333,
+        0.26409876543209876
+      ]
+    },
+    {
+      "mode": "fine_tuned",
+      "task": "left_right",
+      "contrast": "SIGReg \u2212 random",
+      "n_subjects": 20,
+      "mean_delta_auc": 0.01709730151759138,
+      "sd_delta_auc_across_subjects": 0.04186910522409302,
+      "pretraining_seed_mean_delta_auc": [
+        0.04092634418721378,
+        -0.0023027898027897786,
+        0.012668350168350145
+      ]
+    },
+    {
+      "mode": "fine_tuned",
+      "task": "left_right",
+      "contrast": "Masked \u2212 random",
+      "n_subjects": 20,
+      "mean_delta_auc": -0.10636532683634134,
+      "sd_delta_auc_across_subjects": 0.08625127822566545,
+      "pretraining_seed_mean_delta_auc": [
+        -0.10923913043478262,
+        -0.10150809335591944,
+        -0.10834875671832192
+      ]
+    },
+    {
+      "mode": "fine_tuned",
+      "task": "left_right",
+      "contrast": "SIGReg \u2212 masked",
+      "n_subjects": 20,
+      "mean_delta_auc": 0.12346262835393267,
+      "sd_delta_auc_across_subjects": 0.09613818362026624,
+      "pretraining_seed_mean_delta_auc": [
+        0.15016547462199636,
+        0.09920530355312966,
+        0.12101710688667207
+      ]
+    },
+    {
+      "mode": "fine_tuned",
+      "task": "rest_vs_activity",
+      "contrast": "SIGReg \u2212 random",
+      "n_subjects": 20,
+      "mean_delta_auc": -0.017834019204389585,
+      "sd_delta_auc_across_subjects": 0.04277646567034417,
+      "pretraining_seed_mean_delta_auc": [
+        -0.01902469135802471,
+        -0.00789711934156379,
+        -0.026580246913580262
+      ]
+    },
+    {
+      "mode": "fine_tuned",
+      "task": "rest_vs_activity",
+      "contrast": "Masked \u2212 random",
+      "n_subjects": 20,
+      "mean_delta_auc": -0.12938683127572018,
+      "sd_delta_auc_across_subjects": 0.06015786817012465,
+      "pretraining_seed_mean_delta_auc": [
+        -0.1304485596707819,
+        -0.12720576131687247,
+        -0.13050617283950616
+      ]
+    },
+    {
+      "mode": "fine_tuned",
+      "task": "rest_vs_activity",
+      "contrast": "SIGReg \u2212 masked",
+      "n_subjects": 20,
+      "mean_delta_auc": 0.11155281207133058,
+      "sd_delta_auc_across_subjects": 0.07409213603101844,
+      "pretraining_seed_mean_delta_auc": [
+        0.11142386831275716,
+        0.1193086419753087,
+        0.10392592592592594
+      ]
+    }
+  ]
+}

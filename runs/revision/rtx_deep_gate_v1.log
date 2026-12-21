@@ -1,0 +1,327 @@
+Loading left_right
+MIDataset: 180 epochs across 4 subjects (class 0=92, class 1=88). X=(180, 64, 
+800), per-subject min/median/max = 45/45/45.
+Loading rest_vs_activity
+MIDataset: 360 epochs across 4 subjects (class 0=180, class 1=180). X=(360, 64, 
+800), per-subject min/median/max = 90/90/90.
+supervised_jepa / left_right
+Deep outer=1 inner=0 complete
+Deep outer=1 inner=1 complete
+Deep outer=1 inner=2 complete
+Deep outer=1 selected_lr=0.001 selected_steps=2 mean_seed_AUC=0.459157
+Committed supervised_jepa/left_right: 1/4 outer folds
+Deep outer=2 inner=0 complete
+Deep outer=2 inner=1 complete
+Deep outer=2 inner=2 complete
+Deep outer=2 selected_lr=0.0001 selected_steps=5 mean_seed_AUC=0.517787
+Committed supervised_jepa/left_right: 2/4 outer folds
+Deep outer=3 inner=0 complete
+Deep outer=3 inner=1 complete
+Deep outer=3 inner=2 complete
+Deep outer=3 selected_lr=0.0005 selected_steps=2 mean_seed_AUC=0.536232
+Committed supervised_jepa/left_right: 3/4 outer folds
+Deep outer=4 inner=0 complete
+Deep outer=4 inner=1 complete
+Deep outer=4 inner=2 complete
+Deep outer=4 selected_lr=0.0005 selected_steps=1 mean_seed_AUC=0.557312
+Committed supervised_jepa/left_right: 4/4 outer folds
+supervised_jepa / rest_vs_activity
+Deep outer=1 inner=0 complete
+Deep outer=1 inner=1 complete
+Deep outer=1 inner=2 complete
+Deep outer=1 selected_lr=0.0005 selected_steps=5 mean_seed_AUC=0.514239
+Committed supervised_jepa/rest_vs_activity: 1/4 outer folds
+Deep outer=2 inner=0 complete
+Deep outer=2 inner=1 complete
+Deep outer=2 inner=2 complete
+Deep outer=2 selected_lr=0.0005 selected_steps=4 mean_seed_AUC=0.617449
+Committed supervised_jepa/rest_vs_activity: 2/4 outer folds
+Deep outer=3 inner=0 complete
+Deep outer=3 inner=1 complete
+Deep outer=3 inner=2 complete
+Deep outer=3 selected_lr=0.001 selected_steps=2 mean_seed_AUC=0.597037
+Committed supervised_jepa/rest_vs_activity: 3/4 outer folds
+Deep outer=4 inner=0 complete
+Deep outer=4 inner=1 complete
+Deep outer=4 inner=2 complete
+Deep outer=4 selected_lr=0.001 selected_steps=5 mean_seed_AUC=0.678848
+Committed supervised_jepa/rest_vs_activity: 4/4 outer folds
+eegnet / left_right
+Deep outer=1 inner=0 complete
+Deep outer=1 inner=1 complete
+Deep outer=1 inner=2 complete
+Deep outer=1 selected_lr=0.001 selected_steps=5 mean_seed_AUC=0.525033
+Committed eegnet/left_right: 1/4 outer folds
+Deep outer=2 inner=0 complete
+Deep outer=2 inner=1 complete
+Deep outer=2 inner=2 complete
+Deep outer=2 selected_lr=0.001 selected_steps=5 mean_seed_AUC=0.526350
+Committed eegnet/left_right: 2/4 outer folds
+Deep outer=3 inner=0 complete
+Deep outer=3 inner=1 complete
+Deep outer=3 inner=2 complete
+Deep outer=3 selected_lr=0.001 selected_steps=5 mean_seed_AUC=0.617260
+Committed eegnet/left_right: 3/4 outer folds
+Deep outer=4 inner=0 complete
+Deep outer=4 inner=1 complete
+Deep outer=4 inner=2 complete
+Deep outer=4 selected_lr=0.001 selected_steps=5 mean_seed_AUC=0.544137
+Committed eegnet/left_right: 4/4 outer folds
+eegnet / rest_vs_activity
+Deep outer=1 inner=0 complete
+Deep outer=1 inner=1 complete
+Deep outer=1 inner=2 complete
+Deep outer=1 selected_lr=0.001 selected_steps=5 mean_seed_AUC=0.520658
+Committed eegnet/rest_vs_activity: 1/4 outer folds
+Deep outer=2 inner=0 complete
+Deep outer=2 inner=1 complete
+Deep outer=2 inner=2 complete
+Deep outer=2 selected_lr=0.001 selected_steps=5 mean_seed_AUC=0.568889
+Committed eegnet/rest_vs_activity: 2/4 outer folds
+Deep outer=3 inner=0 complete
+Deep outer=3 inner=1 complete
+Deep outer=3 inner=2 complete
+Deep outer=3 selected_lr=0.001 selected_steps=5 mean_seed_AUC=0.475885
+Committed eegnet/rest_vs_activity: 3/4 outer folds
+Deep outer=4 inner=0 complete
+Deep outer=4 inner=1 complete
+Deep outer=4 inner=2 complete
+Deep outer=4 selected_lr=0.001 selected_steps=5 mean_seed_AUC=0.448395
+Committed eegnet/rest_vs_activity: 4/4 outer folds
+shallow_convnet / left_right
+Deep outer=1 inner=0 complete
+Deep outer=1 inner=1 complete
+Deep outer=1 inner=2 complete
+Deep outer=1 selected_lr=0.001 selected_steps=2 mean_seed_AUC=0.521739
+Committed shallow_convnet/left_right: 1/4 outer folds
+Deep outer=2 inner=0 complete
+Deep outer=2 inner=1 complete
+Deep outer=2 inner=2 complete
+Deep outer=2 selected_lr=0.001 selected_steps=2 mean_seed_AUC=0.444664
+Committed shallow_convnet/left_right: 2/4 outer folds
+Deep outer=3 inner=0 complete
+Deep outer=3 inner=1 complete
+Deep outer=3 inner=2 complete
+Deep outer=3 selected_lr=0.001 selected_steps=5 mean_seed_AUC=0.582345
+Committed shallow_convnet/left_right: 3/4 outer folds
+Deep outer=4 inner=0 complete
+Deep outer=4 inner=1 complete
+Deep outer=4 inner=2 complete
+Deep outer=4 selected_lr=0.001 selected_steps=2 mean_seed_AUC=0.653491
+Committed shallow_convnet/left_right: 4/4 outer folds
+shallow_convnet / rest_vs_activity
+Deep outer=1 inner=0 complete
+Deep outer=1 inner=1 complete
+Deep outer=1 inner=2 complete
+Deep outer=1 selected_lr=0.001 selected_steps=3 mean_seed_AUC=0.538272
+Committed shallow_convnet/rest_vs_activity: 1/4 outer folds
+Deep outer=2 inner=0 complete
+Deep outer=2 inner=1 complete
+Deep outer=2 inner=2 complete
+Deep outer=2 selected_lr=0.0005 selected_steps=4 mean_seed_AUC=0.660247
+Committed shallow_convnet/rest_vs_activity: 2/4 outer folds
+Deep outer=3 inner=0 complete
+Deep outer=3 inner=1 complete
+Deep outer=3 inner=2 complete
+Deep outer=3 selected_lr=0.001 selected_steps=2 mean_seed_AUC=0.537284
+Committed shallow_convnet/rest_vs_activity: 3/4 outer folds
+Deep outer=4 inner=0 complete
+Deep outer=4 inner=1 complete
+Deep outer=4 inner=2 complete
+Deep outer=4 selected_lr=0.0005 selected_steps=5 mean_seed_AUC=0.626337
+Committed shallow_convnet/rest_vs_activity: 4/4 outer folds
+Saved random initialization evaluation to 
+/root/autodl-tmp/eeg_lejepa/runs/revision/stage_c2_early_cuda_control_s001-004_v
+1
+Loading left_right
+MIDataset: 180 epochs across 4 subjects (class 0=92, class 1=88). X=(180, 64, 
+800), per-subject min/median/max = 45/45/45.
+Loading rest_vs_activity
+MIDataset: 360 epochs across 4 subjects (class 0=180, class 1=180). X=(360, 64, 
+800), per-subject min/median/max = 90/90/90.
+supervised_jepa / left_right
+Deep outer=1 inner=0 complete
+Deep outer=1 inner=1 complete
+Deep outer=1 inner=2 complete
+Deep outer=1 selected_lr=0.001 selected_steps=2 mean_seed_AUC=0.459157
+Committed supervised_jepa/left_right: 1/4 outer folds
+Deep outer=2 inner=0 complete
+Deep outer=2 inner=1 complete
+Deep outer=2 inner=2 complete
+Deep outer=2 selected_lr=0.0001 selected_steps=5 mean_seed_AUC=0.517787
+Loading left_right
+MIDataset: 180 epochs across 4 subjects (class 0=92, class 1=88). X=(180, 64, 
+800), per-subject min/median/max = 45/45/45.
+Loading rest_vs_activity
+MIDataset: 360 epochs across 4 subjects (class 0=180, class 1=180). X=(360, 64, 
+800), per-subject min/median/max = 90/90/90.
+supervised_jepa / left_right
+Restored 2/4 complete outer folds for supervised_jepa/left_right
+Deep outer=1 restored from checkpoint
+Deep outer=2 restored from checkpoint
+Deep outer=3 inner=0 complete
+Deep outer=3 inner=1 complete
+Deep outer=3 inner=2 complete
+Deep outer=3 selected_lr=0.0005 selected_steps=2 mean_seed_AUC=0.536232
+Committed supervised_jepa/left_right: 3/4 outer folds
+Deep outer=4 inner=0 complete
+Deep outer=4 inner=1 complete
+Deep outer=4 inner=2 complete
+Deep outer=4 selected_lr=0.0005 selected_steps=1 mean_seed_AUC=0.557312
+Committed supervised_jepa/left_right: 4/4 outer folds
+supervised_jepa / rest_vs_activity
+Deep outer=1 inner=0 complete
+Deep outer=1 inner=1 complete
+Deep outer=1 inner=2 complete
+Deep outer=1 selected_lr=0.0005 selected_steps=5 mean_seed_AUC=0.514239
+Committed supervised_jepa/rest_vs_activity: 1/4 outer folds
+Deep outer=2 inner=0 complete
+Deep outer=2 inner=1 complete
+Deep outer=2 inner=2 complete
+Deep outer=2 selected_lr=0.0005 selected_steps=4 mean_seed_AUC=0.617449
+Committed supervised_jepa/rest_vs_activity: 2/4 outer folds
+Deep outer=3 inner=0 complete
+Deep outer=3 inner=1 complete
+Deep outer=3 inner=2 complete
+Deep outer=3 selected_lr=0.001 selected_steps=2 mean_seed_AUC=0.597037
+Committed supervised_jepa/rest_vs_activity: 3/4 outer folds
+Deep outer=4 inner=0 complete
+Deep outer=4 inner=1 complete
+Deep outer=4 inner=2 complete
+Deep outer=4 selected_lr=0.001 selected_steps=5 mean_seed_AUC=0.678848
+Committed supervised_jepa/rest_vs_activity: 4/4 outer folds
+eegnet / left_right
+Deep outer=1 inner=0 complete
+Deep outer=1 inner=1 complete
+Deep outer=1 inner=2 complete
+Deep outer=1 selected_lr=0.001 selected_steps=5 mean_seed_AUC=0.525033
+Committed eegnet/left_right: 1/4 outer folds
+Deep outer=2 inner=0 complete
+Deep outer=2 inner=1 complete
+Deep outer=2 inner=2 complete
+Deep outer=2 selected_lr=0.001 selected_steps=5 mean_seed_AUC=0.526350
+Committed eegnet/left_right: 2/4 outer folds
+Deep outer=3 inner=0 complete
+Deep outer=3 inner=1 complete
+Deep outer=3 inner=2 complete
+Deep outer=3 selected_lr=0.001 selected_steps=5 mean_seed_AUC=0.617260
+Committed eegnet/left_right: 3/4 outer folds
+Deep outer=4 inner=0 complete
+Deep outer=4 inner=1 complete
+Deep outer=4 inner=2 complete
+Deep outer=4 selected_lr=0.001 selected_steps=5 mean_seed_AUC=0.544137
+Committed eegnet/left_right: 4/4 outer folds
+eegnet / rest_vs_activity
+Deep outer=1 inner=0 complete
+Deep outer=1 inner=1 complete
+Deep outer=1 inner=2 complete
+Deep outer=1 selected_lr=0.001 selected_steps=5 mean_seed_AUC=0.520823
+Committed eegnet/rest_vs_activity: 1/4 outer folds
+Deep outer=2 inner=0 complete
+Deep outer=2 inner=1 complete
+Deep outer=2 inner=2 complete
+Deep outer=2 selected_lr=0.001 selected_steps=5 mean_seed_AUC=0.568889
+Committed eegnet/rest_vs_activity: 2/4 outer folds
+Deep outer=3 inner=0 complete
+Deep outer=3 inner=1 complete
+Deep outer=3 inner=2 complete
+Deep outer=3 selected_lr=0.001 selected_steps=5 mean_seed_AUC=0.475885
+Committed eegnet/rest_vs_activity: 3/4 outer folds
+Deep outer=4 inner=0 complete
+Deep outer=4 inner=1 complete
+Deep outer=4 inner=2 complete
+Deep outer=4 selected_lr=0.001 selected_steps=5 mean_seed_AUC=0.448395
+Committed eegnet/rest_vs_activity: 4/4 outer folds
+shallow_convnet / left_right
+Deep outer=1 inner=0 complete
+Deep outer=1 inner=1 complete
+Deep outer=1 inner=2 complete
+Deep outer=1 selected_lr=0.001 selected_steps=2 mean_seed_AUC=0.521739
+Committed shallow_convnet/left_right: 1/4 outer folds
+Deep outer=2 inner=0 complete
+Deep outer=2 inner=1 complete
+Deep outer=2 inner=2 complete
+Deep outer=2 selected_lr=0.001 selected_steps=2 mean_seed_AUC=0.444664
+Committed shallow_convnet/left_right: 2/4 outer folds
+Deep outer=3 inner=0 complete
+Deep outer=3 inner=1 complete
+Deep outer=3 inner=2 complete
+Deep outer=3 selected_lr=0.001 selected_steps=5 mean_seed_AUC=0.582345
+Committed shallow_convnet/left_right: 3/4 outer folds
+Deep outer=4 inner=0 complete
+Deep outer=4 inner=1 complete
+Deep outer=4 inner=2 complete
+Deep outer=4 selected_lr=0.001 selected_steps=2 mean_seed_AUC=0.653491
+Committed shallow_convnet/left_right: 4/4 outer folds
+shallow_convnet / rest_vs_activity
+Deep outer=1 inner=0 complete
+Deep outer=1 inner=1 complete
+Deep outer=1 inner=2 complete
+Deep outer=1 selected_lr=0.001 selected_steps=3 mean_seed_AUC=0.538272
+Committed shallow_convnet/rest_vs_activity: 1/4 outer folds
+Deep outer=2 inner=0 complete
+Deep outer=2 inner=1 complete
+Deep outer=2 inner=2 complete
+Deep outer=2 selected_lr=0.0005 selected_steps=4 mean_seed_AUC=0.660247
+Committed shallow_convnet/rest_vs_activity: 2/4 outer folds
+Deep outer=3 inner=0 complete
+Deep outer=3 inner=1 complete
+Deep outer=3 inner=2 complete
+Deep outer=3 selected_lr=0.001 selected_steps=2 mean_seed_AUC=0.537284
+Committed shallow_convnet/rest_vs_activity: 3/4 outer folds
+Deep outer=4 inner=0 complete
+Deep outer=4 inner=1 complete
+Deep outer=4 inner=2 complete
+Deep outer=4 selected_lr=0.0005 selected_steps=5 mean_seed_AUC=0.626337
+Committed shallow_convnet/rest_vs_activity: 4/4 outer folds
+Saved random initialization evaluation to 
+/root/autodl-tmp/eeg_lejepa/runs/revision/stage_c2_early_cuda_resumed_s001-004_v
+1
+{
+  "status": "failed",
+  "control": "/root/autodl-tmp/eeg_lejepa/runs/revision/stage_c2_early_cuda_control_s001-004_v1",
+  "resumed": "/root/autodl-tmp/eeg_lejepa/runs/revision/stage_c2_early_cuda_resumed_s001-004_v1",
+  "committed_before_interrupt": 2,
+  "interrupted_status": "interrupted",
+  "completion_statuses": {
+    "control": "complete",
+    "resumed": "complete"
+  },
+  "artifacts": {
+    "outer_folds.csv": {
+      "control_sha256": "c6a76243cc9761855ca7b7d58577322bf6f3ef68fc3a2ed35318b2b17bddc559",
+      "resumed_sha256": "b7ce830bd5403cc6b023fb9e99c32ae10110c93cd0d34e4f42c0e5bda9dae9d0",
+      "byte_identical": false
+    },
+    "inner_scores.csv": {
+      "control_sha256": "5d3266f685ee6f272087604fdb1685075ea927f0a0fb03b9e808acfef52479cf",
+      "resumed_sha256": "5d3266f685ee6f272087604fdb1685075ea927f0a0fb03b9e808acfef52479cf",
+      "byte_identical": true
+    },
+    "inner_training_runs.csv": {
+      "control_sha256": "225f60b259da37357b31c7378e18943191d1a4a466e9ef49f05da17a1d22ff33",
+      "resumed_sha256": "a9c1171ed01c018240a966f094e557499e9504afe8ffe52c0926dec4ad7503ba",
+      "byte_identical": false
+    },
+    "predictions.csv": {
+      "control_sha256": "f71e5e8cf951d2a14f8544fe402f36164fe99738efc47cc02f26412068e346ad",
+      "resumed_sha256": "fca6ae36fd26b52b8037e527c6fb679225f7c320cbdfc7b69c400decc61eddb4",
+      "byte_identical": false
+    },
+    "summary.csv": {
+      "control_sha256": "dc284f4a814ee0da75ccdd33759b021219f3ec20325e0415b4110e32d834ab5b",
+      "resumed_sha256": "b13240b21f956240a36bec555536de9aa33c73783db822417dcf29242abd438f",
+      "byte_identical": false
+    },
+    "inner_fold_assignments.json": {
+      "control_sha256": "d80122313bda281067678326f2fddefbbf8ba896ecf59ef4ec55eb5cfbc22b2b",
+      "resumed_sha256": "d80122313bda281067678326f2fddefbbf8ba896ecf59ef4ec55eb5cfbc22b2b",
+      "byte_identical": true
+    },
+    "inner_validation_history.csv": {
+      "control_sha256": "660c8ce18efa94af75497edfe898192dfc223ad1166fcb6fed3557782b40ca9f",
+      "resumed_sha256": "80611123e85e368bae8a3355fd65a10a9441595caab4e246cb906aa341a7757f",
+      "byte_identical": false
+    }
+  }
+}

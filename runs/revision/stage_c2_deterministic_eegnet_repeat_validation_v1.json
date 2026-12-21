@@ -1,0 +1,43 @@
+{
+  "status": "passed",
+  "scope": "Two independent uninterrupted smoke runs; scientific scores excluded",
+  "deterministic_algorithms": true,
+  "cublas_workspace_config": ":4096:8",
+  "artifacts": {
+    "outer_folds.csv": {
+      "control_sha256": "a49d53992e121791ff4ec2f69df4dcb5c2bbf1a75aec837b18bdd09f51f78d9c",
+      "repeat_sha256": "a49d53992e121791ff4ec2f69df4dcb5c2bbf1a75aec837b18bdd09f51f78d9c",
+      "byte_identical": true
+    },
+    "inner_scores.csv": {
+      "control_sha256": "8e3c6b5a7e9f6614b791624c83bd3ccc71a00818b72a6c856928ce171584cb8d",
+      "repeat_sha256": "8e3c6b5a7e9f6614b791624c83bd3ccc71a00818b72a6c856928ce171584cb8d",
+      "byte_identical": true
+    },
+    "inner_training_runs.csv": {
+      "control_sha256": "10495328353331fde540256e51aa3bdcc9496646a16e20baed38114e83d2a0eb",
+      "repeat_sha256": "10495328353331fde540256e51aa3bdcc9496646a16e20baed38114e83d2a0eb",
+      "byte_identical": true
+    },
+    "predictions.csv": {
+      "control_sha256": "4c216d0e24d50dd5097eca8245427fea1082d70964bf90020d989765304669e4",
+      "repeat_sha256": "4c216d0e24d50dd5097eca8245427fea1082d70964bf90020d989765304669e4",
+      "byte_identical": true
+    },
+    "summary.csv": {
+      "control_sha256": "ed3bf48f0fb5d007352683f828788985e24bef8f2421883de50a8e0db4389bea",
+      "repeat_sha256": "ed3bf48f0fb5d007352683f828788985e24bef8f2421883de50a8e0db4389bea",
+      "byte_identical": true
+    },
+    "inner_fold_assignments.json": {
+      "control_sha256": "d80122313bda281067678326f2fddefbbf8ba896ecf59ef4ec55eb5cfbc22b2b",
+      "repeat_sha256": "d80122313bda281067678326f2fddefbbf8ba896ecf59ef4ec55eb5cfbc22b2b",
+      "byte_identical": true
+    },
+    "inner_validation_history.csv": {
+      "control_sha256": "fe67b84dc66d79073d57ad67cba388f151e8b0d678d837012492df83f56406d6",
+      "repeat_sha256": "fe67b84dc66d79073d57ad67cba388f151e8b0d678d837012492df83f56406d6",
+      "byte_identical": true
+    }
+  }
+}

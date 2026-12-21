@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "analysis_role": "retrospective_stage_c_hierarchical_analysis",
+  "statistical_unit": "subject",
+  "pretraining_seed_policy": "Three same-host seeds per objective; historical seed-42 checkpoint is separate",
+  "random_seed_policy": "Random-encoder and downstream final seeds are controls/optimization variability, not pretraining replications",
+  "inference_policy": "Descriptive only; no p-values, confirmatory claims, or post-result protocol selection",
+  "n_per_seed_effect_rows": 480,
+  "n_hierarchical_effect_subject_rows": 160,
+  "n_objective_contrast_seed_rows": 240,
+  "n_figure_rows": 960,
+  "c5_scope": "Full BCI-IV-2a compliance gate not completed; acknowledged scope reduction",
+  "input_sha256": {
+    "/Users/billion/Downloads/EEG_LeJEPA/original_eeg_lejepa/runs/revision/stage_c2_deep_analysis_local_v1/validation.json": "85132c9c687f9339c0b49277170c60aac00b293fb1c2c83e2eb323c0aa60dda1",
+    "/Users/billion/Downloads/EEG_LeJEPA/original_eeg_lejepa/runs/revision/stage_c2_deep_analysis_local_v1/paired_initialization_subjects.csv": "579c30db83307317a7c3b11774ffaea095669b383f4f9ce3904f228595cffb6f",
+    "/Users/billion/Downloads/EEG_LeJEPA/original_eeg_lejepa/runs/revision/stage_c_probe_analysis_local_v2/validation.json": "c2861d6a08ebe30c65822f1356e3acdc99be152601dae8bf2737c0e01c58e933",
+    "/Users/billion/Downloads/EEG_LeJEPA/original_eeg_lejepa/runs/revision/stage_c_probe_analysis_local_v2/subject_metrics.csv": "0f3668e6323c356f19413e4b32c9bf8e3841e5db2cf92bf503da846e6762e16a",
+    "/Users/billion/Downloads/EEG_LeJEPA/original_eeg_lejepa/runs/revision/stage_c_pretraining_audit_local_v1/validation.json": "f163a55fe4460d58e80acb767bd0e4d32e67c0f607c0c09b90d136962029db25",
+    "/Users/billion/Downloads/EEG_LeJEPA/original_eeg_lejepa/runs/revision/stage_c_pretraining_audit_local_v1/pretraining_summary.csv": "1da8f88ce083137de7b4573b9343a82360772f9cc630f10d3252137abbb0a26e",
+    "/Users/billion/Downloads/EEG_LeJEPA/original_eeg_lejepa/runs/revision/stage_c4_cbramod_s001-020_v1_analysis/validation.json": "864e2a18b20d887ab31aeba7dddd1079977b7b51c093baa4a22e3816e16a4a71",
+    "/Users/billion/Downloads/EEG_LeJEPA/original_eeg_lejepa/runs/revision/stage_c4_cbramod_s001-020_v1/metadata.json": "e92efd121d35dbe2347159cabb99c54bf9805bced5ed8beaa54a367104202bf1",
+    "/Users/billion/Downloads/EEG_LeJEPA/original_eeg_lejepa/runs/revision/stage_c4_cbramod_s001-020_v1/outer_folds.csv": "39935b4c0040347bd04f076e7f9348f60d99d71992c18a214e8be039066f8d5a"
+  },
+  "analysis_script_sha256": "20c9b757678ee117ca8abe9ce18507fceed94f8aa58265507a7f543af2fe919f"
+}

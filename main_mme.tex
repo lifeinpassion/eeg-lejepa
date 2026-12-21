@@ -42,7 +42,7 @@
 \begin{document}
 
 % -------- Title block (Extrica: full names, affiliations, all emails, corresponding author identified) --------
-\title{\bfseries Edge-Deployable EEG Foundation Models: Scaling Laws and Cross-Dataset Transfer for Compact SIGReg-Pretrained Encoders}
+\title{\bfseries Compact SIGReg-Pretrained EEG Encoders: A Retrospective Cross-Subject Study of Linear Probing and Fine-Tuning}
 \author{%
   Ping Liang$^{1}$, Anton Louise P. De Ocampo$^{1,*}$\\[6pt]
   \normalsize $^{1}$Department of Electronics Engineering, Batangas State
@@ -58,7 +58,7 @@
 \input{sections/abstract.tex}
 
 \vspace{4pt}
-\noindent\textbf{Keywords:} EEG; brain--computer interface; self-supervised learning; joint-embedding predictive architecture; mathematical models in engineering; edge deployment; motor imagery; scaling laws.
+\noindent\textbf{Keywords:} EEG; brain--computer interface; self-supervised learning; joint-embedding predictive architecture; SIGReg; cross-subject evaluation; motor imagery; nested validation.
 
 % -------- Body sections (shared with main.tex / main_bspc.tex / main_jsps.tex) --------
 \input{sections/introduction.tex}
@@ -74,8 +74,7 @@
 This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
 
 \section*{Data availability}
-All datasets used in this study are publicly available: the PhysioNet EEG Motor Movement/Imagery Database (EEGMMIDB) and the BCI Competition~IV Dataset~2a. Code, configurations, trained checkpoints, and per-fold outputs
-are released at \url{https://github.com/lifeinpassion/eeg-lejepa}.
+The PhysioNet EEG Motor Movement/Imagery Database (EEGMMIDB) is publicly available. Code, configurations, evaluated checkpoints, and per-fold outputs are released at \url{https://github.com/lifeinpassion/eeg-lejepa}.
 
 \section*{Author contributions}
 \textbf{Ping Liang:} Software, Investigation, Formal Analysis, Data Curation, Visualization, Writing -- Original Draft Preparation. \textbf{Anton Louise P.
@@ -86,14 +85,14 @@ agreed to the published version of the manuscript.
 The authors declare no conflicts of interest.
 
 \section*{Ethics statement}
-The research adhered to all applicable laws and ethics standards. This study used only publicly available, de-identified datasets (the PhysioNet EEG Motor Movement/Imagery Database and the BCI Competition~IV Dataset~2a); no new data were collected from human participants, and therefore no ethics committee approval or informed consent was required.
+The research adhered to all applicable laws and ethics standards. This study used only the publicly available, de-identified PhysioNet EEG Motor Movement/Imagery Database; no new data were collected from human participants, and therefore no ethics committee approval or informed consent was required.
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
 
 \section*{Biographies}
 \noindent
-\begin{tabular}{@{}p{2.8cm} p{\dimexpr\textwidth-3.0cm\relax}@{}}
+\begin{tabular}{@{}p{2.8cm}@{\hspace{0.2cm}}p{\dimexpr\textwidth-3.0cm\relax}@{}}
   \IfFileExists{bio_liang.jpg}%
     {\includegraphics[width=2.5cm]{bio_liang.jpg}}%
     {\fbox{\parbox[c][3.2cm][c]{2.3cm}{\centering\small photo}}}

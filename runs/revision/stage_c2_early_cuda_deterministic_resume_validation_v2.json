@@ -1,0 +1,51 @@
+{
+  "status": "passed",
+  "control": "/root/autodl-tmp/eeg_lejepa/runs/revision/stage_c2_early_cuda_deterministic_control_s001-004_v2",
+  "resumed": "/root/autodl-tmp/eeg_lejepa/runs/revision/stage_c2_early_cuda_deterministic_resumed_s001-004_v2",
+  "scope": "All-architecture smoke/resume validation; scientific scores excluded",
+  "committed_before_interrupt": 2,
+  "interrupted_status": "interrupted",
+  "completion_statuses": {
+    "control": "complete",
+    "resumed": "complete"
+  },
+  "deterministic_algorithms": true,
+  "cublas_workspace_config": ":4096:8",
+  "artifacts": {
+    "outer_folds.csv": {
+      "control_sha256": "4f9bb9ff4c38173b94849379a4cf72e335e847727129f27db3dd7aba38405c1c",
+      "resumed_sha256": "4f9bb9ff4c38173b94849379a4cf72e335e847727129f27db3dd7aba38405c1c",
+      "byte_identical": true
+    },
+    "inner_scores.csv": {
+      "control_sha256": "5d3266f685ee6f272087604fdb1685075ea927f0a0fb03b9e808acfef52479cf",
+      "resumed_sha256": "5d3266f685ee6f272087604fdb1685075ea927f0a0fb03b9e808acfef52479cf",
+      "byte_identical": true
+    },
+    "inner_training_runs.csv": {
+      "control_sha256": "77cfe6b280bf1004ec31699223ff018a64954a4e7b8d295daecb1dc3f83610fc",
+      "resumed_sha256": "77cfe6b280bf1004ec31699223ff018a64954a4e7b8d295daecb1dc3f83610fc",
+      "byte_identical": true
+    },
+    "predictions.csv": {
+      "control_sha256": "ea962a4b4564349ac367fd85ef9f145a7634c9feddc223a4ccd8a3a6aa770979",
+      "resumed_sha256": "ea962a4b4564349ac367fd85ef9f145a7634c9feddc223a4ccd8a3a6aa770979",
+      "byte_identical": true
+    },
+    "summary.csv": {
+      "control_sha256": "3921e6514f9da9a6d10e884de0ac810d58a2ed4508692fbca8869909aac47fe2",
+      "resumed_sha256": "3921e6514f9da9a6d10e884de0ac810d58a2ed4508692fbca8869909aac47fe2",
+      "byte_identical": true
+    },
+    "inner_fold_assignments.json": {
+      "control_sha256": "d80122313bda281067678326f2fddefbbf8ba896ecf59ef4ec55eb5cfbc22b2b",
+      "resumed_sha256": "d80122313bda281067678326f2fddefbbf8ba896ecf59ef4ec55eb5cfbc22b2b",
+      "byte_identical": true
+    },
+    "inner_validation_history.csv": {
+      "control_sha256": "a79bf32cfb1c60f0b6e3fe317075fe065e3bdd8acbcb86f8080632cc90517fae",
+      "resumed_sha256": "a79bf32cfb1c60f0b6e3fe317075fe065e3bdd8acbcb86f8080632cc90517fae",
+      "byte_identical": true
+    }
+  }
+}

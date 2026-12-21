@@ -1,0 +1,61 @@
+paths:
+  data_root: data/raw
+
+protocol:
+  subjects: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+  tasks: [left_right, rest_vs_activity]
+  architectures: [supervised_jepa, eegnet, shallow_convnet]
+  inner_splits: 3
+  split_seed: 20261219
+  selection_metric: auc
+  rest_balance_seed: 42
+  inner_seed: 3001
+  final_seeds: [3001, 3002, 3003]
+
+preprocessing:
+  bandpass_low_hz: 1.0
+  bandpass_high_hz: 70.0
+  notch_hz: 60.0
+  reference: average
+  resample_hz: 200
+  epoch_length_s: 4.0
+  epoch_overlap_s: 0.0
+  to_microvolts: true
+  zscore: true
+
+training:
+  max_steps: 300
+  batch_size: 64
+  eval_batch_size: 128
+  learning_rates: [0.0001, 0.0005, 0.001]
+  weight_decay: 0.01
+  adam_betas: [0.9, 0.999]
+  warmup_steps: 30
+  grad_clip: 1.0
+  early_stopping: true
+  eval_every: 10
+  patience: 5
+  min_steps: 50
+
+architectures:
+  supervised_jepa:
+    dropout: 0.0
+  eegnet:
+    temporal_filters: 8
+    depth: 2
+    separable_filters: 16
+    temporal_kernel: 51
+    separable_kernel: 13
+    pool_1: 4
+    pool_2: 8
+    dropout: 0.5
+    max_norm: 1.0
+  shallow_convnet:
+    temporal_filters: 40
+    spatial_filters: 40
+    temporal_kernel: 20
+    pool_length: 60
+    pool_stride: 12
+    dropout: 0.5
+    max_norm: 2.0
+    log_epsilon: 0.000001

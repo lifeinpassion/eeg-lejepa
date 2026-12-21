@@ -4,186 +4,74 @@
 \subsection{Architecture}
 \label{sec:method:arch}
 
-EEG-LeJEPA is a Joint-Embedding Predictive Architecture composed of three
-components (\cref{fig:architecture}): a per-patch encoder, a causal
-Transformer predictor, and a distribution-matching regularizer (SIGReg). The
-total parameter count is 2.86\,M, of which 1.08\,M live in the encoder and
-1.78\,M in the predictor.
+EEG-LeJEPA contains a per-patch encoder, a causal Transformer predictor, and a SIGReg regularizer (\cref{fig:architecture}). Their parameter counts are 1.08 million, 1.78 million, and zero, respectively, giving 2.86 million parameters during pretraining. Only the 1.08-million-parameter encoder is retained for the frozen probe or used to initialize the end-to-end classifier.
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=\textwidth]{runs/architecture.png}
-  \caption{EEG-LeJEPA architecture. A 4-second EEG window is patchified by
-  a Conv1d tokenizer (kernel\,=\,stride\,=\,40 samples; 200\,ms at 200\,Hz)
-  into 20 tokens of 192 dimensions, plus a sinusoidal positional embedding.
-  A per-patch MLP encoder---deliberately containing no cross-patch
-  mixing---produces patch embeddings $z$, finalised with BatchNorm1d (not
-  LayerNorm; required to preserve the per-sample magnitude variation that
-  SIGReg matches). The same $z$ then feeds two heads: a 4-layer causal
-  Transformer predictor that regresses position $t$ onto position $t{+}1$
-  (prediction loss), and SIGReg, which matches the flattened embedding
-  distribution to an isotropic Gaussian by drawing $M$ random unit vectors
-  on $S^{d-1}$ (Cram\'er--Wold) and scoring each one-dimensional projection
-  with the Cram\'er--von Mises statistic. A single encoder feeds both
-  heads---no EMA, stop-gradient, or teacher--student split.}
+  \includegraphics[width=\textwidth]{drawio/architecture_revised.png}
+  \caption{EEG-LeJEPA pretraining architecture. A four-second, 64-channel window is divided into 20 non-overlapping patches. A convolutional tokenizer and per-patch residual MLP produce 192-dimensional embeddings without cross-patch mixing. During pretraining only, a causal Transformer predicts the next embedding and SIGReg regularizes the embedding distribution. Downstream evaluation uses mean-pooled encoder embeddings or fine-tunes the encoder with a new linear classification head.}
   \label{fig:architecture}
 \end{figure*}
 
-\paragraph{Patch tokenizer.}
-Each 4\,s EEG window at 200\,Hz is a tensor of shape
-$x \in \mathbb{R}^{C \times T}$ with $C{=}64$ channels and $T{=}800$ samples. A
-1-D convolution with kernel and stride both equal to the patch size
-$p{=}40$ samples (200\,ms) jointly mixes channels and time within each patch,
-yielding a sequence of $T/p{=}20$ patch tokens, each of dimension $d{=}192$.
-A sinusoidal positional embedding is added to the token sequence.
+\paragraph{Patch tokenizer and encoder.}
+A window is denoted $x\in\mathbb{R}^{C\times S}$, where $C=64$ is the channel count and $S=800$ is the number of temporal samples at 200 Hz. A one-dimensional convolution with kernel and stride $p=40$ samples jointly mixes channels within each 200-ms patch, producing $K=S/p=20$ tokens of dimension $d=192$. Sinusoidal position embeddings are added. A two-layer per-patch MLP stack uses internal layer normalization, GELU activations, no dropout, and one residual connection around the stack. The final encoder projection uses BatchNorm1d across the flattened window--token dimension. No operation after tokenization mixes different patch positions. BatchNorm is an architectural choice here; we did not ablate it against LayerNorm and make no claim that the choice is independently validated.
 
-\paragraph{Per-patch encoder.}
-Each token then passes through a two-layer per-patch MLP with GELU
-activations, layer-normalized at the input of each MLP layer for stability.
-The crucial design constraint is that the encoder \emph{must not} mix
-information across patches: if it did, the encoder embedding $z_t$ would
-leak information about $z_{t+1}$ and the LeJEPA next-token prediction
-objective would degenerate into a trivial identity. We enforce this by
-using only \texttt{nn.Linear} and pointwise nonlinearities in the
-post-tokenizer encoder layers; there is no self-attention in the encoder.
-
-\paragraph{Final encoder normalization: BatchNorm, not LayerNorm.}
-The encoder closes with a BatchNorm1d projector. This choice is load-bearing
-for SIGReg. LayerNorm forces per-sample unit norm, which fixes each
-embedding's L2-magnitude to a constant and destroys the distribution-matching
-signal that SIGReg requires; BatchNorm preserves per-sample magnitude
-variation across the batch while keeping the per-coordinate statistics
-well-conditioned~\cite[App.~A]{lewm2026}.
-
-\paragraph{Causal Transformer predictor.}
-The predictor consumes the encoder's token sequence and predicts the
-next-step embedding. It is a 4-layer causal Transformer with embedding
-dimension 192, four attention heads, MLP ratio 4, and dropout 0.1. Position
-$t$ of its output is trained to match the encoder's embedding at position
-$t{+}1$ under mean-squared error:
+\paragraph{Causal predictor.}
+The pretraining predictor is a four-layer causal Transformer with embedding dimension 192, four attention heads, MLP ratio four, and dropout 0.1. Its output at position $k$ is trained to predict the encoder embedding at $k+1$. For $N$ windows and $K$ tokens, the implemented mean-squared error is
 \begin{equation}
-  L_\text{pred} = \frac{1}{N(T-1)}\sum_{i,t}
-    \|\text{predictor}(z_i)_t - z_{i,t+1}\|_2^2,
+  L_{\mathrm{pred}}=\frac{1}{N(K-1)d}
+  \sum_{i=1}^{N}\sum_{k=1}^{K-1}
+  \left\|g(z_i)_k-z_{i,k+1}\right\|_2^2,
   \label{eq:lpred}
 \end{equation}
-where $z_i \in \mathbb{R}^{T \times d}$ is the encoder output for sample $i$.
-The predictor closes with the same BatchNorm1d normalization as the encoder.
-Per LeJEPA~\cite{lejepa2025} and LeWorldModel~\cite{lewm2026}, there is
-\emph{no} stop-gradient, \emph{no} EMA target encoder, and \emph{no}
-teacher--student split: the same encoder produces both inputs and targets
-for the prediction loss, and SIGReg alone prevents the trivial-solution
-collapse that this would otherwise cause.
+where $z_i\in\mathbb{R}^{K\times d}$ and $g$ is the predictor. The same encoder produces inputs and targets, without an exponential-moving-average teacher or stop-gradient branch. The predictor is discarded after pretraining.
 
 \subsection{SIGReg objective}
 \label{sec:method:sigreg}
 
-The training loss is
+The total pretraining loss is
 \begin{equation}
-  L = L_\text{pred} + \lambda \cdot L_\text{SIGReg},
+  L=L_{\mathrm{pred}}+\lambda L_{\mathrm{SIGReg}}.
   \label{eq:ltotal}
 \end{equation}
-where $L_\text{SIGReg}$ is the Sketched Isotropic Gaussian Regularizer
-of~\cite{lejepa2025}. Given the flattened embedding matrix
-$Z \in \mathbb{R}^{NT \times d}$, we sample $M$ unit vectors
-$u^{(m)} \sim \mathcal{U}(S^{d-1})$ uniformly on the unit sphere and apply a
-univariate Gaussianity test $T(\cdot)$ to each one-dimensional projection
-$Z u^{(m)} \in \mathbb{R}^{NT}$:
+For embeddings $Z\in\mathbb{R}^{n\times d}$, with $n=NK$ in a pretraining batch, SIGReg draws $M$ unit vectors $u^{(m)}\sim\mathcal{U}(S^{d-1})$ independently at every optimization step and averages a univariate Gaussianity discrepancy over the projections:
 \begin{equation}
-  L_\text{SIGReg}(Z) = \frac{1}{M}\sum_{m=1}^{M} T\bigl(Z u^{(m)}\bigr).
+  L_{\mathrm{SIGReg}}(Z)=\frac{1}{M}\sum_{m=1}^{M}
+  \mathcal{W}\!\left(Zu^{(m)}\right).
   \label{eq:sigreg}
 \end{equation}
-By the Cram\'er--Wold theorem~\cite{cramerwold1936}, the joint distribution
-of $Z$ is standard normal if and only if every one-dimensional projection
-is standard normal, so driving $L_\text{SIGReg}$ to zero is equivalent to
-enforcing joint isotropic Gaussianity. We re-sample the unit vectors at
-every training step so the regularizer's stochasticity does not bias the
-encoder toward any particular fixed sketch.
+The Cram\'er--Wold theorem concerns all directions and population distributions~\cite{cramerwold1936}. A finite set of resampled directions is therefore a stochastic sketch, not an exact equivalence at finite $M$. Tokens within a window can also be dependent, so we use the statistic as a differentiable regularizer rather than as a calibrated independent-sample hypothesis test.
 
-\paragraph{Univariate test: Cram\'er--von Mises vs.\ Epps--Pulley.}
-LeJEPA recommends the Epps--Pulley characteristic-function statistic for
-$T(\cdot)$. We instead use the Cram\'er--von Mises (CvM) statistic, which
-has a closed-form expression for samples sorted in ascending order
-$x_{(1)} \le \dots \le x_{(n)}$:
+Our implementation uses the unscaled Cram\'er--von Mises statistic. For sorted projected values $\xi_{(1)}\leq\cdots\leq\xi_{(n)}$ and standard normal distribution function $F$,
 \begin{equation}
-  W^2 = \frac{1}{12n}
-        + \sum_{i=1}^{n}\!\left[\,F(x_{(i)}) - \frac{2i-1}{2n}\right]^2,
+  W^2=\frac{1}{12n}+\sum_{j=1}^{n}
+  \left[F\!\left(\xi_{(j)}\right)-\frac{2j-1}{2n}\right]^2,
+  \qquad \mathcal{W}(\xi)=W^2.
   \label{eq:cvm}
 \end{equation}
-where $F$ is the standard normal CDF. CvM is sort-based, numerically well-conditioned, and easily verifiable against \newline \texttt{scipy.stats.cramervonmises}; in our preliminary calibration both statistics produced equivalent optimisation trajectories and we adopt CvM for its implementation simplicity. The complete SIGReg loop is summarised in Algorithm~\ref{alg:sigreg}.
+Under a fixed non-Gaussian alternative, $nW^2$ grows proportionally to $n$, whereas the implemented $W^2$ approaches the corresponding integrated distribution discrepancy. Finite-sample behaviour nevertheless depends on $n$, and within-window correlation further complicates comparisons across token counts. We therefore do not assume that one $\lambda$ has equivalent effective strength across batch sizes or architectures. We use CvM rather than the Epps--Pulley statistic recommended by LeJEPA~\cite{lejepa2025}; no empirical equivalence between those choices is claimed.
 
 \begin{algorithm}[t]
-\caption{SIGReg loss with CvM univariate statistic.}
+\caption{SIGReg loss with the CvM statistic.}
 \label{alg:sigreg}
 \begin{algorithmic}[1]
-\REQUIRE Embeddings $Z \in \mathbb{R}^{NT \times d}$, number of slices $M$.
-\STATE Sample $u^{(1)}, \dots, u^{(m)} \sim \mathcal{U}(S^{d-1})$ i.i.d.
-\STATE For each $m$, project $\xi^{(m)} \gets Z u^{(m)}$ (vector of length $NT$).
-\STATE For each $m$, sort $\xi^{(m)}$ ascending and compute $W^2_m$ via
-       Eq.~\eqref{eq:cvm}.
-\STATE $L_\text{SIGReg} \gets \tfrac{1}{M}\sum_m W^2_m$.
-\RETURN $L_\text{SIGReg}$.
+\REQUIRE Embeddings $Z\in\mathbb{R}^{n\times d}$; projection count $M$.
+\STATE Sample $u^{(1)},\ldots,u^{(M)}\sim\mathcal{U}(S^{d-1})$ independently.
+\FOR{$m=1$ \TO $M$}
+  \STATE Project $\xi^{(m)}\gets Zu^{(m)}$.
+  \STATE Sort $\xi^{(m)}$ and compute $W_m^2$ using \cref{eq:cvm}.
+\ENDFOR
+\RETURN $M^{-1}\sum_{m=1}^{M}W_m^2$.
 \end{algorithmic}
 \end{algorithm}
 
-\paragraph{Hyperparameters.}
-We use $\lambda = 1.0$ (we ablate it across $\{0, 0.1, 0.3, 1.0, 3.0,
-10.0\}$ in \cref{sec:results:lambda}) and $M = 1024$ slices, both calibrated
-on a 3-subject 200-step pilot before the main runs.
+All SIGReg pretraining runs use $\lambda=1.0$ and $M=1024$. These values were selected during earlier pilot work on subjects 1--3. Those subjects belong to the later evaluation cohort; the final pretraining weights never use subjects 1--20, but the model-development process is not independent of that cohort.
 
-\subsection{Linear probe protocol}
-\label{sec:method:probe}
-
-We evaluate the pretrained encoder via the standard SSL frozen-feature
-linear-probe protocol. For each EEG epoch, the encoder produces a sequence
-of $T_p$ patch embeddings of dimension $d$. We consider three feature
-sources:
-\begin{description}
-  \item[\texttt{encoder\_mean}] mean-pool the per-patch encoder embeddings
-    along the token axis; no temporal context.
-  \item[\texttt{predictor\_mean}] mean-pool the predictor's hidden states;
-    each position has seen the causal context up to that step.
-  \item[\texttt{both\_mean}] concatenate the two preceding feature vectors.
-\end{description}
-The resulting feature vector is fed into a \texttt{scikit-learn}
-\texttt{LogisticRegression} with $C{=}1.0$ and a maximum of 2{,}000
-iterations. We evaluate cross-subject by leave-one-subject-out (LOSO)
-cross-validation across 20 EEGMMIDB subjects (subjects 1--20). We report
-the mean and standard deviation of per-fold accuracy, the macro one-vs-rest
-AUC, and for multi-class tasks balanced accuracy and macro-$F_1$. A
-randomly initialized identical-architecture model serves as the
-no-pretraining control.
-
-\subsection{Datasets}
+\subsection{Dataset and downstream tasks}
 \label{sec:method:data}
 
-\paragraph{EEGMMIDB} (PhysioNet motor-imagery database; Schalk et
-al.~\cite{eegmmidb2004}). 109 subjects, 64 EEG channels in the 10--10
-montage, native sampling rate 160\,Hz, motor-imagery runs 4, 8 and 12
-(left-hand vs.\ right-hand fist imagery). We resample to 200\,Hz, apply a
-1--70\,Hz band-pass filter (with the upper cutoff clamped below the
-source Nyquist for the few 128\,Hz subjects), a 60\,Hz notch filter, an
-average reference, and finally epoch the recordings into 4-second
-non-overlapping windows for pretraining or 4-second event-locked windows
-starting at each cue for downstream classification.
+EEGMMIDB contains 64-channel EEG recordings from 109 subjects~\cite{eegmmidb2004}. We use motor-imagery runs 4, 8, and 12. Every pretraining run uses subjects 51--100, corresponding to three approximately two-minute runs per subject and about five hours of nominal recording time. Repeated presentations during 10,000 optimization steps are optimization exposures, not additional subjects or independent recordings.
 
-We pretrain on the EEGMMIDB MI runs (4, 8, 12) of 50 subjects (subjects
-51--100) by default; the 20 evaluation subjects (subjects 1--20) are
-strictly held out from pretraining. We additionally report
-ablations on 3, 20 and 109 pretraining subjects in
-\cref{sec:results:scaling}. We probe two downstream tasks on
-EEGMMIDB:
-\emph{rest-vs-activity} (T0 cues against pooled T1+T2 cues, binary) and
-\emph{left-vs-right MI} (T1 against T2, binary). Rest-vs-activity is the
-easier sanity task; left-vs-right MI is the canonical BCI task and the
-harder of the two.
+Recordings are resampled to 200 Hz, band-pass filtered at 1--70 Hz with the high cutoff constrained below the source Nyquist frequency, notch filtered at 60 Hz, and average referenced. Pretraining uses non-overlapping four-second windows. Downstream examples are four-second event-locked windows beginning at each cue. For JEPA features and end-to-end neural models, each channel of each epoch is independently standardized over its own time samples; no mean or variance is shared across epochs or subjects. FBCSP omits this per-epoch standardization because it would remove spatial-variance information used by CSP.
 
-\paragraph{BCI Competition IV Dataset 2a} (Brunner et
-al.~\cite{bciiv2a}). 9 subjects, 22 EEG channels plus 3 EOG channels at
-250\,Hz, 4-class motor imagery (left hand, right hand, both feet, tongue).
-We use the training session (T) only. The pre-processing pipeline is
-identical to EEGMMIDB except for a 50\,Hz notch (European mains) and
-resampling to 200\,Hz. The 22 EEG channels are a subset of EEGMMIDB's 64,
-which enables both naive channel-padded cross-dataset transfer (zero-pad
-the 42 missing channels at inference) and channel-matched re-pretraining
-(re-pretrain on the 22-channel intersection of EEGMMIDB). We probe the
-full 4-class task by LOSO across the 9 subjects.
+Left--right motor imagery contrasts T1 and T2 events and contains 900 epochs (455/445 class counts). Rest--activity contrasts T0 with pooled T1/T2 events and contains 1,800 epochs (900 per class). The benchmark construction requests per-subject rest balancing, but the observed inputs already contain 45 rest and 45 activity events for every evaluation subject, so no epoch is removed. Rest--activity is a non-specific cue-locked task: without artifact removal or a band-limited control, its signal may include ocular, muscular, or other cue-associated activity as well as neural correlates of rest and imagined movement.

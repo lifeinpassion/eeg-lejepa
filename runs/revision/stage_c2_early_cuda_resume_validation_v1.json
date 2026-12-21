@@ -1,0 +1,48 @@
+{
+  "status": "failed",
+  "control": "/root/autodl-tmp/eeg_lejepa/runs/revision/stage_c2_early_cuda_control_s001-004_v1",
+  "resumed": "/root/autodl-tmp/eeg_lejepa/runs/revision/stage_c2_early_cuda_resumed_s001-004_v1",
+  "committed_before_interrupt": 2,
+  "interrupted_status": "interrupted",
+  "completion_statuses": {
+    "control": "complete",
+    "resumed": "complete"
+  },
+  "artifacts": {
+    "outer_folds.csv": {
+      "control_sha256": "c6a76243cc9761855ca7b7d58577322bf6f3ef68fc3a2ed35318b2b17bddc559",
+      "resumed_sha256": "b7ce830bd5403cc6b023fb9e99c32ae10110c93cd0d34e4f42c0e5bda9dae9d0",
+      "byte_identical": false
+    },
+    "inner_scores.csv": {
+      "control_sha256": "5d3266f685ee6f272087604fdb1685075ea927f0a0fb03b9e808acfef52479cf",
+      "resumed_sha256": "5d3266f685ee6f272087604fdb1685075ea927f0a0fb03b9e808acfef52479cf",
+      "byte_identical": true
+    },
+    "inner_training_runs.csv": {
+      "control_sha256": "225f60b259da37357b31c7378e18943191d1a4a466e9ef49f05da17a1d22ff33",
+      "resumed_sha256": "a9c1171ed01c018240a966f094e557499e9504afe8ffe52c0926dec4ad7503ba",
+      "byte_identical": false
+    },
+    "predictions.csv": {
+      "control_sha256": "f71e5e8cf951d2a14f8544fe402f36164fe99738efc47cc02f26412068e346ad",
+      "resumed_sha256": "fca6ae36fd26b52b8037e527c6fb679225f7c320cbdfc7b69c400decc61eddb4",
+      "byte_identical": false
+    },
+    "summary.csv": {
+      "control_sha256": "dc284f4a814ee0da75ccdd33759b021219f3ec20325e0415b4110e32d834ab5b",
+      "resumed_sha256": "b13240b21f956240a36bec555536de9aa33c73783db822417dcf29242abd438f",
+      "byte_identical": false
+    },
+    "inner_fold_assignments.json": {
+      "control_sha256": "d80122313bda281067678326f2fddefbbf8ba896ecf59ef4ec55eb5cfbc22b2b",
+      "resumed_sha256": "d80122313bda281067678326f2fddefbbf8ba896ecf59ef4ec55eb5cfbc22b2b",
+      "byte_identical": true
+    },
+    "inner_validation_history.csv": {
+      "control_sha256": "660c8ce18efa94af75497edfe898192dfc223ad1166fcb6fed3557782b40ca9f",
+      "resumed_sha256": "80611123e85e368bae8a3355fd65a10a9441595caab4e246cb906aa341a7757f",
+      "byte_identical": false
+    }
+  }
+}

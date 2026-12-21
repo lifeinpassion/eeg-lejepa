@@ -1,67 +1,58 @@
-\section{Experiments}
+\section{Experimental protocol}
 \label{sec:experiments}
 
-\subsection{Hardware and software}
+\subsection{Execution and provenance}
 
-All development and linear-probe evaluation were performed on an Apple M1
-laptop with 8\,GB of unified memory using PyTorch's MPS backend. Pretraining
-runs were executed on a single NVIDIA RTX 5090 (32\,GB VRAM, Blackwell
-architecture sm\_120) provisioned on the AutoDL cloud platform, with
-\texttt{bfloat16} mixed precision and a batch size of 64. The total
-pretraining$+$probe pipeline---10{,}000 SSL steps plus the LOSO probe
-sweep---runs end-to-end in under 15 minutes on a single consumer GPU. We
-provide the complete reproducibility bundle (code, configurations, the six
-trained checkpoints used in this paper, and the per-fold CSV outputs) at
-\url{https://github.com/lifeinpassion/eeg-lejepa}.
+The historical reference checkpoint was pretrained for 10,000 steps with batch size 64 and bfloat16 autocasting on one NVIDIA RTX 5090. Six new same-host checkpoints (SIGReg and masked reconstruction, each with seeds 42/4201/4202) used the same scientific settings on one NVIDIA RTX PRO 6000. The repeated CUDA seed-42 SIGReg run is a device-matched bridge, not a fourth independent seed; the historical checkpoint is reported separately. New frozen-feature extraction used CUDA and logistic classifiers used CPU. New end-to-end models were trained in FP32 on the RTX PRO 6000 with deterministic PyTorch algorithms, deterministic cuDNN mode, and a fixed cuBLAS workspace. FBCSP and the historical analyses retain their previously validated execution. These hardware choices describe execution only; no embedded latency, energy, peak-memory, or quantization measurement is reported.
 
-\subsection{Pretraining defaults}
+Every full run stores outer predictions, inner-subject scores, selected hyperparameters, training diagnostics, environment versions, and SHA-256 hashes of the source tree, configuration, checkpoints, and evaluation EDF files. The frozen and end-to-end analyses independently recompute metrics from predictions and selections from inner traces. The deep analysis additionally replays every early-stopping history and checks every final refit budget. Source snapshots accompany each new run, and paired analyses require identical scientific-source hashes and sample/label identities. All completed Stage C artifacts were retrieved and independently reaudited locally before result integration.
 
-Unless otherwise stated, pretraining uses AdamW
-($\beta_1{=}0.9$, $\beta_2{=}0.95$, weight decay $0.05$), initial learning
-rate $10^{-3}$ with cosine decay to $10^{-4}$ across training, a linear
-warm-up over 30 steps, and gradient clipping at L2-norm 1.0. The SIGReg
-weight is $\lambda{=}1.0$ and the number of Cram\'er--Wold projection
-slices is $M{=}1024$, both calibrated on a 3-subject 200-step pilot. The
-default pretraining corpus is the EEGMMIDB MI runs of subjects 51--100 at
-batch size 64 for 10{,}000 steps. For the larger 7\,M-parameter variant
-used in the capacity test (\cref{sec:results:capacity}) we lower the
-learning rate to $5{\times}10^{-4}$ and extend warm-up to 300 steps, as
-required to stabilize training at the higher capacity.
+\subsection{Common nested subject evaluation}
+\label{sec:experiments:nested}
 
-\subsection{Evaluation protocols}
+All methods use outer LOSO over subjects 1--20. For each outer training set, the 19 available subjects are assigned deterministically to three inner folds using a sorted-subject permutation with seed 20261219 and round-robin assignment. The outer test subject is absent from feature fitting, classifier fitting, hyperparameter selection, and stopping decisions. Inner AUC is computed separately for every validation subject. Selection maximizes the unweighted mean over all 19 inner-subject scores, so subjects with more epochs do not receive more selection weight.
 
-\paragraph{Downstream tasks.}
-We probe two EEGMMIDB binary tasks (rest-vs-activity and left-vs-right
-motor imagery, runs 4/8/12) and one BCI-IV-2a four-class task (left
-hand vs.\ right hand vs.\ both feet vs.\ tongue motor imagery, training
-session). For each task and each pretrained checkpoint, we extract
-features under all three sources (\texttt{encoder\_mean},
-\texttt{predictor\_mean}, \texttt{both\_mean}) and report all three.
+AUC is the primary endpoint. Accuracy and balanced accuracy are secondary. For each pretrained checkpoint, task, and outer subject, downstream final-seed metrics are averaged within that subject. For each objective, the three pretraining-seed values are then averaged within subject before cross-subject summaries. Means and sample standard deviations (SD, denominator $n-1$) are computed across the 20 subjects. Dispersion across the three pretraining-seed means is reported separately. Random-encoder seeds quantify sensitivity to the random control and downstream final seeds quantify optimization variability; neither is counted as independent pretraining replication.
 
-\paragraph{Cross-subject LOSO probe.}
-For EEGMMIDB evaluation we use leave-one-subject-out cross-validation
-across 20 held-out subjects (subjects 1--20); for BCI-IV-2a we use LOSO
-across the 9 subjects. The classifier is
-\texttt{sklearn.LogisticRegression} ($C{=}1.0$, 2{,}000-iteration cap). We
-report per-fold accuracy and per-fold macro one-vs-rest AUC, summarised as
-mean and per-fold standard deviation across folds. For the four-class BCI
-task we additionally report balanced accuracy and macro-$F_1$.
+All analyses are retrospective and descriptive. Nested selection prevents new outer-test tuning but does not erase earlier development use of subjects 1--20 or the historical choice of encoder mean-pooling. We therefore report paired effect summaries without introducing new confirmatory $p$-values or selecting a preferred protocol after seeing results.
 
-\paragraph{Supervised baseline.}
-For \cref{sec:results:supervised} we train a supervised-from-scratch
-controlled comparison: the encoder architecture is identical to the
-pretrained one, but with a single linear classification head replacing
-the predictor (total $\sim$1.08\,M parameters, smaller than the SSL
-pipeline because the predictor is dropped). Training uses cross-entropy
-over the same LOSO folds, 500 steps per fold, batch 16, AdamW at
-$5{\times}10^{-4}$ with a 50-step linear warm-up, gradient clipping at
-1.0. Defensive NaN handling and a try/except around the per-fold AUC
-computation are required because the random-initialized classifier
-occasionally produces degenerate logits at the first few steps. All other
-hyperparameters match the pretrained setup.
+\subsection{Frozen encoder and random controls}
 
-\paragraph{No-pretraining control.}
-For every probe number reported, we run an identical-architecture model
-with random initialization through the same feature-extraction and LOSO
-classification pipeline. This control isolates the contribution of SSL
-pretraining from any contribution of the architecture or probe protocol.
+The downstream representation is fixed to the mean over the 20 encoder tokens. A training-partition-only StandardScaler and balanced logistic regression are fitted for each fold. Logistic regression uses liblinear, at most 5,000 iterations, and random state 42. For each outer fold, $C$ is selected from
+\begin{equation}
+  C\in\{10^{-6},10^{-5},10^{-4},10^{-3},10^{-2},10^{-1},
+  1,10,100,1000,10000\}
+  \label{eq:cgrid}
+\end{equation}
+by mean per-inner-subject AUC; ties select the smaller $C$. No outer-test fold determines the feature source, grid, or scaler.
+
+The no-pretraining control repeats the complete procedure with identical architectures initialized using seeds 1001--1005. For each subject and pretrained checkpoint, random-control metrics are averaged over these five initializations before computing the pretrained-minus-random difference. These controls are repeated for the six new checkpoints and the separate historical reference; they do not represent additional independent pretraining runs.
+
+\subsection{Matched alternative SSL and public pretrained comparator}
+\label{sec:experiments:ssl_comparators}
+
+Masked raw-patch reconstruction uses the same encoder, subjects, runs, preprocessing, batch order, 10,000-step budget, batch size, optimizer, schedule, clipping, and seeds as SIGReg. Exactly five of the 20 patches in each window are masked after the existing per-window/channel normalization. A linear decoder reconstructs the original patches using mean squared error over masked patches only. The decoder is discarded downstream. This comparison matches the encoder, data, steps, and optimizer, but does not claim identical upstream FLOPs.
+
+CBraMod~\cite{wang2025cbramod} is included as a public pretrained comparator after validating the official checkpoint, source, license, corpus documentation, and input compatibility. Its documented pretraining corpus is TUEG, with no documented EEGMMIDB overlap. All 64 channels are evaluated at 200 Hz using the documented filtering and 100-microvolt input units. FP32 contextual-token means form a 200-dimensional representation and undergo the same nested subject-level logistic-probe protocol. CBraMod is an external-corpus comparator, not an architecture-, parameter-, compute-, or preprocessing-matched control. LaBraM and EEGPT were excluded because their documented pretraining includes the evaluation dataset.
+
+\subsection{Tuned FBCSP comparator}
+
+FBCSP receives the same broad-band, rereferenced, resampled four-second epochs but no per-epoch z-scoring. Nine epoch-local, zero-phase, fourth-order Butterworth filter bands cover 4--8, 8--12, \ldots, 36--40 Hz. Within each applicable training partition and band, MNE CSP uses concatenated-epoch covariance estimation, Ledoit--Wolf regularization, \texttt{norm\_trace=False}, alternating component ordering, and log average-power features.
+
+The inner search jointly selects two or four extremal CSP component pairs per band and logistic-regression $C$ from \cref{eq:cgrid}. All band features are concatenated, standardized using only the training partition, and classified with balanced liblinear logistic regression. Ties select fewer component pairs and then smaller $C$. The selected configuration is refit on all outer-training subjects before the outer subject is evaluated.
+
+\subsection{End-to-end supervised models with nested early stopping}
+\label{sec:experiments:deep}
+
+Three random-initialized architectures are evaluated. \emph{Supervised JEPA} uses exactly the reference encoder configuration, mean pooling, and a new two-class linear head (1,084,994 parameters); neither predictor nor pretrained weights are present. \emph{EEGNet} uses eight temporal filters, depth two, 16 separable filters, dropout 0.5, max-norm-one temporal/spatial constraints, temporal/separable kernels of 51/13 samples, and average-pooling factors four and eight (2,778 parameters). \emph{ShallowConvNet} uses 40 temporal and spatial filters, temporal kernel 20, square--average-pool--log activation, pool length/stride 60/12, dropout 0.5, and max-norm-two constraints (108,202 parameters).
+
+For each architecture and outer fold, AdamW learning rate is selected from $\{10^{-4},5\times10^{-4},10^{-3}\}$ using the common inner folds and mean per-inner-subject AUC; ties select the smaller rate. Every inner fit uses seed 3001 and at most 300 FP32 steps. Validation occurs every 10 steps. Termination is permitted from step 50 after five consecutive evaluations without an improvement greater than $10^{-12}$ in mean inner-validation AUC. The best-score checkpoint retains the earlier step on ties.
+
+After selecting the learning rate from all 19 outer-training subjects' best-checkpoint AUCs, the final refit budget is the median of the three inner best steps for that rate. Final fits use all outer-training subjects and seeds 3001--3003. Training uses batch size 64, evaluation batch size 128, weight decay 0.01, AdamW betas $(0.9,0.999)$, 30-step linear warm-up followed by a constant rate, gradient-norm clipping at 1.0, and training-partition balanced cross-entropy weights. No outer-test subject influences early stopping, checkpoint selection, or the final budget. The previous fixed-300-step results remain sensitivity evidence and are not mixed with this primary early-stopping analysis.
+
+\subsection{Pretrained-initialization control}
+\label{sec:experiments:initialization}
+
+The initialization control repeats supervised JEPA with the same data, folds, model construction, learning-rate grid, nested early stopping, and seeds. Every fit first constructs the seed-matched random classifier. It then strictly loads all 19 encoder parameter tensors and BatchNorm buffers from the selected checkpoint, leaving the random classification head and caller random-number-generator state unchanged. No predictor, SIGReg module, reconstruction decoder, pretrained head, or optimizer state is loaded. Every encoder and head parameter remains trainable.
+
+Consequently, the only changed model input within each arm is the initial encoder state. Learning rates and final budgets are selected independently within each arm using the same inner-only rule. The primary descriptive contrasts are pretrained-initialization minus random-initialization AUC after averaging downstream final seeds and then pretraining seeds within subject. The historical checkpoint remains a separate reference. These are not balanced frozen-versus-fine-tuned factorial contrasts, upstream-compute-matched comparisons, or confirmatory tests across architectures.

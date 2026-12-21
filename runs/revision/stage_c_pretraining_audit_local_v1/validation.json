@@ -1,0 +1,79 @@
+{
+  "status": "passed",
+  "analysis_role": "retrospective_stage_c_pretraining_audit",
+  "runs": [
+    "sigreg42",
+    "sigreg4201",
+    "sigreg4202",
+    "masked42",
+    "masked4201",
+    "masked4202"
+  ],
+  "n_runs": 6,
+  "objective_seed_identities": [
+    [
+      "masked_reconstruction",
+      42
+    ],
+    [
+      "masked_reconstruction",
+      4201
+    ],
+    [
+      "masked_reconstruction",
+      4202
+    ],
+    [
+      "sigreg",
+      42
+    ],
+    [
+      "sigreg",
+      4201
+    ],
+    [
+      "sigreg",
+      4202
+    ]
+  ],
+  "n_training_log_rows_checked": 6006,
+  "n_final_tensors_matched_to_training_checkpoints": 273,
+  "n_snapshot_hashes_checked": 396,
+  "n_local_raw_data_hashes_checked_per_run": {
+    "sigreg42": 150,
+    "sigreg4201": 150,
+    "sigreg4202": 150,
+    "masked42": 150,
+    "masked4201": 150,
+    "masked4202": 150
+  },
+  "matched_identities_except_objective_and_seed": true,
+  "scope": "Mechanical pretraining validation only; no downstream scientific result is inferred",
+  "input_sha256": {
+    "/Users/billion/Downloads/EEG_LeJEPA/original_eeg_lejepa/runs/revision/stage_c1_sigreg_seed42_cuda_v1/metadata.json": "41db4e62ab9989f83d1a350b78398311e18dff4fb2f60f7828c6fb353fc49bba",
+    "/Users/billion/Downloads/EEG_LeJEPA/original_eeg_lejepa/runs/revision/stage_c1_sigreg_seed42_cuda_v1/train_log.csv": "b51c9700176adfdbeb0f92e1cf2ac0cad7f5503d71dcc475c2a89fd37924e846",
+    "/Users/billion/Downloads/EEG_LeJEPA/original_eeg_lejepa/runs/revision/stage_c1_sigreg_seed42_cuda_v1/model_final.pt": "f08e1416c4e6dd8458f30d699e8fcb2ee4fa51fda82945f52ae3cf19e1a6ee34",
+    "/Users/billion/Downloads/EEG_LeJEPA/original_eeg_lejepa/runs/revision/stage_c1_sigreg_seed42_cuda_v1/training_checkpoint.pt": "1ff44896662e549c8df652bc01c1561e4f26fa5e09e0d30a603f40eff04a2d6a",
+    "/Users/billion/Downloads/EEG_LeJEPA/original_eeg_lejepa/runs/revision/stage_c1_sigreg_seed4201_cuda_v1/metadata.json": "1b2aa50894f850b9f6d7854cbb844f822b113b706032b09940807afb7bd939cd",
+    "/Users/billion/Downloads/EEG_LeJEPA/original_eeg_lejepa/runs/revision/stage_c1_sigreg_seed4201_cuda_v1/train_log.csv": "83a5599771d5a7d12239c029a8a71797cd92778216b782455c793b71b9371351",
+    "/Users/billion/Downloads/EEG_LeJEPA/original_eeg_lejepa/runs/revision/stage_c1_sigreg_seed4201_cuda_v1/model_final.pt": "6df8d8596ccacfc4cc7d42a17995f2ccb2fc5cf8733d97774ba2a1b8974ac05b",
+    "/Users/billion/Downloads/EEG_LeJEPA/original_eeg_lejepa/runs/revision/stage_c1_sigreg_seed4201_cuda_v1/training_checkpoint.pt": "23bc49d0931e53b879a67de2bf59b9517a908d653c1d8719d4cc0881e6e6d4cf",
+    "/Users/billion/Downloads/EEG_LeJEPA/original_eeg_lejepa/runs/revision/stage_c1_sigreg_seed4202_cuda_v1/metadata.json": "f5fc3799c13cb8bb31c18ed5b6102c1fa005025c90893913ada72d8d6a5df66c",
+    "/Users/billion/Downloads/EEG_LeJEPA/original_eeg_lejepa/runs/revision/stage_c1_sigreg_seed4202_cuda_v1/train_log.csv": "344b1b6f46e2522b9b70bb584809f9babc0a32efc3fb912f57b13fcb61ab8e23",
+    "/Users/billion/Downloads/EEG_LeJEPA/original_eeg_lejepa/runs/revision/stage_c1_sigreg_seed4202_cuda_v1/model_final.pt": "6311a447b0956152b7f69158bdae91cd234071797027fa100cbbafe409702a24",
+    "/Users/billion/Downloads/EEG_LeJEPA/original_eeg_lejepa/runs/revision/stage_c1_sigreg_seed4202_cuda_v1/training_checkpoint.pt": "b42c048a97ae36500e9c852d5a4616da12e6cb24d893a4040bd106ee027193a8",
+    "/Users/billion/Downloads/EEG_LeJEPA/original_eeg_lejepa/runs/revision/stage_c3_masked_seed42_cuda_v1/metadata.json": "6e7ad8e9b29b03ff6bc4f0e7e121d54af5c77c47061f8e9a2cfc3973da43a102",
+    "/Users/billion/Downloads/EEG_LeJEPA/original_eeg_lejepa/runs/revision/stage_c3_masked_seed42_cuda_v1/train_log.csv": "624ebb32c7fe9d6510017b74075e21e9c0445653667d929a8083c8d9ed656928",
+    "/Users/billion/Downloads/EEG_LeJEPA/original_eeg_lejepa/runs/revision/stage_c3_masked_seed42_cuda_v1/model_final.pt": "b1317a5df5398015261999493c67da7d89e94aa92c8ed52b22d47d562775a09d",
+    "/Users/billion/Downloads/EEG_LeJEPA/original_eeg_lejepa/runs/revision/stage_c3_masked_seed42_cuda_v1/training_checkpoint.pt": "a78f6c00afec98883d859ab6ccfe60a77c92d9304cbafe18087077298cbca025",
+    "/Users/billion/Downloads/EEG_LeJEPA/original_eeg_lejepa/runs/revision/stage_c3_masked_seed4201_cuda_v1/metadata.json": "116fd73f89b809efe069e81f0f75fd98cc756fa40449805e2ed1292314858aab",
+    "/Users/billion/Downloads/EEG_LeJEPA/original_eeg_lejepa/runs/revision/stage_c3_masked_seed4201_cuda_v1/train_log.csv": "71695bd0bb1ae3240ec7ed7a0bcf363d6d123c938a1a5335097572bda5bf3dc5",
+    "/Users/billion/Downloads/EEG_LeJEPA/original_eeg_lejepa/runs/revision/stage_c3_masked_seed4201_cuda_v1/model_final.pt": "b635ae60df73151a2b99d21d55eaf040365463c34b9b45c0a48d5785a95d339f",
+    "/Users/billion/Downloads/EEG_LeJEPA/original_eeg_lejepa/runs/revision/stage_c3_masked_seed4201_cuda_v1/training_checkpoint.pt": "02ca852dbe64e62481b3c22c0417da67d023025c576e82116ba4eaeb4dabf830",
+    "/Users/billion/Downloads/EEG_LeJEPA/original_eeg_lejepa/runs/revision/stage_c3_masked_seed4202_cuda_v1/metadata.json": "b2240b876e01ecb6bd2f86eb81232c684374a126610043ea6c76f301743c6b2a",
+    "/Users/billion/Downloads/EEG_LeJEPA/original_eeg_lejepa/runs/revision/stage_c3_masked_seed4202_cuda_v1/train_log.csv": "b91da191eaabf32b7792c5c4ff569a55f7ca3325f4e8aab164865b1943aaba33",
+    "/Users/billion/Downloads/EEG_LeJEPA/original_eeg_lejepa/runs/revision/stage_c3_masked_seed4202_cuda_v1/model_final.pt": "c70374ad2342be78229e633582a41863d219d74b57907eaea8de8b60002edb6f",
+    "/Users/billion/Downloads/EEG_LeJEPA/original_eeg_lejepa/runs/revision/stage_c3_masked_seed4202_cuda_v1/training_checkpoint.pt": "a94eac258850455350bc30cc94845e4d24c052b0fe29874037d96b743f4a409f"
+  },
+  "analysis_script_sha256": "9568743921444839324eeb8d4ad414da328eef42662a6915d694ddd435d6a716"
+}

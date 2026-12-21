@@ -21,110 +21,104 @@
 \providecommand{\BIBdecl}{\relax}
 \BIBdecl
 
+\bibitem{kostas2021bendr}
+D.~Kostas, S.~Aroca-Ouellette, and F.~Rudzicz, ``{BENDR}: Using transformers
+  and a contrastive self-supervised learning task to learn from massive amounts
+  of {EEG} data,'' \emph{Frontiers in Human Neuroscience}, vol.~15, p. 653659,
+  2021, doi: 10.3389/fnhum.2021.653659.
+
+\bibitem{banville2021}
+H.~Banville, O.~Chehab, A.~Hyv{\"a}rinen, D.-A. Engemann, and A.~Gramfort,
+  ``Uncovering the structure of clinical {EEG} signals with self-supervised
+  learning,'' \emph{Journal of Neural Engineering}, vol.~18, no.~4, p. 046020,
+  2021, doi: 10.1088/1741-2552/abca18.
+
 \bibitem{labram2024}
-W.-B. Jiang, L.~Zhao, and B.-L. Lu, ``Large brain model for learning generic
-  representations with tremendous eeg data in bci,'' in \emph{International
-  Conference on Learning Representations (ICLR)}, 2024, spotlight.
+W.-B. Jiang, L.-M. Zhao, and B.-L. Lu, ``Large brain model for learning generic
+  representations with tremendous {EEG} data in {BCI},'' in \emph{International
+  Conference on Learning Representations (ICLR)}, 2024, doi:
+  10.48550/arXiv.2405.18765.
 
 \bibitem{eegpt2024}
-G.~Yue, Z.~Wang, Y.~Liu \emph{et~al.}, ``Eegpt: Pretrained transformer for
-  universal and reliable representation of eeg signals,'' in \emph{Advances in
-  Neural Information Processing Systems (NeurIPS)}, 2024.
+G.~Wang, W.~Liu, Y.~He, C.~Xu, L.~Ma, and H.~Li, ``{EEGPT}: Pretrained
+  transformer for universal and reliable representation of {EEG} signals,'' in
+  \emph{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~37,
+  2024, pp. 39\,249--39\,280, doi: 10.52202/079017-1239.
 
 \bibitem{neurolm2025}
-W.-B. Jiang \emph{et~al.}, ``Neurolm: A universal multi-task foundation model
-  for brain signals,'' in \emph{International Conference on Learning
-  Representations (ICLR)}, 2025.
-
-\bibitem{laya2026}
-S.~Panchavati, U.~Panchavati, C.~Arnold, and W.~Speier, ``Laya: A lejepa
-  approach to eeg via latent prediction over reconstruction,'' \emph{arXiv
-  preprint arXiv:2603.16281v2}, Mar. 2026, concurrent work; v2 revised 2026.
-
-\bibitem{lejepa2025}
-R.~Balestriero and Y.~LeCun, ``Lejepa: Provable and scalable self-supervised
-  learning without the heuristics,'' \emph{arXiv preprint arXiv:2511.08544},
-  2025.
+W.-B. Jiang, Y.~Wang, B.-L. Lu, and D.~Li, ``{NeuroLM}: A universal multi-task
+  foundation model for bridging the gap between language and {EEG} signals,''
+  in \emph{International Conference on Learning Representations (ICLR)}, 2025,
+  doi: 10.48550/arXiv.2409.00101.
 
 \bibitem{biot2023}
-C.~Yang, M.~B. Westover, and J.~Sun, ``Biot: Cross-data biosignal learning in
-  the wild,'' \emph{arXiv preprint arXiv:2305.10351}, 2023.
+C.~Yang, M.~B. Westover, and J.~Sun, ``{BIOT}: Biosignal transformer for
+  cross-data learning in the wild,'' in \emph{Advances in Neural Information
+  Processing Systems (NeurIPS)}, vol.~36, 2023, pp. 78\,240--78\,260, doi:
+  10.48550/arXiv.2305.10351.
 
-\bibitem{cramerwold1936}
-H.~Cram{\'e}r and H.~Wold, ``Some theorems on distribution functions,''
-  \emph{Journal of the London Mathematical Society}, vol.~1, no.~4, pp.
-  290--294, 1936.
+\bibitem{lejepa2025}
+R.~Balestriero and Y.~LeCun, ``{LeJEPA}: Provable and scalable self-supervised
+  learning without the heuristics,'' \emph{arXiv preprint arXiv:2511.08544},
+  2025, doi: 10.48550/arXiv.2511.08544.
 
-\bibitem{byol2020}
-J.-B. Grill, F.~Strub \emph{et~al.}, ``Bootstrap your own latent: A new
-  approach to self-supervised learning,'' in \emph{Advances in Neural
-  Information Processing Systems (NeurIPS)}, 2020.
+\bibitem{wang2025cbramod}
+J.~Wang, S.~Zhao, Z.~Luo, Y.~Zhou, H.~Jiang, S.~Li, T.~Li, and G.~Pan,
+  ``{CB}ramod: A criss-cross brain foundation model for {EEG} decoding,'' in
+  \emph{The Thirteenth International Conference on Learning Representations
+  (ICLR)}, 2025, doi: 10.48550/arXiv.2412.07236.
 
-\bibitem{dino2021}
-M.~Caron, H.~Touvron \emph{et~al.}, ``Emerging properties in self-supervised
-  vision transformers,'' in \emph{International Conference on Computer Vision
-  (ICCV)}, 2021.
+\bibitem{guetschel2024sjepa}
+P.~Guetschel, T.~Moreau, and M.~Tangermann, ``{S-JEPA}: Towards seamless
+  cross-dataset transfer through dynamic spatial attention,'' in \emph{9th Graz
+  Brain-Computer Interface Conference}, 2024, pp. 11--16, doi:
+  10.3217/978-3-99161-014-4-003.
 
-\bibitem{lewm2026}
-R.~Balestriero, Y.~LeCun \emph{et~al.}, ``Leworldmodel: Stable end-to-end
-  joint-embedding predictive architecture from pixels,'' \emph{arXiv preprint
-  arXiv:2603.19312}, 2026.
-
-\bibitem{eegbench2025}
-A.~Kastrati \emph{et~al.}, ``Eeg-bench: A multi-task benchmark for brain signal
-  foundation models,'' \emph{arXiv preprint}, 2025, as cited
-  in~\cite{laya2026}.
+\bibitem{laya2026}
+S.~Panchavati, U.~Panchavati, C.~Arnold, and W.~Speier, ``Laya: A {LeJEPA}
+  approach to {EEG} via latent prediction over reconstruction,'' \emph{arXiv
+  preprint arXiv:2603.16281}, 2026, doi: 10.48550/arXiv.2603.16281.
 
 \bibitem{fbcsp2008}
 K.~K. Ang, Z.~Y. Chin, H.~Zhang, and C.~Guan, ``Filter bank common spatial
-  pattern (fbcsp) in brain-computer interface,'' in \emph{International Joint
-  Conference on Neural Networks (IJCNN)}, 2008.
+  pattern ({FBCSP}) in brain-computer interface,'' in \emph{International Joint
+  Conference on Neural Networks (IJCNN)}, 2008, pp. 2390--2397, doi:
+  10.1109/IJCNN.2008.4634130.
 
 \bibitem{eegnet2018}
 V.~J. Lawhern, A.~J. Solon, N.~R. Waytowich, S.~M. Gordon, C.~P. Hung, and
-  B.~J. Lance, ``{EEGNet}: A compact convolutional neural network for eeg-based
-  brain-computer interfaces,'' \emph{Journal of Neural Engineering}, vol.~15,
-  no.~5, 2018.
+  B.~J. Lance, ``{EEGNet}: A compact convolutional neural network for
+  {EEG}-based brain-computer interfaces,'' \emph{Journal of Neural
+  Engineering}, vol.~15, no.~5, p. 056013, 2018, doi: 10.1088/1741-2552/aace8c.
 
 \bibitem{deepconv2017}
 R.~T. Schirrmeister, J.~T. Springenberg \emph{et~al.}, ``Deep learning with
   convolutional neural networks for {EEG} decoding and visualization,''
-  \emph{Human Brain Mapping}, vol.~38, no.~11, pp. 5391--5420, 2017.
+  \emph{Human Brain Mapping}, vol.~38, no.~11, pp. 5391--5420, 2017, doi:
+  10.1002/hbm.23730.
 
-\bibitem{vicreg2022}
-A.~Bardes, J.~Ponce, and Y.~LeCun, ``Vicreg: Variance-invariance-covariance
-  regularization for self-supervised learning,'' in \emph{International
-  Conference on Learning Representations (ICLR)}, 2022.
+\bibitem{ingolfsson2020eegtcnet}
+T.~M. Ingolfsson, M.~Hersche, X.~Wang, N.~Kobayashi, L.~Cavigelli, and
+  L.~Benini, ``{EEG-TCNet}: An accurate temporal convolutional network for
+  embedded motor-imagery brain--machine interfaces,'' in \emph{2020 IEEE
+  International Conference on Systems, Man, and Cybernetics (SMC)}, 2020, pp.
+  2958--2965, doi: 10.1109/SMC42975.2020.9283028.
 
-\bibitem{barlowtwins2021}
-J.~Zbontar, L.~Jing, I.~Misra, Y.~LeCun, and S.~Deny, ``Barlow twins:
-  Self-supervised learning via redundancy reduction,'' in \emph{International
-  Conference on Machine Learning (ICML)}, 2021.
+\bibitem{brookshire2024}
+G.~Brookshire, J.~Kasper, N.~M. Blauch, Y.~C. Wu, R.~Glatt, D.~A. Merrill,
+  S.~Gerrol, K.~J. Yoder, C.~Quirk, and C.~Lucero, ``Data leakage in deep
+  learning studies of translational {EEG},'' \emph{Frontiers in Neuroscience},
+  vol.~18, p. 1373515, 2024, doi: 10.3389/fnins.2024.1373515.
 
-\bibitem{simsiam2021}
-X.~Chen and K.~He, ``Exploring simple siamese representation learning,'' in
-  \emph{Conference on Computer Vision and Pattern Recognition (CVPR)}, 2021.
-
-\bibitem{simclr2020}
-T.~Chen, S.~Kornblith, M.~Norouzi, and G.~Hinton, ``A simple framework for
-  contrastive learning of visual representations,'' in \emph{International
-  Conference on Machine Learning (ICML)}, 2020.
-
-\bibitem{moco2020}
-K.~He, H.~Fan, Y.~Wu, S.~Xie, and R.~Girshick, ``Momentum contrast for
-  unsupervised visual representation learning,'' in \emph{Conference on
-  Computer Vision and Pattern Recognition (CVPR)}, 2020.
+\bibitem{cramerwold1936}
+H.~Cram{\'e}r and H.~Wold, ``Some theorems on distribution functions,''
+  \emph{Journal of the London Mathematical Society}, vol. s1-11, no.~4, pp.
+  290--294, 1936, doi: 10.1112/jlms/s1-11.4.290.
 
 \bibitem{eegmmidb2004}
 G.~Schalk, D.~J. McFarland, T.~Hinterberger, N.~Birbaumer, and J.~R. Wolpaw,
-  ``{BCI2000}: A general-purpose brain-computer interface (bci) system,''
+  ``{BCI2000}: A general-purpose brain-computer interface ({BCI}) system,''
   \emph{IEEE Transactions on Biomedical Engineering}, vol.~51, no.~6, pp.
-  1034--1043, 2004.
-
-\bibitem{bciiv2a}
-C.~Brunner, R.~Leeb, G.~R. M{\"u}ller-Putz, A.~Schl{\"o}gl, and
-  G.~Pfurtscheller, ``{BCI Competition 2008 -- Graz Data Set A},''
-  \emph{Institute for Knowledge Discovery, Graz University of Technology},
-  2008.
+  1034--1043, 2004, doi: 10.1109/TBME.2004.827072.
 
 \end{thebibliography}

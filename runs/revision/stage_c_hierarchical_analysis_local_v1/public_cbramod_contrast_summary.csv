@@ -1,0 +1,5 @@
+task,objective,n_subjects,mean_objective_auc,mean_cbramod_auc,mean_delta_auc,sd_delta_auc_across_subjects,median_delta_auc,n_subjects_delta_auc_positive,scope
+left_right,sigreg,20,0.6838751124077211,0.6005066189848799,0.08336849342284126,0.1302108590896289,0.10507246376811585,14,"External-corpus public comparator; not architecture-, compute-, parameter-, or preprocessing-matched"
+left_right,masked_reconstruction,20,0.55298952255474,0.6005066189848799,-0.04751709643013992,0.12767799405098335,-0.010217339021686894,9,"External-corpus public comparator; not architecture-, compute-, parameter-, or preprocessing-matched"
+rest_vs_activity,sigreg,20,0.7655555555555555,0.7228395061728395,0.04271604938271601,0.06938652105849327,0.025679012345679042,15,"External-corpus public comparator; not architecture-, compute-, parameter-, or preprocessing-matched"
+rest_vs_activity,masked_reconstruction,20,0.5136296296296295,0.7228395061728395,-0.2092098765432099,0.16214534425017768,-0.24049382716049383,2,"External-corpus public comparator; not architecture-, compute-, parameter-, or preprocessing-matched"

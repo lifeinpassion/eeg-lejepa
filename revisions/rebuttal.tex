@@ -1,0 +1,200 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{geometry}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\geometry{margin=25mm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\pointRaised}[2]{\subsection*{#1}\noindent\textcolor{blue}{#2}}
+\newcommand{\A}{\noindent\textbf{Response.}\ }
+\newcommand{\Location}[1]{\par\noindent\textbf{Location in revised manuscript.} #1}
+
+\title{Responses to the Reviewers\\[4pt]
+\large Manuscript 27207}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{center}
+\textbf{Revised title}\\[2pt]
+\emph{Compact SIGReg-Pretrained EEG Encoders: A Retrospective Cross-Subject Study of Linear Probing and Fine-Tuning}
+\end{center}
+
+We thank both reviewers for identifying overstatements, missing controls, and internal inconsistencies. We have treated the requests as requirements to narrow unsupported claims and perform the necessary controls, not as points to defend. The revised study reports favourable, null, and unfavourable results and explicitly separates subject, pretraining-seed, random-control, and downstream-seed variability.
+
+\textbf{Principal changes.}
+\begin{enumerate}
+\item We removed ``foundation model,'' ``scaling laws,'' and ``edge-deployable'' from the title and withdrew the associated claims. The unsupported projection-count rule, capacity/scaling analysis, cross-dataset recommendation, contaminated-run leakage narrative, and selective significance tables were removed.
+\item We completed three same-host pretraining seeds for SIGReg and three for matched masked raw-patch reconstruction. Each checkpoint underwent the same frozen nested probe and downstream initialization evaluation. The historical checkpoint remains a separate reference rather than an additional independent seed.
+\item We added the requested public pretrained comparator, CBraMod, after verifying its official checkpoint, source, license, documented TUEG pretraining corpus, and channel/time compatibility. LaBraM and EEGPT were excluded because their documented pretraining includes the evaluation dataset.
+\item We replaced fixed-budget supervised training with inner-only early stopping. Every end-to-end arm uses the same outer folds, inner assignments, learning-rate grid, maximum 300-step budget, and three final seeds. Final refit budgets are the median of the three selected-learning-rate inner best steps.
+\item We added tuned FBCSP, supervised JEPA, EEGNet, ShallowConvNet, matched masked reconstruction, and public CBraMod results. A new paired-effects figure shows 20 subject differences, subject-SD bars, and three pretraining-seed means for each principal contrast.
+\item We expanded the evaluation-integrity and EEG-SSL literature, corrected mathematical notation, and distinguished the 2.86M-parameter pretraining system from the 1.08M-parameter downstream encoder.
+\end{enumerate}
+
+We did not complete the full BCI-IV-2a compliance gate, artifact/band-limited controls, a width-by-projection-count grid, or embedded measurements. These are explicit scope reductions or limitations, not claims of reviewer compliance. No corresponding headline claim is retained.
+
+We provide two manuscripts: \path{main_mme.pdf} (clean) and \path{main_mme_marked.pdf} (inline marked comparison). In the marked file, deleted text is red with strikethrough and added text is blue. Deleted figures are reduced and crossed out in red; replacement figures have blue frames. Section, table, and figure locations below refer to the clean revised manuscript.
+
+\section*{Reviewer 1}
+
+\pointRaised{Major comment 1 --- framing and deployment}{A single-corpus 2.86M model is not established as a foundation model; six single-seed, non-monotonic points do not establish scaling laws; and edge deployment is asserted without representative embedded measurements. The wearable examples also have far fewer channels than the 64-channel model. Please retitle and either measure deployment or remove the claim, noting that only the encoder is needed for encoder-mean inference.}
+
+\A We agree. The title is now \emph{Compact SIGReg-Pretrained EEG Encoders: A Retrospective Cross-Subject Study of Linear Probing and Fine-Tuning}. ``Foundation model,'' ``scaling law,'' and ``edge-deployable'' no longer describe our claims. The scaling and capacity sections, wearable examples, laptop-latency argument, cloud-cost estimate, and arithmetic INT4 argument have been removed. We did not perform embedded measurements, so we removed rather than retained the deployment claim.
+
+The Method states that SIGReg pretraining contains 2.86M parameters (1.08M encoder and 1.78M predictor), whereas encoder-mean probing and fine-tuning use only the 1.08M encoder. The masked-reconstruction decoder is likewise discarded. The Discussion explicitly states that no MACs, peak memory, embedded latency, energy, or quantized accuracy were measured.
+
+\Location{Title; Section 3.1 (Architecture); Section 6.3 (Compactness is not a deployment result); Section 6.4 (Limitations).}
+
+\pointRaised{Major comment 2 --- insufficient and under-tuned baselines}{No alternative SSL objective or public pretrained EEG model is evaluated. FBCSP, EEGNet, and ShallowConvNet should use the same LOSO split. The supervised baseline appears under-trained and should be tuned with nested validation and early stopping. Cross-protocol accuracy comparisons are not like-for-like.}
+
+\A We performed the requested controls. Masked raw-patch reconstruction uses the same encoder, subjects, runs, preprocessing, batch order, 10,000-step budget, batch size, optimizer, schedule, clipping, and seeds as SIGReg. Exactly five of 20 patches are masked after the existing normalization, and a linear decoder is trained with masked-patch-only MSE and discarded downstream. Three seeds were completed for each objective.
+
+CBraMod was evaluated with its official checkpoint and all 64 channels using documented preprocessing and FP32 contextual-token mean features. Its documented pretraining corpus is TUEG, with no documented EEGMMIDB overlap. The same outer LOSO, inner subject folds, logistic-probe grid, and per-inner-subject AUC selection were applied. This is an external-corpus public-model comparator, not an architecture-, parameter-, compute-, or preprocessing-matched control.
+
+FBCSP, supervised JEPA, EEGNet, and ShallowConvNet use identical outer and inner subject folds. For every end-to-end model and outer fold, learning rate is selected from $\{10^{-4},5\times10^{-4},10^{-3}\}$ using all 19 outer-training subjects. Inner fits validate every 10 steps, permit termination from step 50, and stop after five evaluations without improvement greater than $10^{-12}$. The final budget is the median of the three selected-rate inner best steps. Across the ten deep runs, 3,122 of 3,600 inner fits stopped by patience; final budgets ranged from 30 to 290 steps. Three final seeds were averaged within each outer subject.
+
+The resulting mean AUCs are:
+\begin{center}
+\small
+\begin{tabular}{lcc}
+\toprule
+Method & Left--right & Rest--activity \\
+\midrule
+Frozen SIGReg, three pretraining seeds & 0.68388 & 0.76556 \\
+Frozen masked reconstruction, three pretraining seeds & 0.55299 & 0.51363 \\
+FBCSP & 0.59859 & 0.72143 \\
+Public CBraMod & 0.60051 & 0.72284 \\
+Supervised JEPA, random initialization & 0.82501 & 0.80943 \\
+EEGNet & 0.90865 & 0.85452 \\
+ShallowConvNet & 0.85238 & 0.87853 \\
+Fine-tuned JEPA, SIGReg initialization & 0.84210 & 0.79159 \\
+Fine-tuned JEPA, masked-reconstruction initialization & 0.71864 & 0.68004 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The strict initialization control changes only the 19 encoder tensors/BatchNorm buffers. Pretrained-minus-random SIGReg $\Delta$AUC is $+0.01710$ for left--right but $-0.01783$ for rest--activity. Masked-reconstruction initialization differences are $-0.10637$ and $-0.12939$. We therefore do not claim that SSL plus probing matches supervised training or that pretraining is uniformly beneficial. Published within-subject, multi-class, or multi-dataset numbers are not compared numerically with our cross-subject binary results.
+
+\Location{Sections 4.2--4.7 (nested evaluation, comparators, early stopping, and initialization); Sections 5.1--5.3 (all results); Tables 1--3; Section 6.1.}
+
+\pointRaised{Major comment 3 --- feature-source and leakage narrative}{The original feature-source conclusion largely reflects different random controls, the predictor-leakage mechanism is untested, and contaminated runs are repeatedly invoked without a controlled ablation. Please identify pilot subjects and justify the fixed probe; nested $C$ selection may change the ranking.}
+
+\A We removed the feature-source ranking, all claims that predictor features caused the earlier inflation, and all invocations of contaminated runs. We did not perform the proposed controlled contamination ablation; consequently, no leakage mechanism is asserted. Subject-disjoint partitioning is treated as standard evaluation hygiene, not as a contribution or evidence for a predictor-specific mechanism.
+
+The analysis fixes encoder mean-pooling for every JEPA result and makes no comparison with predictor or concatenated features. Logistic-regression $C$ is selected within each outer training set from $10^{-6}$ through $10^4$ using mean per-inner-subject AUC, with the smaller $C$ selected on ties. StandardScaler and the classifier are fit on the applicable training partition only. Five random encoders undergo the same procedure for each checkpoint and are averaged within subject before the pretrained-minus-random contrast.
+
+The pilot that informed $\lambda$ and the projection count used subjects 1--3. Because those subjects and the broader 1--20 cohort were used in earlier development, the results remain retrospective even though final pretraining weights and every outer-test fit exclude the relevant test subjects.
+
+\Location{Sections 3.2 and 3.3 (pilot and data); Section 4.2 (nested evaluation and retrospective status); Section 4.3 (fixed encoder-mean probe and nested $C$); Section 6.4 (Limitations).}
+
+\pointRaised{Major comment 4 --- projection-count rule and SIGReg normalization}{The projection-count rule rests on one run, the base model lacks the corresponding control, and the text is inconsistent about $M=256$ versus $M=1024$. A width-by-$M$ multi-seed grid and diagnostics are needed. The CvM normalization and the claimed Epps--Pulley equivalence also require clarification.}
+
+\A We removed the projection-count rule, width comparison, and associated causal interpretation. We did not complete a width-by-$M$ grid or embedding diagnostics, so no rule or sufficiency claim remains. The only $M$ used by the reported SIGReg runs is $M=1024$.
+
+The mathematical description distinguishes the implemented unscaled statistic
+\[
+W^2=\frac{1}{12n}+\sum_{j=1}^{n}\left[F(\xi_{(j)})-\frac{2j-1}{2n}\right]^2
+\]
+from $nW^2$. Under a fixed alternative, $nW^2$ grows with $n$; our implementation uses $W^2$, which approaches the integrated distribution discrepancy. Finite-sample behaviour depends on $n=NK$, and correlated tokens prevent interpreting the loss as a calibrated independent-sample test. Averaging over $M$ does not normalize over $n$. The claimed equivalence of CvM and Epps--Pulley optimization was unsupported and has been deleted. Finite random directions are described as a stochastic Cram\'er--Wold sketch, not exact finite-sample equivalence.
+
+\Location{Section 3.2 (SIGReg objective, Eq. 1--4 and Algorithm 1); Section 6.4 (remaining scope).}
+
+\pointRaised{Major comment 5 --- statistical coverage, data details, and task interpretation}{Most secondary results are single-seed and untested; the claimed $\lambda$ optimum and U shape are unsupported; headline pretraining-seed variance and transfer diagnostics are missing. Constant embeddings, data volume, repetition on the scaling axis, and possible artifact contributions to rest--activity require clarification.}
+
+\A The $\lambda$ curve, scaling curve, capacity table, transfer table, and their claims have been removed. The constant-embedding interpretation and its accuracy inconsistency are removed with them. We agree that the original statistical coverage did not support those conclusions.
+
+We completed three pretraining seeds for each objective. Frozen SIGReg pretraining-seed mean AUCs are 0.69840, 0.67370, and 0.67953 on left--right (SD 0.01291), and 0.76827, 0.76054, and 0.76785 on rest--activity (SD 0.00435). For left--right fine-tuning, SIGReg initialization effects are $+0.04093$, $-0.00230$, and $+0.01267$ across seeds; the corresponding rest--activity effects are all negative. Subject-level effects average pretraining seeds within subject, while seed-mean dispersion is reported separately. Five random-encoder seeds and three downstream final seeds are not counted as pretraining replications. No new confirmatory $p$-values are introduced.
+
+The data description gives approximately five hours of nominal recording for 50 subjects with three approximately two-minute runs. The old scaling axis, which mixed data scale with repetition, has been removed. Rest--activity is explicitly described as potentially containing ocular, muscular, cue-evoked, and neural contributions. We did not complete the suggested artifact, spectral/topographic, or band-limited controls; this remains a stated limitation and no physiological mechanism is claimed. The full cross-dataset gate was also not completed, as stated explicitly in response to Reviewer 2, Comment 5.
+
+\Location{Sections 3.3 and 4.2; Sections 5.1 and 5.3; Figure 2; Section 6.2 (pretraining-seed variability); Section 6.4 (artifact and cross-dataset limitations).}
+
+\pointRaised{Major comment 6 --- internal inconsistencies}{Subject ranges, headline values, figure/table discrepancies, $\lambda$ arithmetic, checkpoint counts, runtime/cost statements, and citations are inconsistent.}
+
+\A We removed the affected scaling, capacity, transfer, $\lambda$, per-fold, and old significance material rather than propagating incompatible values. All revised numerical entries were regenerated from the completed nested-run artifacts. The tables use one aggregation rule: average downstream final seeds within subject, average pretraining seeds within subject where applicable, and then compute means and sample SDs across 20 subjects. Random frozen controls average five random initializations within subject. The historical checkpoint is reported separately from the six new same-host checkpoints.
+
+Independent analyses recomputed all outer metrics and selections from predictions and inner traces, replayed all early-stopping histories, and checked sample and label identities, together with source, configuration, data, and checkpoint hashes. All full artifacts were then retrieved and reaudited locally. The text distinguishes historical RTX 5090 pretraining from new RTX PRO 6000 pretraining and deterministic FP32 downstream execution. No below-\$1 cost or combined cross-hardware runtime is claimed. We corrected the LeJEPA and LeWorldModel attribution and the BIOT citation, and added the ICLR 2025 CBraMod reference.
+
+\Location{Section 4.1 (execution and provenance); Section 4.2 (aggregation); Sections 5.1--5.3 and Tables 1--3; Section 2.1 and the reference list.}
+
+\pointRaised{Minor comment 7 --- notation and unsupported architectural language}{$T$ is overloaded; Algorithm 1 should sample $u^{(1)},\ldots,u^{(M)}$; Cram\'er--Wold should be qualified; and the BatchNorm claim lacks an ablation.}
+
+\A We now use $S$ for temporal samples, $K$ for tokens, $N$ for windows, $n=NK$ for projected observations, and $W^2$ for the CvM statistic. Algorithm 1 explicitly samples $u^{(1)},\ldots,u^{(M)}$. The text restricts Cram\'er--Wold to all directions and population laws and identifies finite-$M$ SIGReg as a stochastic approximation. BatchNorm is described as an architectural choice; ``load-bearing'' and the implication of an ablation were removed. The prediction-loss denominator was corrected to $N(K-1)d$ to match the implemented mean-squared error.
+
+\Location{Section 3.1, especially Eq. 1 and the encoder description; Section 3.2, especially Eq. 2--4 and Algorithm 1.}
+
+\pointRaised{Minor comment 8 --- presentation}{Report very small $p$-values as $p<0.001$, remove internal run/code labels from figures, avoid joining different subject counts as one scaling line, and show seed uncertainty.}
+
+\A The old significance table and scaling/per-fold figures were removed. No $p=0.000$ or internal run names remain in the revised results. The architecture figure contains no result labels and now shows the residual connection.
+
+The new paired-effects figure uses only task and method labels. Each contrast displays 20 subject effects after pretraining-seed averaging, the mean and subject SD, and three pretraining-seed means. The caption explicitly states that the bars are descriptive rather than inferential intervals. Table captions likewise state the seed-then-subject aggregation.
+
+\Location{Figure 1 (revised architecture); Figure 2 and its caption (paired subject and pretraining-seed effects); Tables 1--3 and their captions.}
+
+\pointRaised{Minor comment 9 --- contributions and related work}{Reduce the contribution list, shorten Laya, cite published BIOT, and add BENDR, Banville et al., S-JEPA, compact/embedded decoders, and EEG data-leakage work. A more formal SIGReg treatment would help.}
+
+\A The contribution list now contains three items: the multi-seed matched frozen evaluation, the early-stopped end-to-end/initialization controls, and the bounded interpretation of mixed results. Laya is discussed briefly without a hyperparameter-level summary. BIOT is cited by its NeurIPS 2023 title and proceedings record. BENDR, Banville et al.\ (2021), S-JEPA, EEG-TCNet, Brookshire et al.\ (2024), and ICLR 2025 CBraMod are included. The SIGReg section addresses finite directions, correlated tokens, unscaled CvM, and dependence on the number of projected observations without claiming a new theoretical result.
+
+\Location{Section 1 (Contributions); Sections 2.1--2.4 (Related work); Section 3.2 (formal SIGReg treatment); reference list.}
+
+\section*{Reviewer 2}
+
+\pointRaised{Comment 1 --- independence of selection from evaluation subjects}{Clarify the independence of hyperparameter and model selection from the final evaluation subjects.}
+
+\A Every reported downstream comparison uses outer LOSO over subjects 1--20. Within each outer training set, deterministic three-fold subject assignments support tuning. FBCSP selects component pairs and $C$; linear probes select $C$; end-to-end models select learning rate and early-stopping budget. The outer test subject contributes to none of these decisions. Selection averages one AUC per inner validation subject rather than pooling epochs. Final refit budgets are computed only from the three selected-rate inner best steps.
+
+We also distinguish computational isolation from scientific independence. The cohort had historical development use, and subjects 1--3 informed earlier $\lambda$/$M$ pilot choices. Nested evaluation removes new outer-test tuning but does not convert the study into a confirmatory independent replication.
+
+\Location{Sections 4.2, 4.3, 4.5, 4.6, and 4.7; Sections 3.2 and 6.4 (historical-development limitation).}
+
+\pointRaised{Comment 2 --- scaling and projection-count claims}{Moderate these claims or support them with broader controlled experiments.}
+
+\A We removed both claims and their supporting sections. We did not complete a width-by-projection-count grid, so no scaling law, capacity plateau, or projection-count rule is asserted. The revision focuses on the completed matched comparisons, for which all arms and contrasts are reported.
+
+\Location{Title; Section 1 (narrowed contributions); Section 3.2 (fixed $M=1024$ without a rule); Section 6.4 (scope limitation).}
+
+\pointRaised{Comment 3 --- laptop versus edge measurements}{Distinguish measured laptop performance from prospective edge deployment, specify measurement conditions, and correct the INT4 estimate.}
+
+\A We removed the edge-deployment claim, INT4 footprint estimate, and laptop-latency argument rather than presenting arithmetic as a device measurement. Parameter counts are reported only as model size. Future deployment work is conditioned on measuring MACs, peak memory, latency, energy, and post-quantization accuracy on a specified target and channel montage.
+
+\Location{Section 3.1 (parameter accounting); Section 6.3 (Compactness is not a deployment result); Section 6.5 (Future work).}
+
+\pointRaised{Comment 4 --- baseline comparability and supervised budget}{Ensure comparable baseline protocols and justify the supervised training budget.}
+
+\A FBCSP, supervised JEPA, EEGNet, and ShallowConvNet use the same outer and inner subject folds. All end-to-end arms use the same learning-rate grid, optimizer, maximum 300-step budget, warm-up, class weighting, and three final seeds. Inner-only early stopping now selects checkpoints, and each final refit budget is the median of the three selected-rate inner best steps. The previous fixed-300-step results are retained only as sensitivity evidence and are not mixed with the primary analysis. The baselines outperform both frozen objectives on both tasks, and the revised conclusions state this directly.
+
+\Location{Sections 4.5--4.7; Section 5.2; Table 2; Section 6.1.}
+
+\pointRaised{Comment 5 --- cross-dataset evidence}{Provide absolute cross-dataset results, uncertainty estimates, and evidence that the padding advantage is reproducible.}
+
+\A We did not complete the requested full BCI-IV-2a evaluation. This is a scope reduction, and we do not present it as compliance. The original cross-dataset experiment, delta-relative presentation, and padding recommendation have been removed. No BCI-IV-2a result remains in the title, abstract, results, data availability, or conclusion.
+
+A compliant future evaluation would require all nine subjects, absolute per-subject metrics, LOSO with nested training-only tuning, independent random controls, multiple pretraining seeds, matched full-channel-padding and channel-matched pretraining, and compute accounting. Until that work is complete, cross-dataset transfer and representational-redundancy explanations remain unevaluated.
+
+\Location{Section 6.4 (explicit cross-dataset scope reduction); Section 6.5 (required future gate).}
+
+\pointRaised{Comment 6 --- collapse/leakage explanations and statistical assumptions}{Support these explanations with diagnostics or qualify them; justify statistical assumptions and avoid treating nonsignificance as equivalence.}
+
+\A We removed the collapse and predictor-leakage explanations, contaminated-run comparisons, and old significance/equivalence language. We did not add the diagnostics needed for those mechanisms, so none is retained. The remaining comparisons are retrospective descriptive summaries with explicit subject-level and pretraining-seed dispersion. We do not use a nonsignificant result to claim equivalence, and we do not transfer old $p$-values to new protocols. The SIGReg text distinguishes a finite, correlated-token training sketch from the population-level Cram\'er--Wold statement.
+
+\Location{Section 3.2; Section 4.2; Table 3 and Figure 2; Sections 6.1--6.2 and 6.4.}
+
+\pointRaised{Final consistency request}{Reconcile subject counts, numerical discrepancies, and the $\lambda$--accuracy description; ensure conclusions reflect the evidence.}
+
+\A The revised manuscript uses only the final pretraining cohort (51--100) and evaluation cohort (1--20). The earlier alternative cohort ranges and $\lambda$ curve are removed. All retained values come from the validated nested-run artifacts and share the stated seed-then-subject aggregation. The conclusion now reports the positive frozen SIGReg contrasts, the negative masked-reconstruction results, the stronger end-to-end supervised baselines, the task-dependent SIGReg initialization effects, and the observed pretraining-seed variability.
+
+\Location{Sections 3.3 and 4.1--4.2; Sections 5.1--5.3; Section 7 (Conclusion).}
+
+\section*{Closing statement}
+
+The reviewers' central concern was that the claims did not match the evidence. The revision removes unsupported claims and completes the requested multi-seed, alternative-SSL, public-pretrained, nested early-stopping, and supervised-baseline controls. The resulting paper is a retrospective, single-corpus study with objective-, task-, adaptation-, and seed-dependent findings. It does not claim a general foundation model, scaling law, universal SIGReg superiority, cross-dataset recipe, or edge-ready system. The incomplete cross-dataset, artifact-specific, projection-grid, and embedded work is stated plainly rather than recast as completed validation.
+
+\end{document}

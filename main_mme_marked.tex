@@ -1,0 +1,1914 @@
+\documentclass[10pt,a4paper]{article}
+
+% -------- Fonts & layout (Extrica: Times, 10 pt, 15 mm margins) --------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{mathptmx}                      % Times text + math
+\usepackage[margin=15mm]{geometry}
+\usepackage{setspace}\singlespacing
+
+% -------- Packages --------
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\graphicspath{{figures/}{../runs/}{runs/}}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+\usepackage{caption}
+% Extrica caption style: "Fig. 1. Description" / "Table 1. Description"
+\captionsetup[figure]{name=Fig.,labelsep=period,font=small}
+\captionsetup[table]{name=Table,labelsep=period,font=small}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise]{cleveref}
+% Cross-reference wording per Extrica: Fig. 1 / Table 1 / Eq. (1)
+\crefname{figure}{Fig.}{Figs.}      \Crefname{figure}{Fig.}{Figs.}
+\crefname{table}{Table}{Tables}     \Crefname{table}{Table}{Tables}
+\crefname{equation}{Eq.}{Eqs.}      \Crefname{equation}{Eq.}{Eqs.}
+\crefformat{equation}{Eq.~(#2#1#3)} \Crefformat{equation}{Eq.~(#2#1#3)}
+\crefname{section}{Section}{Sections}       \Crefname{section}{Section}{Sections}
+\crefname{subsection}{Section}{Sections}    \Crefname{subsection}{Section}{Sections}
+\crefname{algorithm}{Algorithm}{Algorithms} \Crefname{algorithm}{Algorithm}{Algorithms}
+
+% Editorial markers are off in the submission build (no-ops).
+\providecommand{\todo}[1]{}
+\providecommand{\note}[1]{}
+
+\providecommand{\IEEEPARstart}[2]{#1#2}
+
+
+\hypersetup{hypertexnames=false}
+\setlength{\fboxsep}{0pt}
+%DIF PREAMBLE EXTENSION ADDED BY LATEXDIFF
+%DIF UNDERLINE PREAMBLE %DIF PREAMBLE
+\RequirePackage[normalem]{ulem} %DIF PREAMBLE
+\RequirePackage{color}\definecolor{RED}{rgb}{1,0,0}\definecolor{BLUE}{rgb}{0,0,1} %DIF PREAMBLE
+\providecommand{\DIFadd}[1]{{\protect\color{blue}#1}} %DIF PREAMBLE (uwave dropped: pathologically slow on whole-document rewrites)
+\providecommand{\IEEEPARstart}[2]{#1#2} %DIF shim: cmd appears in deleted old text
+\providecommand{\DIFdel}[1]{{\protect\color{red}\sout{#1}}} %DIF PREAMBLE
+%DIF SAFE PREAMBLE %DIF PREAMBLE
+\providecommand{\DIFaddbegin}{} %DIF PREAMBLE
+\providecommand{\DIFaddend}{} %DIF PREAMBLE
+\providecommand{\DIFdelbegin}{} %DIF PREAMBLE
+\providecommand{\DIFdelend}{} %DIF PREAMBLE
+\providecommand{\DIFmodbegin}{} %DIF PREAMBLE
+\providecommand{\DIFmodend}{} %DIF PREAMBLE
+%DIF FLOATSAFE PREAMBLE %DIF PREAMBLE
+\providecommand{\DIFaddFL}[1]{\DIFadd{#1}} %DIF PREAMBLE
+\providecommand{\DIFdelFL}[1]{\DIFdel{#1}} %DIF PREAMBLE
+\providecommand{\DIFaddbeginFL}{} %DIF PREAMBLE
+\providecommand{\DIFaddendFL}{} %DIF PREAMBLE
+\providecommand{\DIFdelbeginFL}{} %DIF PREAMBLE
+\providecommand{\DIFdelendFL}{} %DIF PREAMBLE
+\providecommand{\DIFscaledelfig}{0.5}
+%DIF HIGHLIGHTGRAPHICS PREAMBLE %DIF PREAMBLE
+\RequirePackage{settobox} %DIF PREAMBLE
+\RequirePackage{letltxmacro} %DIF PREAMBLE
+\newsavebox{\DIFdelgraphicsbox} %DIF PREAMBLE
+\newlength{\DIFdelgraphicswidth} %DIF PREAMBLE
+\newlength{\DIFdelgraphicsheight} %DIF PREAMBLE
+% store original definition of \includegraphics %DIF PREAMBLE
+\LetLtxMacro{\DIFOincludegraphics}{\includegraphics} %DIF PREAMBLE
+\providecommand{\DIFaddincludegraphics}[2][]{{\color{blue}\fbox{\DIFOincludegraphics[#1]{#2}}}} %DIF PREAMBLE
+\providecommand{\DIFdelincludegraphics}[2][]{% %DIF PREAMBLE
+	\sbox{\DIFdelgraphicsbox}{\DIFOincludegraphics[#1]{#2}}% %DIF PREAMBLE
+	\settoboxwidth{\DIFdelgraphicswidth}{\DIFdelgraphicsbox} %DIF PREAMBLE
+	\settoboxtotalheight{\DIFdelgraphicsheight}{\DIFdelgraphicsbox} %DIF PREAMBLE
+	\scalebox{\DIFscaledelfig}{% %DIF PREAMBLE
+		\parbox[b]{\DIFdelgraphicswidth}{\usebox{\DIFdelgraphicsbox}\\[-\baselineskip] \rule{\DIFdelgraphicswidth}{0em}}\llap{\resizebox{\DIFdelgraphicswidth}{\DIFdelgraphicsheight}{% %DIF PREAMBLE
+				\setlength{\unitlength}{\DIFdelgraphicswidth}% %DIF PREAMBLE
+				\begin{picture}(1,1)% %DIF PREAMBLE
+					\thicklines\linethickness{2pt} %DIF PREAMBLE
+					{\color[rgb]{1,0,0}\put(0,0){\framebox(1,1){}}}% %DIF PREAMBLE
+					{\color[rgb]{1,0,0}\put(0,0){\line( 1,1){1}}}% %DIF PREAMBLE
+					{\color[rgb]{1,0,0}\put(0,1){\line(1,-1){1}}}% %DIF PREAMBLE
+				\end{picture}% %DIF PREAMBLE
+			}\hspace*{3pt}}} %DIF PREAMBLE
+} %DIF PREAMBLE
+\LetLtxMacro{\DIFOaddbegin}{\DIFaddbegin} %DIF PREAMBLE
+\LetLtxMacro{\DIFOaddend}{\DIFaddend} %DIF PREAMBLE
+\LetLtxMacro{\DIFOdelbegin}{\DIFdelbegin} %DIF PREAMBLE
+\LetLtxMacro{\DIFOdelend}{\DIFdelend} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFaddbegin}{\DIFOaddbegin \let\includegraphics\DIFaddincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFaddend}{\DIFOaddend \let\includegraphics\DIFOincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFdelbegin}{\DIFOdelbegin \let\includegraphics\DIFdelincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFdelend}{\DIFOaddend \let\includegraphics\DIFOincludegraphics} %DIF PREAMBLE
+\LetLtxMacro{\DIFOaddbeginFL}{\DIFaddbeginFL} %DIF PREAMBLE
+\LetLtxMacro{\DIFOaddendFL}{\DIFaddendFL} %DIF PREAMBLE
+\LetLtxMacro{\DIFOdelbeginFL}{\DIFdelbeginFL} %DIF PREAMBLE
+\LetLtxMacro{\DIFOdelendFL}{\DIFdelendFL} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFaddbeginFL}{\DIFOaddbeginFL \let\includegraphics\DIFaddincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFaddendFL}{\DIFOaddendFL \let\includegraphics\DIFOincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFdelbeginFL}{\DIFOdelbeginFL \let\includegraphics\DIFdelincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFdelendFL}{\DIFOaddendFL \let\includegraphics\DIFOincludegraphics} %DIF PREAMBLE
+%DIF AMSMATHULEM PREAMBLE %DIF PREAMBLE
+\makeatletter %DIF PREAMBLE
+\let\sout@orig\sout %DIF PREAMBLE
+\renewcommand{\sout}[1]{\ifmmode\text{\sout@orig{\ensuremath{#1}}}\else\sout@orig{#1}\fi} %DIF PREAMBLE
+\makeatother %DIF PREAMBLE
+%DIF END PREAMBLE EXTENSION ADDED BY LATEXDIFF
+\makeatletter
+\renewcommand{\DIFaddbegin}{}
+\renewcommand{\DIFaddend}{}
+\renewcommand{\DIFdelbegin}{}
+\renewcommand{\DIFdelend}{}
+\renewcommand{\DIFaddbeginFL}{}
+\renewcommand{\DIFaddendFL}{}
+\renewcommand{\DIFdelbeginFL}{}
+\renewcommand{\DIFdelendFL}{}
+\makeatother
+\emergencystretch=3em
+\sloppy
+\hfuzz=1pt
+\pdfstringdefDisableCommands{%
+  \def\DIFadd#1{#1}%
+  \def\DIFdel#1{#1}%
+  \def\DIFaddFL#1{#1}%
+  \def\DIFdelFL#1{#1}%
+  \def\sout#1{#1}%
+  \def\DIFaddbegin{}\def\DIFaddend{}%
+  \def\DIFdelbegin{}\def\DIFdelend{}%
+}
+\begin{document}
+\title{\bfseries \DIFdel{Edge-Deployable EEG Foundation Models: Scaling Laws and Cross-Dataset Transfer for Compact SIGReg-Pretrained Encoders}\\[6pt]\DIFadd{Compact SIGReg-Pretrained EEG Encoders: A Retrospective Cross-Subject Study of Linear Probing and Fine-Tuning}}
+\author{%
+  Ping Liang$^{1}$, Anton Louise P. De Ocampo$^{1,*}$\\[6pt]
+  \normalsize $^{1}$Department of Electronics Engineering, Batangas State
+  University, Batangas City 4200, Philippines\\[3pt]
+  \normalsize E-mail: 22-07901@g.batstate-u.edu.ph (P.~Liang);
+  antonlouise.deocampo@ieee.org (A.~L.~P.~De Ocampo)\\[3pt]
+  \normalsize $^{*}$Corresponding author%
+}
+\date{}
+\maketitle
+\noindent{\small\textbf{Revision markup:} {\color{red}\sout{red strikethrough}} denotes deleted text; {\color{blue}blue text} denotes added text. Deleted figures are reduced and crossed out in red; added figures have blue frames. Original and revised float numbers are retained for comparison.}
+
+
+\begin{abstract}
+\DIFdelbegin \DIFdel{Self-supervised EEGrepresentation learning has converged on foundation-scale
+recipes (tens of thousands
+of hours, 5\textendash 10\,M$+$ parameters, multi-GPU). The compact,
+single-corpus regime in which most laboratories and on-device applications
+operate is uncharacterized, and standard cross-subject probes can be
+silently inflated by subject leakage. We address both gaps using
+}\textbf{\DIFdel{EEG-LeJEPA}}%DIFAUXCMD
+\DIFdel{, }\DIFdelend \DIFaddbegin \DIFadd{The value of compact self-supervised electroencephalography (EEG) pretraining depends on the objective, downstream task, and adaptation procedure. We retrospectively evaluate }\DIFaddend a 2.86\DIFdelbegin \DIFdel{\,M-parameter Joint-Embedding Predictive
+Architecture trained with }\DIFdelend \DIFaddbegin \DIFadd{-million-parameter joint-embedding predictive architecture on EEGMMIDB, with subject-disjoint pretraining on subjects 51--100 and nested leave-one-subject-out evaluation on subjects 1--20. Three same-host seeds each compare }\DIFaddend Sketched Isotropic Gaussian Regularization (SIGReg) \DIFdelbegin \DIFdel{as a leakage-clean testbed. Pretrained for
+10}%DIFDELCMD < {%%%
+\DIFdel{, }%DIFDELCMD < }%%%
+\DIFdel{000 steps on 50 EEGMMIDB subjects (51--100, disjoint from evaluation)
+in under 15 minutes on a single consumer GPU, it reaches 68.6\,\%/0.751\,AUC
+on rest-versus-activity and 62.1\,\%/0.690\,AUC on left-versus-right motor imagery via a frozen-encoder linear probe (LOSO; subjects 1--20 strictly
+held out); both gains over a }\DIFdelend \DIFaddbegin \DIFadd{with matched masked raw-patch reconstruction. Frozen probes include architecture-matched random controls, tuned filter-bank common spatial patterns, and public CBraMod. End-to-end controls use supervised JEPA, EEGNet, ShallowConvNet, nested early stopping, and three downstream seeds. Frozen SIGReg attains mean AUCs of 0.68388 for left--right motor imagery and 0.76556 for rest--activity, compared with 0.55238 and 0.61877 for random features and 0.55299 and 0.51363 for masked reconstruction. SIGReg exceeds CBraMod (0.60051 and 0.72284), although that comparison is neither architecture- nor compute-matched. All three }\DIFaddend random-initialized \DIFdelbegin \DIFdel{identical architecture are
+large and significant ($+11.7$ and $+10.9$\,pp; Benjamini--Hochberg
+$q<0.002$). Three transferable findings emerge. First, under the disjoint
+split, predictor-derived feature sources lose their apparent advantage and
+the simple encoder mean-pool is the strongest and most trustworthy source. Second, the SIGReg projection count must scale with embedding width: an
+isolation run shows a 2.4$\times$ larger model collapses 8.3\,pp on left-vs-right MI when only $M$ is reduced; at properly-scaled $M$ it is
+modestly but consistently better across three seeds ($+1.3$ to $+2.0$\,pp).
+Third, channel-padded cross-dataset transfer outperforms channel-matched
+re-pretraining }\DIFdelend \DIFaddbegin \DIFadd{end-to-end baselines outperform both frozen objectives. Fine-tuned SIGReg changes AUC by $+0.01710$ on left--right }\DIFaddend (\DIFdelbegin \DIFdel{$+4.9$ vs. \ $+1.5$\,pp). A SIGReg-weight ablation confirms
+complete representational collapse at $\lambda{=}0$; the SSL$+$probe pipeline
+matches supervised-from-scratch on left}\DIFdelend \DIFaddbegin \DIFadd{12}\DIFaddend /\DIFdelbegin \DIFdel{right MI ($-0.2$\,pp, n. s.) and exceeds it on rest}\DIFdelend \DIFaddbegin \DIFadd{20 subjects higher) but $-0.01783$ on rest--activity (8}\DIFaddend /\DIFdelbegin \DIFdel{activity ($+8.4$\,pp, $p<0.001$)}\DIFdelend \DIFaddbegin \DIFadd{20 higher); one of three left--right seed-mean effects is negative. Masked-reconstruction initialization reduces AUC by 0.10637 and 0.12939, respectively. Thus, SIGReg is beneficial under this frozen protocol, but initialization effects are task-, objective-, and seed-dependent. The study remains retrospective and single-corpus; cross-dataset, artifact-specific, and deployment claims are not supported}\DIFaddend .
+\end{abstract}
+
+
+\vspace{4pt}
+\noindent\textbf{Keywords:} \DIFdel{EEG; brain--computer interface; self-supervised learning; joint-embedding predictive architecture; mathematical models in engineering; edge deployment; motor imagery; scaling laws.} \DIFadd{EEG; brain--computer interface; self-supervised learning; joint-embedding predictive architecture; SIGReg; cross-subject evaluation; motor imagery; nested validation.}
+
+\section{Introduction}
+\label{sec:intro}
+
+\IEEEPARstart{S}{elf}-supervised representation learning \DIFdelbegin \DIFdel{has transformed
+language and vision, and is now reshaping }\DIFdelend \DIFaddbegin \DIFadd{offers a way to reuse unlabelled }\DIFaddend electroencephalography (EEG) \DIFdelbegin \DIFdel{analysis. Large EEG foundation models---LaBraM~\mbox{%DIFAUXCMD
+\cite{labram2024}}\hskip0pt%DIFAUXCMD
+, EEGPT~\mbox{%DIFAUXCMD
+\cite{eegpt2024}}\hskip0pt%DIFAUXCMD
+, NeuroLM~\mbox{%DIFAUXCMD
+\cite{neurolm2025}}\hskip0pt%DIFAUXCMD
+, BIOT~\mbox{%DIFAUXCMD
+\cite{biot2023}}\hskip0pt%DIFAUXCMD
+---pretrain on thousands of hours of EEG with 5--10\,M$+$
+parameters on multi-GPU clusters, and transfer via fine-tuning or linear
+probing to clinical and brain--computer interface (BCI) tasks. These methods establish that scale helps, but their compute and parameter budgets
+are incompatible with on-device deployment in wearable EEG hardware (Muse, OpenBCI, Neurosity Crown, Smartbuds-class earbud devices) where latency,
+energy, and memory budgets are measured in milliseconds, milliwatts, and megabytes respectively.
+}\DIFdelend \DIFaddbegin \DIFadd{recordings across downstream tasks. Contrastive and predictive approaches such as BENDR and the clinical-EEG objectives of Banville et al.\ established the value of matched random-initialization controls and subject-aware evaluation~\mbox{%DIFAUXCMD
+\cite{kostas2021bendr,banville2021}}\hskip0pt%DIFAUXCMD
+. More recent models, including LaBraM, EEGPT, NeuroLM, and BIOT, pursue broad transfer across datasets and recording configurations~\mbox{%DIFAUXCMD
+\cite{labram2024,eegpt2024,neurolm2025,biot2023}}\hskip0pt%DIFAUXCMD
+. These advances do not answer a narrower practical question: when a laboratory pretrains one compact model on one corpus, does the resulting initialization improve classification for unseen subjects, and does the answer survive strong supervised baselines and end-to-end adaptation?
+}\DIFaddend 
+
+\DIFdelbegin \emph{\DIFdel{When does compact SSL pretraining actually help on EEG, and how should
+practitioners spend a limited compute budget?}} %DIFAUXCMD
+\DIFdel{The contemporary literature
+provides partial answers. LeJEPA~\mbox{%DIFAUXCMD
+\cite{lejepa2025} }\hskip0pt%DIFAUXCMD
+introduced the }\DIFdelend \DIFaddbegin \DIFadd{We study the question with EEG-LeJEPA, a joint-embedding predictive architecture (JEPA) regularized by }\DIFaddend Sketched Isotropic Gaussian Regularization (SIGReg)\DIFdelbegin \DIFdel{anti-collapse objective and a
+small JEPA-style world model demonstrating $\sim$15\,M parameterstrained on
+a single GPU could be competitive at world-modelling. Concurrent work
+Laya~\mbox{%DIFAUXCMD
+\cite{laya2026} }\hskip0pt%DIFAUXCMD
+applied LeJEPA to EEG at foundation scale (29}%DIFDELCMD < {%%%
+\DIFdel{,}%DIFDELCMD < }%%%
+\DIFdel{000
+hours of EEG, 20}%DIFDELCMD < {%%%
+\DIFdel{,}%DIFDELCMD < }%%%
+\DIFdel{940 subjects, two L40S GPUs), establishing that latent
+prediction outperforms reconstruction-based pretrainingon clinical EEG
+benchmarks under }\emph{\DIFdel{cross-dataset evaluation}}%DIFAUXCMD
+\DIFdel{: EEGMMIDB and BCI Competition~IV
+are held out from Laya's pretraining and pooled into multi-dataset downstream
+benchmarks, on which no SSL foundation model exceeds 0.51 balanced accuracy
+on left-versus-right motor imagery~\mbox{%DIFAUXCMD
+\cite[Tab.~1]{laya2026}}\hskip0pt%DIFAUXCMD
+. The complementary
+}\emph{\DIFdel{in-distribution single-corpus regime}}%DIFAUXCMD
+\DIFdel{---relevant to many applied EEG
+settings where a research lab pretrains and evaluates on a focused corpus
+realistic to its experimental design---is notaddressed. Neither paper
+characterizes the small-scale scaling regime, the SIGReg-weight optimum, or
+the cross-dataset channel-transfer behaviour that practitioners face when
+deploying a single pretrained encoder across heterogeneous downstream
+recording rigs. }\DIFdelend \DIFaddbegin \DIFadd{~\mbox{%DIFAUXCMD
+\cite{lejepa2025}}\hskip0pt%DIFAUXCMD
+. The full pretraining model has 2.86 million parameters; the encoder used for downstream classification has 1.08 million. The predictor is used only during SIGReg pretraining. All pretraining uses EEGMMIDB subjects 51--100, whereas downstream evaluation concerns subjects 1--20. Subject-disjoint pretraining is necessary but is not, by itself, a methodological contribution. Moreover, the evaluation cohort was used during earlier development, including a three-subject pilot. We therefore frame every result as retrospective and descriptive rather than confirmatory.
+}\DIFaddend 
+
+\DIFdelbegin \DIFdel{This paper fills that gap. We present }\textbf{\DIFdel{EEG-LeJEPA}}%DIFAUXCMD
+\DIFdel{, }\DIFdelend \DIFaddbegin \DIFadd{The revised study asks three linked questions. First, do frozen pretrained features outperform architecture-matched random features, matched masked reconstruction, a tuned conventional pipeline, and }\DIFaddend a \DIFdelbegin \DIFdel{2.86\,M-parameter
+encoder-plus-causal-predictor architecture trained with
+SIGReg~\mbox{%DIFAUXCMD
+\cite{lejepa2025} }\hskip0pt%DIFAUXCMD
+on 50 subjects of EEGMMIDB motor-imagery data---a
+deliberately compact-scale recipe runnable on a single consumer GPU in 10
+minutes. Across six (data, compute) operating points we map the scaling law, we explicitly characterize the SIGReg-weight optimum, and we compare two
+strategies for cross-dataset transfer (channel padding vs.\ channel-matched
+pretraining). We compare against (i) a randomly-initialized identical
+architecture as the no-pretraining control and (ii) the same architecture
+trained end-to-end with supervised cross-entropy as the no-SSL control.
+}\DIFdelend \DIFaddbegin \DIFadd{public pretrained comparator under the same outer folds? Second, how do frozen probes compare with end-to-end supervised models when learning rates and stopping budgets are selected using only inner-training subjects? Third, if the architecture and downstream optimization are otherwise fixed, what changes when only the encoder initialization is replaced by each pretrained state, and how variable is that effect across pretraining seeds?
+}\DIFaddend 
+
+\subsection*{Contributions}
+
+
+
+\begin{enumerate}
+\item\DIFdel{ \textbf{A leakage-clean evaluation protocol for cross-subject EEG
+self-supervised learning.} Under a strictly disjoint pretraining/evaluation
+subject split, predictor-derived feature sources lose their apparent
+advantage and the simple encoder mean-pool is the strongest and only
+consistently significant source on both EEGMMIDB binary tasks
+(left-vs-right MI $+10.9$\,pp; rest-vs-activity $+11.7$\,pp; both $q<0.002$
+after Benjamini--Hochberg correction). The protocol is directly reusable
+for any EEG-SSL study.
+
+}\item\DIFdel{ \textbf{The SIGReg projection-count rule.} Holding architecture,
+data, and step count fixed and varying \emph{only} the Cram\'er--Wold
+projection count $M$, a 2.4$\times$ larger encoder (256-d embedding)
+collapses on left-vs-right MI from 0.650 ($M{=}1024$) to 0.567
+($M{=}256$) and drops \emph{below} the 192-d base model, reproducing a
+spurious ``larger-model regresses'' artifact. $M$ must scale with
+embedding width---a previously unreported practical pitfall when applying
+SIGReg-style isotropy regularizers across model widths.
+
+}\item\DIFdel{ \textbf{Characterization of the compact, single-corpus, single-GPU
+regime.} Across six (data, compute) operating points (3--89 subjects,
+200--30k training steps) under the leakage-free split, best-source AUC
+rises and plateaus near 0.76; at the plateau, a 2.4$\times$ larger model
+is modestly but consistently better at matched data ($+1.3$ to
+$+2.0$\,pp on encoder mean-pool, seed-stable across three seeds), so the
+compact model is a deliberate accuracy/size trade-off rather than a
+capacity-optimal point. End-to-end pretraining$+$probe runs in under
+15\,minutes on a single consumer GPU at total cost below \$1, with the
+EEGMMIDB headline tasks reaching $68.6\,\%/0.751$\,AUC
+(rest-vs-activity) and $62.1\,\%/0.690$\,AUC (left-vs-right MI).
+
+}\item\DIFdel{ \textbf{A counterintuitive cross-dataset transfer recipe.}
+Channel-padded transfer from the full-channel pretrained encoder
+\emph{outperforms} channel-matched re-pretraining ($+4.9$ vs.\
+$+1.5$\,pp on encoder mean-pool, EEGMMIDB$\to$BCI-IV-2a). For
+practitioners deploying a single pretrained encoder across heterogeneous
+montages, this argues for pretraining at the richest available montage
+and zero-padding at inference rather than re-pretraining per montage.
+
+}\item\DIFdel{ \textbf{A SIGReg-weight ablation with empirical anti-collapse
+validation.} Across $\lambda \in \{0, 0.1, 0.3, 1.0, 3.0, 10.0\}$ the
+downstream-accuracy curve is sharply U-shaped with an optimum at
+$\lambda{=}1.0$ and \emph{complete representational collapse} at
+$\lambda{=}0$ (probe accuracy regresses to exactly chance), complementing
+the theoretical analysis of~\cite{lejepa2025} with a direct empirical
+demonstration.
+
+}\item\DIFdel{ \textbf{A direct comparison to supervised-from-scratch training}
+of the identical architecture: the SSL$+$linear-probe pipeline ties
+supervised training on left-vs-right MI ($-0.2$\,pp, n.s.) and
+significantly exceeds it on rest-vs-activity ($+8.4$\,pp, $p<0.001$),
+while a single frozen encoder serves both downstream tasks at sub-second
+per-task probing cost.
+
+}\item\DIFdel{ \textbf{A complete reproducibility package.} 39 unit tests across
+six test modules; trained checkpoints (six $\lambda$-ablation checkpoints
+plus the scaling, capacity multi-seed, $M$-isolation, and channel-transfer
+checkpoints); per-fold CSV outputs for every reported table; the
+dependency-free significance scripts; and end-to-end training$+$probe
+runtime under 15 minutes on a single consumer GPU. Code, configurations,
+and checkpoints released at \url{https://github.com/lifeinpassion/eeg-lejepa}.
+}\end{enumerate}
+\begin{enumerate}
+\item\DIFadd{ \textbf{A multi-seed matched frozen-feature evaluation.} We use outer leave-one-subject-out (LOSO) evaluation and deterministic inner subject folds to tune every downstream comparator. Three SIGReg and three masked-reconstruction checkpoints are compared with five random-encoder controls, filter-bank common spatial patterns (FBCSP), and public CBraMod, with per-inner-subject area under the receiver-operating-characteristic curve (AUC) as the selection criterion.
+}\item\DIFadd{ \textbf{Early-stopped end-to-end controls and initialization contrasts.} We evaluate the same encoder architecture trained from scratch, EEGNet, and ShallowConvNet with inner-only early stopping and fold-specific final refit budgets. Each pretrained arm strictly replaces only the 19 encoder tensors and BatchNorm buffers, preserving the seed-matched random classification head, folds, optimization, and random-number-stream construction.
+}\item\DIFadd{ \textbf{A complete, bounded account of mixed results.} Frozen SIGReg features outperform random and masked-reconstruction features on mean AUC, but underperform the evaluated end-to-end supervised models. SIGReg initialization modestly improves average left--right AUC yet lowers rest--activity AUC, with additional variation across pretraining seeds. We report subject-level paired differences and separate upstream-seed summaries without claiming general SIGReg superiority, a scaling law, cross-dataset transfer, or embedded-deployment readiness.
+}\end{enumerate}
+
+
+
+\DIFdelbegin \DIFdel{The remainder of the paper is organized as follows.
+\mbox{%DIFAUXCMD
+\cref{sec:related} }\hskip0pt%DIFAUXCMD
+surveys EEG foundation models and SSL anti-collapse
+mechanisms with explicit relation to concurrent work
+\mbox{%DIFAUXCMD
+\cite{laya2026}}\hskip0pt%DIFAUXCMD
+. \mbox{%DIFAUXCMD
+\cref{sec:method} }\hskip0pt%DIFAUXCMD
+presents the EEG-LeJEPA architecture
+and SIGReg objective. \mbox{%DIFAUXCMD
+\cref{sec:experiments} }\hskip0pt%DIFAUXCMD
+details the empirical setup
+and downstream evaluation protocols. \mbox{%DIFAUXCMD
+\cref{sec:results} }\hskip0pt%DIFAUXCMD
+presents the scaling, ablation and transfer results . \mbox{%DIFAUXCMD
+\cref{sec:discussion} }\hskip0pt%DIFAUXCMD
+situates
+our findings against published EEG foundation models and outlines
+limitations and future work. \mbox{%DIFAUXCMD
+\cref{sec:conclusion} }\hskip0pt%DIFAUXCMD
+concludes}\DIFdelend \DIFaddbegin \DIFadd{All reported numerical artifacts retain predictions, inner-validation traces, data hashes, checkpoint hashes, and snapshots of the source code and configuration. \mbox{%DIFAUXCMD
+\cref{sec:related} }\hskip0pt%DIFAUXCMD
+positions the study, \mbox{%DIFAUXCMD
+\cref{sec:method} }\hskip0pt%DIFAUXCMD
+defines the model and data, \mbox{%DIFAUXCMD
+\cref{sec:experiments} }\hskip0pt%DIFAUXCMD
+specifies the matched protocols, and \mbox{%DIFAUXCMD
+\cref{sec:results} }\hskip0pt%DIFAUXCMD
+reports the frozen and end-to-end results before their limitations are examined in \mbox{%DIFAUXCMD
+\cref{sec:discussion}}\hskip0pt%DIFAUXCMD
+}\DIFaddend .
+
+
+\section{Related \DIFdelbegin \DIFdel{Work}\DIFdelend\ \DIFaddbegin \DIFadd{work}\DIFaddend }
+\label{sec:related}
+
+\subsection{\DIFaddbegin \DIFadd{Self-supervised }\DIFaddend EEG \DIFdelbegin \DIFdel{foundation models}\DIFdelend\ \DIFaddbegin \DIFadd{representation learning}\DIFaddend }
+
+\DIFdelbegin \DIFdel{Large pretrained EEGencoders have proliferated in the past two years. LaBraM
+(ICLR 2024 Spotlight)~\mbox{%DIFAUXCMD
+\cite{labram2024} }\hskip0pt%DIFAUXCMD
+pretrains a $\sim$5--10\,M-parameter
+transformer on 2}%DIFDELCMD < {%%%
+\DIFdel{, }%DIFDELCMD < }%%%
+\DIFdel{500 hours of EEG across 20 datasets with a vector-quantized
+neural spectrum predictionobjective, reporting state-of-the-art results on
+TUH abnormal detection and several BCI tasks. EEGPT ~\mbox{%DIFAUXCMD
+\cite{eegpt2024} }\hskip0pt%DIFAUXCMD
+(NeurIPS
+2024) reaches similar scale with a mask-based dual self-supervised objective
+combining temporal and spatial alignment. NeuroLM~\mbox{%DIFAUXCMD
+\cite{neurolm2025} }\hskip0pt%DIFAUXCMD
+(ICLR
+2025) frames EEG as a foreign language with a text-aligned neural tokenizer
+and language-model backbone, enabling multi-task learning. BIOT }\DIFdelend \DIFaddbegin \DIFadd{BENDR adapted contrastive representation learning to multi-channel EEG}\DIFaddend ~\DIFdelbegin \DIFdel{\mbox{%DIFAUXCMD
+\cite{biot2023}
+}\hskip0pt%DIFAUXCMD
+generalizes the approach across biosignals (EEG, ECG, EMG) via power-spectral
+tokenization. All of these are trained on large multi-GPU clusters with training budgets measured in thousands of GPU-hours, and parameter counts
+above 5\,M. Our work targets the substantially smaller scale where the entire
+pretraining$+$evaluation pipeline runs on a single consumer GPU in under 15
+minutes}\DIFdelend \DIFaddbegin \DIFadd{\mbox{%DIFAUXCMD
+\cite{kostas2021bendr}}\hskip0pt%DIFAUXCMD
+, while Banville et al.\ evaluated temporal-context and contrastive objectives on clinical EEG with explicit attention to downstream controls~\mbox{%DIFAUXCMD
+\cite{banville2021}}\hskip0pt%DIFAUXCMD
+. Larger models subsequently expanded the data and task scope: LaBraM uses neural-spectrum prediction~\mbox{%DIFAUXCMD
+\cite{labram2024}}\hskip0pt%DIFAUXCMD
+, EEGPT combines masked reconstruction with spatiotemporal alignment~\mbox{%DIFAUXCMD
+\cite{eegpt2024}}\hskip0pt%DIFAUXCMD
+, NeuroLM connects EEG and language representations~\mbox{%DIFAUXCMD
+\cite{neurolm2025}}\hskip0pt%DIFAUXCMD
+, and the published NeurIPS version of BIOT addresses mismatched channels and variable-length biosignals~\mbox{%DIFAUXCMD
+\cite{biot2023}}\hskip0pt%DIFAUXCMD
+. CBraMod instead uses criss-cross attention across channel and temporal dimensions~\mbox{%DIFAUXCMD
+\cite{wang2025cbramod}}\hskip0pt%DIFAUXCMD
+. These studies motivate pretraining but span different corpora, channel sets, and evaluation protocols; their published scores are not directly comparable with the present single-corpus LOSO results}\DIFaddend .
+
+\subsection{\DIFdelbegin \DIFdel{LeJEPA }\DIFdelend\ \DIFaddbegin \DIFadd{Joint-embedding prediction }\DIFaddend and SIGReg}
+
+LeJEPA \DIFdelbegin \DIFdel{~\mbox{%DIFAUXCMD
+\cite{lejepa2025} }\hskip0pt%DIFAUXCMD
+introduced a theoretically-grounded
+Joint-Embedding Predictive Architecture (JEPA) training objective that
+combines next-embedding prediction with Sketched Isotropic Gaussian
+Regularization (SIGReg ). SIGReg uses the Cram\'er--Wold theorem
+\mbox{%DIFAUXCMD
+\cite{cramerwold1936}}\hskip0pt%DIFAUXCMD
+: enforcing one-dimensional Gaussianity on $M$ random
+projections of an embedding distribution implies joint Gaussianity. The
+resulting objective eliminates the }\DIFdelend \DIFaddbegin \DIFadd{combines latent prediction with SIGReg to avoid representation collapse without a momentum teacher or }\DIFaddend stop-gradient \DIFdelbegin \DIFdel{, momentum encoder, and
+teacher-student heuristics common to BYOL/DINO~\mbox{%DIFAUXCMD
+\cite{byol2020,dino2021}}\hskip0pt%DIFAUXCMD
+, has
+linear time and memory complexity, and achieves competitive performance on
+ImageNet linear-probe with ViT-H/14 (79\,\%). LeWorldModel~\mbox{%DIFAUXCMD
+\cite{lewm2026}
+}\hskip0pt%DIFAUXCMD
+applied the LeJEPA recipe to a 15\,M-parameter world model trained on a
+single GPU in hours, predicting frame embeddings 48$\times$ faster than
+foundation-scale baselines while remaining competitive on 2D and 3D control
+tasks. Our work brings the same compact, principled SIGReg-based recipe to
+EEG , with a focus on small-corpus pretraining and edge-deployment.
+}%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\subsection{\DIFdel{Concurrent work: Laya}}
+%DIFAUXCMD
+\addtocounter{subsection}{-1}%DIFAUXCMD
+%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{Independent and contemporaneous to ours, Panchavati et
+al.~\mbox{%DIFAUXCMD
+\cite{laya2026} }\hskip0pt%DIFAUXCMD
+(arXiv:2603.16281\,v2, March 2026) introduced Laya , an
+application of LeJEPA to EEG foundation modelling at substantially larger
+scale: 29}%DIFDELCMD < {%%%
+\DIFdel{,}%DIFDELCMD < }%%%
+\DIFdel{109 hours of EEG across 20}%DIFDELCMD < {%%%
+\DIFdel{,}%DIFDELCMD < }%%%
+\DIFdel{940 subjects and 17 channel topologies drawn from TUH-EEG, HBN, NMT, MOABB, and EEGDash. Both reported
+variants (Laya-S, Laya-B) use an effective batch size of 512 on two L40S
+GPUs, learning rate $10^{-4}$ with cosine warm-up over 1}%DIFDELCMD < {%%%
+\DIFdel{,}%DIFDELCMD < }%%%
+\DIFdel{000 steps, weight
+decay 0.05, and bf16 mixed precision. Laya-S trains for 10}%DIFDELCMD < {%%%
+\DIFdel{,}%DIFDELCMD < }%%%
+\DIFdel{000 steps on
+10\,\% of pretraining data (3}%DIFDELCMD < {%%%
+\DIFdel{,}%DIFDELCMD < }%%%
+\DIFdel{000 hours); Laya-B trains for 20}%DIFDELCMD < {%%%
+\DIFdel{,}%DIFDELCMD < }%%%
+\DIFdel{000 steps
+on the full corpus. Laya extends the LeJEPA objective with a Dynamic Channel
+Mixer (queries-and-cross-attention with electrode-coordinate Fourier
+features) plus a Query Specialization Loss. Architecturally, the resulting
+recipe targets cross-dataset generalization at a substantially larger
+compute budget than the regime we study (Laya-B uses
+$\sim$$10\times 10^6$ effective sample-views, $\sim$16$\times$ ours).
+}%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{Laya's downstream evaluation uses the multi-task EEG-Bench
+framework~\mbox{%DIFAUXCMD
+\cite{eegbench2025}}\hskip0pt%DIFAUXCMD
+, where each task is a multi-dataset benchmark
+constructed by pooling several corpora. In particular, the
+``LH vs RH MI'' task pools BCI Competition~IV-2a/2b, PhysioNet Motor Imagery
+(EEGMMIDB), Weibo2014, Cho2017, Liu2022, Schirrmeister2017, Zhou2016, and
+Kaya2018; the ``4-Class MI'' task pools BCI~IV-2a }\DIFdelend \DIFaddbegin \DIFadd{heuristic~\mbox{%DIFAUXCMD
+\cite{lejepa2025}}\hskip0pt%DIFAUXCMD
+. S-JEPA explored spatial masking and joint-embedding prediction for EEG across BCI paradigms~\mbox{%DIFAUXCMD
+\cite{guetschel2024sjepa}}\hskip0pt%DIFAUXCMD
+. Laya subsequently applied LeJEPA-style learning to large multi-corpus EEG collections with dynamic channel mixing~\mbox{%DIFAUXCMD
+\cite{laya2026}}\hskip0pt%DIFAUXCMD
+. Our matched masked-reconstruction control tests whether the observed benefit is specific to the present SIGReg implementation rather than generic self-supervision, and CBraMod supplies a public external-corpus comparator. We do not evaluate contrastive learning, VICReg, or S-JEPA, so the supported attribution remains limited to the evaluated objectives, corpus, architecture, }\DIFaddend and \DIFdelbegin \DIFdel{Kaya2018. EEGMMIDB and
+the BCI Competition IV datasets are explicitly excluded from Laya's
+pretraining corpus to maintain the cross-dataset evaluation
+property~\mbox{%DIFAUXCMD
+\cite[Sec.~4]{laya2026}}\hskip0pt%DIFAUXCMD
+. Reported numbers
+\mbox{%DIFAUXCMD
+\cite[Tab.~1]{laya2026} }\hskip0pt%DIFAUXCMD
+are means across these multi-dataset pools
+(Laya-S/Laya-B LH-vs-RH MI: 0.510 / 0.507 balanced accuracy; 4-Class MI:
+0.273 / 0.288). On clinical tasks, Laya-S achieves the highest mean (0.603)
+on the 10-task EEG-Bench clinical subset, with notable strength on TUH
+abnormal detection (0.798), seizure detection (0.786), and mTBI
+classification (0.699--0.815)}\DIFdelend \DIFaddbegin \DIFadd{protocols}\DIFaddend .
+
+\DIFdelbegin \DIFdel{Our work is complementary in five concrete ways. First, where Laya pretrains
+at foundation scale across many datasets and evaluates on cross-dataset
+benchmarks, we pretrain on a single corpus (EEGMMIDB, $\sim$10\,h
+$\sim$50 subjects) and evaluate in-distribution on the same corpus---the
+operating regime realistic for individual research labs deploying compact on-device EEG analytics. These are different research questions, both of
+practical importance. Second, we explicitly characterize the scaling
+behaviour of the small regime across six operating points (50--3}%DIFDELCMD < {%%%
+\DIFdel{,}%DIFDELCMD < }%%%
+\DIFdel{000
+subjects equivalent, 200--30}%DIFDELCMD < {%%%
+\DIFdel{,}%DIFDELCMD < }%%%
+\DIFdel{000 training steps); Laya reports two
+checkpoints and explicitly cites the absence of a scaling-law
+characterization as a limitation~\mbox{%DIFAUXCMD
+\cite[Sec.~5]{laya2026}}\hskip0pt%DIFAUXCMD
+. Third, we present
+a SIGReg-weight ablation across $\lambda\in\{0, 0.1, 0.3, 1.0, 3.0, 10.0\}$
+with full curves; Laya states the collapse threshold ($\lambda<0.02$)
+without sweeping. Fourth, where Laya addresses channel heterogeneity via a
+Dynamic Channel Mixer architecture, we ablate a simpler alternative---
+controlled comparison between channel-padded cross-dataset transfer and
+channel-matched pretraining---and reach a counterintuitive practitioner
+conclusion. Fifth, we compare directly against supervised-from-scratch
+training of the same architecture; Laya only benchmarks against other SSL
+foundation models. Where both methods evaluate on EEGMMIDB-related motor
+imagery, the comparison is necessarily indirect (Laya's number is a
+multi-dataset pooled average, ours is single-corpus in-distribution); we
+neither claim nor require Laya to under-perform our setup.
+}\DIFdelend \DIFaddbegin \subsection{\DIFadd{Supervised motor-imagery baselines and compact decoders}}
+\DIFaddend 
+
+\DIFdelbegin \subsection{\DIFdel{Supervised baselines and motor-imagery BCI}}
+%DIFAUXCMD
+\addtocounter{subsection}{-1}%DIFAUXCMD
+%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{The classical BCI }\DIFdelend \DIFaddbegin \DIFadd{FBCSP remains a conventional spatial-spectral baseline~\mbox{%DIFAUXCMD
+\cite{fbcsp2008}}\hskip0pt%DIFAUXCMD
+. EEGNet and ShallowConvNet provide compact convolutional alternatives with different inductive biases~\mbox{%DIFAUXCMD
+\cite{eegnet2018,deepconv2017}}\hskip0pt%DIFAUXCMD
+. EEG-TCNet further illustrates that }\DIFaddend motor-imagery \DIFdelbegin \DIFdel{pipeline is filter-bank Common Spatial
+Pattern features followed by an LDA or SVM classifier (FBCSP~\mbox{%DIFAUXCMD
+\cite{fbcsp2008}}\hskip0pt%DIFAUXCMD
+), which remains a strong supervised baseline at $\sim$65--75\,\% accuracy on
+BCI Competition IV Dataset 2a in }\DIFdelend \DIFaddbegin \DIFadd{decoders can be designed explicitly for embedded operation~\mbox{%DIFAUXCMD
+\cite{ingolfsson2020eegtcnet}}\hskip0pt%DIFAUXCMD
+. We compare against FBCSP, EEGNet, and ShallowConvNet under common subject folds, but make no like-for-like comparison with published }\DIFaddend within-subject \DIFdelbegin \DIFdel{evaluation
+\mbox{%DIFAUXCMD
+\cite{eegnet2018,deepconv2017}}\hskip0pt%DIFAUXCMD
+. Deep-learning supervised baselines such as
+EEGNet~\mbox{%DIFAUXCMD
+\cite{eegnet2018} }\hskip0pt%DIFAUXCMD
+and ShallowConvNet ~\mbox{%DIFAUXCMD
+\cite{deepconv2017} }\hskip0pt%DIFAUXCMD
+reach
+$\sim$70--75\,\% under the same protocol with $<$5}%DIFDELCMD < {%%%
+\DIFdel{, }%DIFDELCMD < }%%%
+\DIFdel{000 parameters. These
+methods require per-task supervised training and do not amortize across
+downstream tasks. Our SSL$+$linear-probe pipeline complements rather than
+replaces them: a single pretrained encoder serves multiple downstream tasks
+at sub-second probe cost, with absolute accuracy slightly below FBCSP/EEGNet
+but with reusability and edge-deployability advantages}\DIFdelend \DIFaddbegin \DIFadd{or four-class results}\DIFaddend .
+
+\subsection{\DIFdelbegin \DIFdel{Anti-collapse SSL beyond SIGReg}\DIFdelend\ \DIFaddbegin \DIFadd{Evaluation integrity}\DIFaddend }
+
+\DIFdelbegin \DIFdel{Alternative anti-collapse mechanisms include the explicit
+variance/invariance/covariance term of VICReg~\mbox{%DIFAUXCMD
+\cite{vicreg2022}}\hskip0pt%DIFAUXCMD
+, the
+redundancy reduction of Barlow Twins~\mbox{%DIFAUXCMD
+\cite{barlowtwins2021}}\hskip0pt%DIFAUXCMD
+, the
+momentum-encoder of BYOL~\mbox{%DIFAUXCMD
+\cite{byol2020} }\hskip0pt%DIFAUXCMD
+and DINO~\mbox{%DIFAUXCMD
+\cite{dino2021}}\hskip0pt%DIFAUXCMD
+, the
+asymmetric stop-gradient of SimSiam~\mbox{%DIFAUXCMD
+\cite{simsiam2021}}\hskip0pt%DIFAUXCMD
+, and the contrastive
+formulation of SimCLR/MoCo~\mbox{%DIFAUXCMD
+\cite{simclr2020,moco2020}}\hskip0pt%DIFAUXCMD
+. SIGReg replaces these
+mechanisms with a single principled distribution-matching loss, eliminating
+the multiple hyperparameter schedules that plague competitive methods. Our
+$\lambda$ ablation (\mbox{%DIFAUXCMD
+\cref{sec:results}}\hskip0pt%DIFAUXCMD
+) provides further empirical
+support for SIGReg's stability claim: a 100$\times$ change in $\lambda$
+changes downstream accuracy by 10\,pp but never destabilizes training}\DIFdelend \DIFaddbegin \DIFadd{Subject leakage and incompatible partitioning can materially alter conclusions in translational EEG deep learning~\mbox{%DIFAUXCMD
+\cite{brookshire2024}}\hskip0pt%DIFAUXCMD
+. Accordingly, outer test subjects are excluded from every downstream fit and inner selection step. This prevents new outer-test tuning in the reported runs, but it cannot remove historical development use of the same cohort; we retain that distinction throughout}\DIFaddend .
+
+
+\section{Method}
+\label{sec:method}
+
+\subsection{Architecture}
+\label{sec:method:arch}
+
+EEG-LeJEPA \DIFdelbegin \DIFdel{is a Joint-Embedding Predictive Architecture composed of three
+components (\mbox{%DIFAUXCMD
+\cref{fig:architecture}}\hskip0pt%DIFAUXCMD
+): a }\DIFdelend \DIFaddbegin \DIFadd{contains a }\DIFaddend per-patch encoder, a causal Transformer predictor, and a \DIFdelbegin \DIFdel{distribution-matching regularizer (SIGReg). The
+total parameter count is 2.86\,M, of which }\DIFdelend \DIFaddbegin \DIFadd{SIGReg regularizer (\mbox{%DIFAUXCMD
+\cref{fig:architecture}}\hskip0pt%DIFAUXCMD
+). Their parameter counts are }\DIFaddend 1.08 \DIFdelbegin \DIFdel{\,M live in the encoder and
+}\DIFdelend \DIFaddbegin \DIFadd{million, }\DIFaddend 1.78 \DIFdelbegin \DIFdel{\,M in the predictor}\DIFdelend \DIFaddbegin \DIFadd{million, and zero, respectively, giving 2.86 million parameters during pretraining. Only the 1.08-million-parameter encoder is retained for the frozen probe or used to initialize the end-to-end classifier}\DIFaddend .
+
+
+
+\setcounter{figure}{0}
+\begin{figure*}[t]
+  \centering
+  \DIFdelincludegraphics[width=\textwidth]{figures/architecture_original.png}
+  \caption{\DIFdelFL{EEG-LeJEPA architecture. A 4-second EEG window is patchified by
+  a Conv1d tokenizer (kernel\,=\,stride\,=\,40 samples; 200\,ms at 200\,Hz)
+  into 20 tokens of 192 dimensions, plus a sinusoidal positional embedding.
+  A per-patch MLP encoder---deliberately containing no cross-patch
+  mixing---produces patch embeddings $z$, finalised with BatchNorm1d (not
+  LayerNorm; required to preserve the per-sample magnitude variation that
+  SIGReg matches). The same $z$ then feeds two heads: a 4-layer causal
+  Transformer predictor that regresses position $t$ onto position $t{+}1$
+  (prediction loss), and SIGReg, which matches the flattened embedding
+  distribution to an isotropic Gaussian by drawing $M$ random unit vectors
+  on $S^{d-1}$ (Cram\'er--Wold) and scoring each one-dimensional projection
+  with the Cram\'er--von Mises statistic. A single encoder feeds both
+  heads---no EMA, stop-gradient, or teacher--student split.}}
+  \label{old:fig:architecture}
+\end{figure*}
+\setcounter{figure}{0}
+\begin{figure*}[t]
+  \centering
+  \DIFaddincludegraphics[width=0.99\textwidth]{drawio/architecture_revised.png}
+  \caption{\DIFaddFL{EEG-LeJEPA pretraining architecture. A four-second, 64-channel window is divided into 20 non-overlapping patches. A convolutional tokenizer and per-patch residual MLP produce 192-dimensional embeddings without cross-patch mixing. During pretraining only, a causal Transformer predicts the next embedding and SIGReg regularizes the embedding distribution. Downstream evaluation uses mean-pooled encoder embeddings or fine-tunes the encoder with a new linear classification head.}}
+  \label{fig:architecture}
+\end{figure*}
+
+
+
+\paragraph{Patch tokenizer \DIFaddbegin \DIFadd{and encoder}\DIFaddend .}
+\DIFdelbegin \DIFdel{Each 4\,s EEG window }\DIFdelend \DIFaddbegin \DIFadd{A window is denoted $x\in\mathbb{R}^{C\times S}$, where $C=64$ is the channel count and $S=800$ is the number of temporal samples }\DIFaddend at 200 \DIFdelbegin \DIFdel{\,Hz is a tensor of shape
+$x \in \mathbb{R}^{C \times T}$ with $C{=}64$ channels and $T{=}800$ samples . A
+1-D }\DIFdelend \DIFaddbegin \DIFadd{Hz. A one-dimensional }\DIFaddend convolution with kernel and stride \DIFdelbegin \DIFdel{both equal to the patch size
+$p{=}40$ samples (200\,ms) }\DIFdelend \DIFaddbegin \DIFadd{$p=40$ samples }\DIFaddend jointly mixes channels \DIFdelbegin \DIFdel{and time within each patch,
+yielding a sequence of $T/p{=}20$ patch tokens , each of dimension $d{=}192$. A sinusoidal positional embedding is addedto the token sequence. }%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\paragraph{\DIFdel{Per-patch encoder.}}
+%DIFAUXCMD
+\addtocounter{paragraph}{-1}%DIFAUXCMD
+\DIFdel{Each token then passes through a }\DIFdelend \DIFaddbegin \DIFadd{within each 200-ms patch, producing $K=S/p=20$ tokens of dimension $d=192$. Sinusoidal position embeddings are added. A }\DIFaddend two-layer per-patch MLP \DIFdelbegin \DIFdel{with }\DIFdelend \DIFaddbegin \DIFadd{stack uses internal layer normalization, }\DIFaddend GELU activations, \DIFdelbegin \DIFdel{layer-normalized at the input of each MLP layer for stability.
+The crucial design constraint is that the encoder }\emph{\DIFdel{must not}} %DIFAUXCMD
+\DIFdel{mix
+information across patches: if it did, the encoder embedding $z_t$ would
+leak information about $z_{t+1}$ and the LeJEPA next-token prediction
+objective would degenerate into a trivial identity. We enforce this by
+using only }\texttt{\DIFdel{nn.Linear}} %DIFAUXCMD
+\DIFdel{and pointwise nonlinearities in the
+post-tokenizer encoder layers; there is no self-attention in the encoder.
+}%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\paragraph{\DIFdel{Final encoder normalization: BatchNorm, not LayerNorm.}}
+%DIFAUXCMD
+\addtocounter{paragraph}{-1}%DIFAUXCMD
+\DIFdel{The encoder closes with a }\DIFdelend \DIFaddbegin \DIFadd{no dropout, and one residual connection around the stack. The final encoder projection uses }\DIFaddend BatchNorm1d \DIFdelbegin \DIFdel{projector. This choice is load-bearing
+for SIGReg. LayerNorm forces per-sample unit norm, which fixes each
+embedding's L2-magnitude to a constant and destroys the distribution-matching
+signal that SIGReg requires; BatchNorm preserves per-sample magnitude
+variation across the batch while keeping the per-coordinate statistics
+well-conditioned~\mbox{%DIFAUXCMD
+\cite[App.~A]{lewm2026}}\hskip0pt%DIFAUXCMD
+}\DIFdelend \DIFaddbegin \DIFadd{across the flattened window--token dimension. No operation after tokenization mixes different patch positions. BatchNorm is an architectural choice here; we did not ablate it against LayerNorm and make no claim that the choice is independently validated}\DIFaddend .
+
+\paragraph{Causal \DIFdelbegin \DIFdel{Transformer }\DIFdelend predictor.}
+The \DIFdelbegin \DIFdel{predictor consumes the encoder's token sequence and predicts the
+next-step embedding. It is a 4-layer }\DIFdelend \DIFaddbegin \DIFadd{pretraining predictor is a four-layer }\DIFaddend causal Transformer with embedding dimension 192, four attention heads, MLP ratio \DIFdelbegin \DIFdel{4}\DIFdelend \DIFaddbegin \DIFadd{four}\DIFaddend , and dropout 0.1. \DIFdelbegin \DIFdel{Position
+$t$ of its output }\DIFdelend \DIFaddbegin \DIFadd{Its output at position $k$ }\DIFaddend is trained to \DIFdelbegin \DIFdel{match the encoder 's embedding at position
+$t{+}1$ under }\DIFdelend \DIFaddbegin \DIFadd{predict the encoder embedding at $k+1$. For $N$ windows and $K$ tokens, the implemented }\DIFaddend mean-squared error \DIFdelbegin \DIFdel{:
+}\DIFdelend \DIFaddbegin \DIFadd{is
+}\DIFaddend 
+
+
+\setcounter{equation}{0}
+\begin{equation}
+\DIFdel{L_\text{pred} = \frac{1}{N(T-1)}\sum_{i,t}
+    \|\text{predictor}(z_i)_t - z_{i,t+1}\|_2^2,}
+\label{old:eq:lpred}
+\end{equation}
+\setcounter{equation}{0}
+\begin{equation}
+{\color{blue}L_{\mathrm{pred}}=\frac{1}{N(K-1)d}
+  \sum_{i=1}^{N}\sum_{k=1}^{K-1}
+  \left\|g(z_i)_k-z_{i,k+1}\right\|_2^2,}
+\label{eq:lpred}
+\end{equation}
+
+
+where \DIFdelbegin \DIFdel{$z_i \in \mathbb{R}^{T \times d}$ is the encoder output for sample $i$. The predictor closes with the same BatchNorm1d normalization as the encoder .
+Per LeJEPA~\mbox{%DIFAUXCMD
+\cite{lejepa2025} }\hskip0pt%DIFAUXCMD
+and LeWorldModel~\mbox{%DIFAUXCMD
+\cite{lewm2026}}\hskip0pt%DIFAUXCMD
+, there is
+}\emph{\DIFdel{no}} %DIFAUXCMD
+\DIFdel{stop-gradient, }\emph{\DIFdel{no}} %DIFAUXCMD
+\DIFdel{EMA target encoder, and }\emph{\DIFdel{no}}
+%DIFAUXCMD
+\DIFdel{teacher--student split: the same encoder produces both }\DIFdelend \DIFaddbegin \DIFadd{$z_i\in\mathbb{R}^{K\times d}$ and $g$ is the predictor. The same encoder produces }\DIFaddend inputs and targets\DIFdelbegin \DIFdel{for the prediction loss, and SIGReg alone prevents the trivial-solution
+collapse that this would otherwise cause. }\DIFdelend \DIFaddbegin \DIFadd{, without an exponential-moving-average teacher or stop-gradient branch. The predictor is discarded after pretraining.
+}\DIFaddend 
+
+\subsection{SIGReg objective}
+\label{sec:method:sigreg}
+
+The \DIFdelbegin \DIFdel{training }\DIFdelend \DIFaddbegin \DIFadd{total pretraining }\DIFaddend loss is
+
+
+\setcounter{equation}{1}
+\begin{equation}
+\DIFdel{L = L_\text{pred} + \lambda \cdot L_\text{SIGReg},}
+\label{old:eq:ltotal}
+\end{equation}
+\setcounter{equation}{1}
+\begin{equation}
+{\color{blue}L=L_{\mathrm{pred}}+\lambda L_{\mathrm{SIGReg}}.}
+\label{eq:ltotal}
+\end{equation}
+
+
+\DIFdelbegin \DIFdel{where $L_\text{SIGReg}$ is the Sketched Isotropic Gaussian Regularizer
+of~\mbox{%DIFAUXCMD
+\cite{lejepa2025}}\hskip0pt%DIFAUXCMD
+. Given the flattened embedding matrix
+$Z \in \mathbb{R}^{NT \times d}$, we sample }\DIFdelend \DIFaddbegin \DIFadd{For embeddings $Z\in\mathbb{R}^{n\times d}$, with $n=NK$ in a pretraining batch, SIGReg draws }\DIFaddend $M$ unit vectors \DIFdelbegin \DIFdel{$u^{(m)} \sim \mathcal{U}(S^{d-1})$ uniformly on the unit sphere and apply }\DIFdelend \DIFaddbegin \DIFadd{$u^{(m)}\sim\mathcal{U}(S^{d-1})$ independently at every optimization step and averages }\DIFaddend a univariate Gaussianity \DIFdelbegin \DIFdel{test $T(\cdot)$ to each one-dimensional projection
+$Z u^{(m)} \in \mathbb{R}^{NT}$}\DIFdelend \DIFaddbegin \DIFadd{discrepancy over the projections}\DIFaddend :
+
+
+\setcounter{equation}{2}
+\begin{equation}
+\DIFdel{L_\text{SIGReg}(Z) = \frac{1}{M}\sum_{m=1}^{M} T\bigl(Z u^{(m)}\bigr).}
+\label{old:eq:sigreg}
+\end{equation}
+\setcounter{equation}{2}
+\begin{equation}
+{\color{blue}L_{\mathrm{SIGReg}}(Z)=\frac{1}{M}\sum_{m=1}^{M}
+  \mathcal{W}\!\left(Zu^{(m)}\right).}
+\label{eq:sigreg}
+\end{equation}
+
+
+\DIFdelbegin \DIFdel{By the }\DIFdelend \DIFaddbegin \DIFadd{The }\DIFaddend Cram\'er--Wold theorem \DIFdelbegin \DIFdel{~\mbox{%DIFAUXCMD
+\cite{cramerwold1936}}\hskip0pt%DIFAUXCMD
+, the joint distribution
+of $Z$ is standard normal if and only if every one-dimensional projection
+is standard normal, so driving $L_\text{SIGReg}$ to zero is equivalent to
+enforcing joint isotropic Gaussianity. We re-sample the unit vectors at every training step so the regularizer's stochasticity does not bias the
+encoder toward any particular fixed sketch}\DIFdelend \DIFaddbegin \DIFadd{concerns all directions and population distributions~\mbox{%DIFAUXCMD
+\cite{cramerwold1936}}\hskip0pt%DIFAUXCMD
+. A finite set of resampled directions is therefore a stochastic sketch, not an exact equivalence at finite $M$. Tokens within a window can also be dependent, so we use the statistic as a differentiable regularizer rather than as a calibrated independent-sample hypothesis test}\DIFaddend .
+
+\DIFdelbegin \paragraph{\DIFdel{Univariate test: Cram\'er--von Mises vs.\ Epps--Pulley.}}
+%DIFAUXCMD
+\addtocounter{paragraph}{-1}%DIFAUXCMD
+\DIFdel{LeJEPA recommends the Epps--Pulley characteristic-function statistic for
+$T(\cdot)$. We instead use the }\DIFdelend \DIFaddbegin \DIFadd{Our implementation uses the unscaled }\DIFaddend Cram\'er--von Mises \DIFdelbegin \DIFdel{(CvM) statistic, which
+has a closed-form expression for samples sorted in ascending order
+$x_{(1)} \le \dots \le x_{(n)}$:
+}\DIFdelend \DIFaddbegin \DIFadd{statistic. For sorted projected values $\xi_{(1)}\leq\cdots\leq\xi_{(n)}$ and standard normal distribution function $F$,
+}\DIFaddend 
+
+
+\setcounter{equation}{3}
+\begin{equation}
+\DIFdel{W^2 = \frac{1}{12n}
+        + \sum_{i=1}^{n}\!\left[\,F(x_{(i)}) - \frac{2i-1}{2n}\right]^2,}
+\label{old:eq:cvm}
+\end{equation}
+\setcounter{equation}{3}
+\begin{equation}
+{\color{blue}W^2=\frac{1}{12n}+\sum_{j=1}^{n}
+  \left[F\!\left(\xi_{(j)}\right)-\frac{2j-1}{2n}\right]^2,
+  \qquad \mathcal{W}(\xi)=W^2.}
+\label{eq:cvm}
+\end{equation}
+
+
+\DIFdelbegin \DIFdel{where $F$ is the standard normal CDF. CvM is sort-based, numerically
+well-conditioned, and easily verifiable against
+}\texttt{\DIFdel{scipy.stats.cramervonmises}}%DIFAUXCMD
+\DIFdel{; in our preliminary calibration both
+statistics produced equivalent optimisation trajectories and we adopt CvM
+for its implementation simplicity. The complete SIGReg loop is summarised
+in Algorithm~\ref{alg:sigreg}}\DIFdelend \DIFaddbegin \DIFadd{Under a fixed non-Gaussian alternative, $nW^2$ grows proportionally to $n$, whereas the implemented $W^2$ approaches the corresponding integrated distribution discrepancy. Finite-sample behaviour nevertheless depends on $n$, and within-window correlation further complicates comparisons across token counts. We therefore do not assume that one $\lambda$ has equivalent effective strength across batch sizes or architectures. We use CvM rather than the Epps--Pulley statistic recommended by LeJEPA~\mbox{%DIFAUXCMD
+\cite{lejepa2025}}\hskip0pt%DIFAUXCMD
+; no empirical equivalence between those choices is claimed}\DIFaddend .
+
+
+
+\setcounter{algorithm}{0}
+\begin{algorithm}[t]
+\caption{\DIFdelFL{SIGReg loss with CvM univariate statistic.}}
+\label{old:alg:sigreg}
+\begin{algorithmic}[1]
+\REQUIRE Embeddings $Z \in \mathbb{R}^{NT \times d}$, number of slices $M$.
+\STATE Sample $u^{(1)}, \dots, u^{(m)} \sim \mathcal{U}(S^{d-1})$ i.i.d.
+\STATE For each $m$, project $\xi^{(m)} \gets Z u^{(m)}$ (vector of length $NT$).
+\STATE For each $m$, sort $\xi^{(m)}$ ascending and compute $W^2_m$ via
+       Eq.~\eqref{old:eq:cvm}.
+\STATE $L_\text{SIGReg} \gets \tfrac{1}{M}\sum_m W^2_m$.
+\RETURN $L_\text{SIGReg}$.
+\end{algorithmic}
+\end{algorithm}
+\setcounter{algorithm}{0}
+\begin{algorithm}[t]
+\caption{\DIFaddFL{SIGReg loss with the CvM statistic.}}
+\label{alg:sigreg}
+\begin{algorithmic}[1]\color{blue}
+\REQUIRE Embeddings $Z\in\mathbb{R}^{n\times d}$; projection count $M$.
+\STATE Sample $u^{(1)},\ldots,u^{(M)}\sim\mathcal{U}(S^{d-1})$ independently.
+\FOR{$m=1$ \TO $M$}
+  \STATE Project $\xi^{(m)}\gets Zu^{(m)}$.
+  \STATE Sort $\xi^{(m)}$ and compute $W_m^2$ using \cref{eq:cvm}.
+\ENDFOR
+\RETURN $M^{-1}\sum_{m=1}^{M}W_m^2$.
+\end{algorithmic}
+\end{algorithm}
+
+
+
+\DIFdelbegin \paragraph{\DIFdel{Hyperparameters.}}
+%DIFAUXCMD
+\addtocounter{paragraph}{-1}%DIFAUXCMD
+\DIFdel{We use $\lambda = 1.0$ (we ablate it across $\{0, 0.1, 0.3, 1.0, 3.0,
+10.0\}$ in \mbox{%DIFAUXCMD
+\cref{sec:results:lambda}}\hskip0pt%DIFAUXCMD
+) and $M = 1024$ slices, both calibrated
+on a 3-subject 200-step pilot before the main runs. }\DIFdelend \DIFaddbegin \DIFadd{All SIGReg pretraining runs use $\lambda=1.0$ and $M=1024$. These values were selected during earlier pilot work on subjects 1--3. Those subjects belong to the later evaluation cohort; the final pretraining weights never use subjects 1--20, but the model-development process is not independent of that cohort.
+}\DIFaddend 
+
+\DIFdelbegin \subsection{\DIFdel{Linear probe protocol}}
+%DIFAUXCMD
+\addtocounter{subsection}{-1}%DIFAUXCMD
+\label{sec:method:probe}
+%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{We evaluate the pretrained encoder via the standard SSL frozen-feature
+linear-probe protocol. For each EEG epoch, the encoder produces a sequence
+of $T_p$ patch embeddings of dimension $d$. We consider three feature
+sources:
+}%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\begin{description}
+  \item[\DIFdel{\texttt{encoder\_mean}}]\DIFdel{ mean-pool the per-patch encoder embeddings
+    along the token axis; no temporal context.
+  }\item[\DIFdel{\texttt{predictor\_mean}}]\DIFdel{ mean-pool the predictor's hidden states;
+    each position has seen the causal context up to that step.
+  }\item[\DIFdel{\texttt{both\_mean}}]\DIFdel{ concatenate the two preceding feature vectors.
+}\end{description}%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{The resulting feature vector is fed into a }\texttt{\DIFdel{scikit-learn}}
+%DIFAUXCMD
+\texttt{\DIFdel{LogisticRegression}} %DIFAUXCMD
+\DIFdel{with $C{=}1.0$ and a maximum of 2}%DIFDELCMD < {%%%
+\DIFdel{,}%DIFDELCMD < }%%%
+\DIFdel{000
+iterations.
+We evaluate cross-subject by leave-one-subject-out (LOSO)
+cross-validation across 20 EEGMMIDB subjects (subjects 1--20). We report
+the mean and standard deviation of per-fold accuracy, the macro one-vs-rest
+AUC, and for multi-class tasks balanced accuracy and macro-$F_1$. A
+randomly initialized identical-architecture model serves as the
+no-pretraining control.
+}%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdelend \subsection{\DIFdelbegin \DIFdel{Datasets}\DIFdelend\ \DIFaddbegin \DIFadd{Dataset and downstream tasks}\DIFaddend }
+\label{sec:method:data}
+
+\DIFdelbegin \paragraph{\DIFdel{EEGMMIDB}} %DIFAUXCMD
+\addtocounter{paragraph}{-1}%DIFAUXCMD
+\DIFdel{(PhysioNet motor-imagery database; Schalk et
+al.~\mbox{%DIFAUXCMD
+\cite{eegmmidb2004}}\hskip0pt%DIFAUXCMD
+). }\DIFdelend \DIFaddbegin \DIFadd{EEGMMIDB contains 64-channel EEG recordings from }\DIFaddend 109 \DIFdelbegin \DIFdel{subjects, 64 EEG channels in the 10--10
+montage, native sampling rate 160\,Hz, }\DIFdelend \DIFaddbegin \DIFadd{subjects~\mbox{%DIFAUXCMD
+\cite{eegmmidb2004}}\hskip0pt%DIFAUXCMD
+. We use }\DIFaddend motor-imagery runs 4, 8\DIFdelbegin \DIFdel{and 12
+(left-hand vs. \ right-hand fist imagery).
+We resample }\DIFdelend \DIFaddbegin \DIFadd{, and 12. Every pretraining run uses subjects 51--100, corresponding to three approximately two-minute runs per subject and about five hours of nominal recording time. Repeated presentations during 10,000 optimization steps are optimization exposures, not additional subjects or independent recordings.
+}
+
+\DIFadd{Recordings are resampled }\DIFaddend to 200 \DIFdelbegin \DIFdel{\,Hz, apply a
+1--70\,Hz }\DIFdelend \DIFaddbegin \DIFadd{Hz, }\DIFaddend band-pass \DIFdelbegin \DIFdel{filter (with the upper cutoff clamped }\DIFdelend \DIFaddbegin \DIFadd{filtered at 1--70 Hz with the high cutoff constrained }\DIFaddend below the source Nyquist \DIFdelbegin \DIFdel{for the few 128\,Hz subjects), a }\DIFdelend \DIFaddbegin \DIFadd{frequency, notch filtered at }\DIFaddend 60 \DIFdelbegin \DIFdel{\,Hznotch filter, an
+average reference, and finally epoch the recordings into 4-second
+}\DIFdelend \DIFaddbegin \DIFadd{Hz, and average referenced. Pretraining uses }\DIFaddend non-overlapping \DIFdelbegin \DIFdel{windows for pretraining or 4-second }\DIFdelend \DIFaddbegin \DIFadd{four-second windows. Downstream examples are four-second }\DIFaddend event-locked windows \DIFdelbegin \DIFdel{starting }\DIFdelend \DIFaddbegin \DIFadd{beginning }\DIFaddend at each cue\DIFdelbegin \DIFdel{for downstream classification. }\DIFdelend \DIFaddbegin \DIFadd{. For JEPA features and end-to-end neural models, each channel of each epoch is independently standardized over its own time samples; no mean or variance is shared across epochs or subjects. FBCSP omits this per-epoch standardization because it would remove spatial-variance information used by CSP.
+}\DIFaddend 
+
+\DIFdelbegin \DIFdel{We pretrain on the EEGMMIDB MI runs (4, 8, 12) of 50 subjects (subjects
+51--100) by default; the 20 evaluation subjects(subjects 1--20) are
+strictly held out from pretraining. We additionally report
+ablations on 3, 20 }\DIFdelend \DIFaddbegin \DIFadd{Left--right motor imagery contrasts T1 }\DIFaddend and \DIFdelbegin \DIFdel{109 pretraining subjects in
+\mbox{%DIFAUXCMD
+\cref{sec:results:scaling}}\hskip0pt%DIFAUXCMD
+.
+We probe two downstream tasks on
+EEGMMIDB:
+}\emph{\DIFdel{rest-vs-activity}} %DIFAUXCMD
+\DIFdel{(}\DIFdelend \DIFaddbegin \DIFadd{T2 events and contains 900 epochs (455/445 class counts). Rest--activity contrasts }\DIFaddend T0 \DIFdelbegin \DIFdel{cues against pooled }\DIFdelend \DIFaddbegin \DIFadd{with pooled }\DIFaddend T1\DIFdelbegin \DIFdel{+}\DIFdelend \DIFaddbegin \DIFadd{/}\DIFaddend T2 \DIFdelbegin \DIFdel{cues, binary) and }\emph{\DIFdel{left-vs-right MI}} %DIFAUXCMD
+\DIFdel{(T1 against T2, binary). Rest-vs-activity is the easier sanity task; left-vs-right MI is the canonical BCI task and the
+harder of the two.
+}%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\paragraph{\DIFdel{BCI Competition IV Dataset 2a}} %DIFAUXCMD
+\addtocounter{paragraph}{-1}%DIFAUXCMD
+\DIFdel{(Tangermann et
+al.~\mbox{%DIFAUXCMD
+\cite{bciiv2a}}\hskip0pt%DIFAUXCMD
+). 9 subjects, 22 EEG channels plus 3 EOG channels at
+250\,Hz, 4-class motor imagery (left hand, right hand, both feet, tongue). We use the training session (T) only. The pre-processing pipeline is identical to EEGMMIDB except for a 50\,Hz notch (European mains) and
+resampling to 200\,Hz. The 22 EEG channels are a subset of EEGMMIDB's 64, which enables both naive channel-padded cross-dataset transfer (zero-pad
+the 42 missing channels at inference) and channel-matched re-pretraining
+(re-pretrain on the 22-channel intersection of EEGMMIDB). We probe the
+full 4-class task by LOSO across the 9 subjects}\DIFdelend \DIFaddbegin \DIFadd{events and contains 1,800 epochs (900 per class). The benchmark construction requests per-subject rest balancing, but the observed inputs already contain 45 rest and 45 activity events for every evaluation subject, so no epoch is removed. Rest--activity is a non-specific cue-locked task: without artifact removal or a band-limited control, its signal may include ocular, muscular, or other cue-associated activity as well as neural correlates of rest and imagined movement}\DIFaddend .
+
+
+\section{\DIFdelbegin \DIFdel{Experiments}\DIFdelend\ \DIFaddbegin \DIFadd{Experimental protocol}\DIFaddend }
+\label{sec:experiments}
+
+\subsection{\DIFdelbegin \DIFdel{Hardware }\DIFdelend\ \DIFaddbegin \DIFadd{Execution }\DIFaddend and \DIFdelbegin \DIFdel{software}\DIFdelend\ \DIFaddbegin \DIFadd{provenance}\DIFaddend }
+
+\DIFdelbegin \DIFdel{All development and linear-probe evaluation were performed on an Apple M1
+laptop with 8\,GB of unified memory using PyTorch's MPS backend. Pretraining
+runs were executed on a single NVIDIA RTX 5090 (32\,GB VRAM, Blackwell
+architecture sm\_120) provisioned on the AutoDL cloud platform, with
+}\texttt{\DIFdel{bfloat16}} %DIFAUXCMD
+\DIFdel{mixed precision and a batch size of 64. The total
+pretraining$+$probe pipeline---10}%DIFDELCMD < {%%%
+\DIFdel{, }%DIFDELCMD < }%%%
+\DIFdelend \DIFaddbegin \DIFadd{The historical reference checkpoint was pretrained for 10,}\DIFaddend 000 \DIFdelbegin \DIFdel{SSL steps plus the LOSO probe
+sweep---runs }\DIFdelend \DIFaddbegin \DIFadd{steps with batch size 64 and bfloat16 autocasting on one NVIDIA RTX 5090. Six new same-host checkpoints (SIGReg and masked reconstruction, each with seeds 42/4201/4202) used the same scientific settings on one NVIDIA RTX PRO 6000. The repeated CUDA seed-42 SIGReg run is a device-matched bridge, not a fourth independent seed; the historical checkpoint is reported separately. New frozen-feature extraction used CUDA and logistic classifiers used CPU. New }\DIFaddend end-to-end \DIFdelbegin \DIFdel{in under 15 minutes on a single consumer GPU. We
+provide the complete reproducibility bundle (code, configurations, the six
+trained checkpoints used in this paper, and the per-fold CSV outputs) at
+}%DIFDELCMD < \url{https://github.com/lifeinpassion/eeg-lejepa}%%%
+\DIFdelend \DIFaddbegin \DIFadd{models were trained in FP32 on the RTX PRO 6000 with deterministic PyTorch algorithms, deterministic cuDNN mode, and a fixed cuBLAS workspace. FBCSP and the historical analyses retain their previously validated execution. These hardware choices describe execution only; no embedded latency, energy, peak-memory, or quantization measurement is reported}\DIFaddend .
+
+\DIFdelbegin \subsection{\DIFdel{Pretraining defaults}}
+%DIFAUXCMD
+\addtocounter{subsection}{-1}%DIFAUXCMD
+\DIFdelend \DIFaddbegin \DIFadd{Every full run stores outer predictions, inner-subject scores, selected hyperparameters, training diagnostics, environment versions, and SHA-256 hashes of the source tree, configuration, checkpoints, and evaluation EDF files. The frozen and end-to-end analyses independently recompute metrics from predictions and selections from inner traces. The deep analysis additionally replays every early-stopping history and checks every final refit budget. Source snapshots accompany each new run, and paired analyses require identical scientific-source hashes and sample/label identities. All completed Stage C artifacts were retrieved and independently reaudited locally before result integration.
+}\DIFaddend 
+
+\DIFdelbegin \DIFdel{Unless otherwise stated, pretraining uses AdamW
+($\beta_1{=}0.9$, $\beta_2{=}0.95$, weight decay $0.05$), initial learning
+rate $10^{-3}$ with cosine decay to $10^{-4}$ across training , a linear
+warm-up over 30 steps, and gradient clipping at L2-norm 1.0. The SIGReg
+weight is $\lambda{=}1.0$ and the number of Cram\'er--Wold projection
+slices is $M{=}1024$, both calibrated on a 3-subject 200-step pilot. The default pretraining corpus is the EEGMMIDB MI runs of subjects 51--100 at
+batch size 64 for 10}%DIFDELCMD < {%%%
+\DIFdel{, }%DIFDELCMD < }%%%
+\DIFdel{000 steps. For the larger 7\,M-parameter variant
+used in the capacity test (\mbox{%DIFAUXCMD
+\cref{sec:results:capacity}}\hskip0pt%DIFAUXCMD
+) we lower the learning rate to $5{\times}10^{-4}$ and extend warm-up to 300 steps, as required to stabilize training at the higher capacity. }\DIFdelend \DIFaddbegin \subsection{\DIFadd{Common nested subject evaluation}}
+\label{sec:experiments:nested}
+\DIFaddend 
+
+\DIFaddbegin \DIFadd{All methods use outer LOSO over subjects 1--20. For each outer training set, the 19 available subjects are assigned deterministically to three inner folds using a sorted-subject permutation with seed 20261219 and round-robin assignment. The outer test subject is absent from feature fitting, classifier fitting, hyperparameter selection, and stopping decisions. Inner AUC is computed separately for every validation subject. Selection maximizes the unweighted mean over all 19 inner-subject scores, so subjects with more epochs do not receive more selection weight.
+}
+
+\DIFadd{AUC is the primary endpoint. Accuracy and balanced accuracy are secondary. For each pretrained checkpoint, task, and outer subject, downstream final-seed metrics are averaged within that subject. For each objective, the three pretraining-seed values are then averaged within subject before cross-subject summaries. Means and sample standard deviations (SD, denominator $n-1$) are computed across the 20 subjects. Dispersion across the three pretraining-seed means is reported separately. Random-encoder seeds quantify sensitivity to the random control and downstream final seeds quantify optimization variability; neither is counted as independent pretraining replication.
+}
+
+\DIFadd{All analyses are retrospective and descriptive. Nested selection prevents new outer-test tuning but does not erase earlier development use of subjects 1--20 or the historical choice of encoder mean-pooling. We therefore report paired effect summaries without introducing new confirmatory $p$-values or selecting a preferred protocol after seeing results.
+}
+
+\DIFaddend \subsection{\DIFdelbegin \DIFdel{Evaluation protocols}\DIFdelend\ \DIFaddbegin \DIFadd{Frozen encoder and random controls}\DIFaddend }
+
+\DIFdelbegin \paragraph{\DIFdel{Downstream tasks.}}
+%DIFAUXCMD
+\addtocounter{paragraph}{-1}%DIFAUXCMD
+\DIFdel{We probe two EEGMMIDB binary tasks (rest-vs-activity and left-vs-right
+motor imagery, runs 4/8/12) and one BCI-IV-2a four-class task (left
+hand vs. \ right hand vs.\ both feet vs.\ tongue motor imagery, training
+session).
+For each task and each }\DIFdelend \DIFaddbegin \DIFadd{The downstream representation is fixed to the mean over the 20 encoder tokens. A training-partition-only StandardScaler and balanced logistic regression are fitted for each fold. Logistic regression uses liblinear, at most 5,000 iterations, and random state 42. For each outer fold, $C$ is selected from
+}
+
+
+\setcounter{equation}{4}
+\begin{equation}
+{\color{blue}C\in\{10^{-6},10^{-5},10^{-4},10^{-3},10^{-2},10^{-1},
+  1,10,100,1000,10000\}}
+\label{eq:cgrid}
+\end{equation}
+
+
+\DIFadd{by mean per-inner-subject AUC; ties select the smaller $C$. No outer-test fold determines the feature source, grid, or scaler.
+}
+
+\DIFadd{The no-pretraining control repeats the complete procedure with identical architectures initialized using seeds 1001--1005. For each subject and }\DIFaddend pretrained checkpoint, \DIFdelbegin \DIFdel{we extract
+features under all three sources (}\texttt{\DIFdel{encoder\_mean}}%DIFAUXCMD
+\DIFdel{, }\texttt{\DIFdel{predictor\_mean}}%DIFAUXCMD
+\DIFdel{, }\texttt{\DIFdel{both\_mean}}%DIFAUXCMD
+\DIFdel{) and report all three. }\DIFdelend \DIFaddbegin \DIFadd{random-control metrics are averaged over these five initializations before computing the pretrained-minus-random difference. These controls are repeated for the six new checkpoints and the separate historical reference; they do not represent additional independent pretraining runs.
+}\DIFaddend 
+
+\DIFdelbegin \paragraph{\DIFdel{Cross-subject LOSO probe.}}
+%DIFAUXCMD
+\addtocounter{paragraph}{-1}%DIFAUXCMD
+\DIFdel{For EEGMMIDB evaluation we use leave-one-subject-out cross-validation
+across }\DIFdelend \DIFaddbegin \subsection{\DIFadd{Matched alternative SSL and public pretrained comparator}}
+\label{sec:experiments:ssl_comparators}
+
+\DIFadd{Masked raw-patch reconstruction uses the same encoder, subjects, runs, preprocessing, batch order, 10,000-step budget, batch size, optimizer, schedule, clipping, and seeds as SIGReg. Exactly five of the }\DIFaddend 20 \DIFdelbegin \DIFdel{held-out subjects (subjects 1--20); for BCI-IV-2a we use LOSO
+across the 9 subjects. The classifier is }\texttt{\DIFdel{sklearn.LogisticRegression}} %DIFAUXCMD
+\DIFdel{($C{=}1.0$, 2}%DIFDELCMD < {%%%
+\DIFdel{, }%DIFDELCMD < }%%%
+\DIFdel{000-iteration cap). We
+report per-fold accuracy and per-fold macro one-vs-rest AUC, summarised as mean and per-fold standard deviation across folds. For the four-class BCI
+task we additionally report balanced accuracy and macro-$F_1$. }\DIFdelend \DIFaddbegin \DIFadd{patches in each window are masked after the existing per-window/channel normalization. A linear decoder reconstructs the original patches using mean squared error over masked patches only. The decoder is discarded downstream. This comparison matches the encoder, data, steps, and optimizer, but does not claim identical upstream FLOPs.
+}\DIFaddend 
+
+\DIFdelbegin \paragraph{\DIFdel{Supervised baseline.}}
+%DIFAUXCMD
+\addtocounter{paragraph}{-1}%DIFAUXCMD
+\DIFdel{For \mbox{%DIFAUXCMD
+\cref{sec:results:supervised} }\hskip0pt%DIFAUXCMD
+we train a supervised-from-scratch
+controlled comparison: the encoder architecture is identical to the pretrained one, but with a single linear classification head replacing
+the predictor }\DIFdelend \DIFaddbegin \DIFadd{CBraMod~\mbox{%DIFAUXCMD
+\cite{wang2025cbramod} }\hskip0pt%DIFAUXCMD
+is included as a public pretrained comparator after validating the official checkpoint, source, license, corpus documentation, and input compatibility. Its documented pretraining corpus is TUEG, with no documented EEGMMIDB overlap. All 64 channels are evaluated at 200 Hz using the documented filtering and 100-microvolt input units. FP32 contextual-token means form a 200-dimensional representation and undergo the same nested subject-level logistic-probe protocol. CBraMod is an external-corpus comparator, not an architecture-, parameter-, compute-, or preprocessing-matched control. LaBraM and EEGPT were excluded because their documented pretraining includes the evaluation dataset.
+}
+
+\subsection{\DIFadd{Tuned FBCSP comparator}}
+
+\DIFadd{FBCSP receives the same broad-band, rereferenced, resampled four-second epochs but no per-epoch z-scoring. Nine epoch-local, zero-phase, fourth-order Butterworth filter bands cover 4--8, 8--12, \ldots, 36--40 Hz. Within each applicable training partition and band, MNE CSP uses concatenated-epoch covariance estimation, Ledoit--Wolf regularization, }\texttt{\DIFadd{norm\_trace=False}}\DIFadd{, alternating component ordering, and log average-power features.
+}
+
+\DIFadd{The inner search jointly selects two or four extremal CSP component pairs per band and logistic-regression $C$ from \mbox{%DIFAUXCMD
+\cref{eq:cgrid}}\hskip0pt%DIFAUXCMD
+. All band features are concatenated, standardized using only the training partition, and classified with balanced liblinear logistic regression. Ties select fewer component pairs and then smaller $C$. The selected configuration is refit on all outer-training subjects before the outer subject is evaluated.
+}
+
+\subsection{\DIFadd{End-to-end supervised models with nested early stopping}}
+\label{sec:experiments:deep}
+
+\DIFadd{Three random-initialized architectures are evaluated. }\emph{\DIFadd{Supervised JEPA}} \DIFadd{uses exactly the reference encoder configuration, mean pooling, and a new two-class linear head }\DIFaddend (\DIFdelbegin \DIFdel{total $\sim$1.08\,M parameters}\DIFdelend \DIFaddbegin \DIFadd{1}\DIFaddend ,\DIFdelbegin \DIFdel{smaller than the SSL
+pipeline because the predictor is dropped). Training }\DIFdelend \DIFaddbegin \DIFadd{084,994 parameters); neither predictor nor pretrained weights are present. }\emph{\DIFadd{EEGNet}} \DIFadd{uses eight temporal filters, depth two, 16 separable filters, dropout 0.5, max-norm-one temporal/spatial constraints, temporal/separable kernels of 51/13 samples, and average-pooling factors four and eight (2,778 parameters). }\emph{\DIFadd{ShallowConvNet}} \DIFaddend uses \DIFdelbegin \DIFdel{cross-entropy
+over the same LOSO folds, 500 steps per fold, batch 16, AdamW at
+$5{\times}10^{-4}$ with a 50-step }\DIFdelend \DIFaddbegin \DIFadd{40 temporal and spatial filters, temporal kernel 20, square--average-pool--log activation, pool length/stride 60/12, dropout 0.5, and max-norm-two constraints (108,202 parameters).
+}
+
+\DIFadd{For each architecture and outer fold, AdamW learning rate is selected from $\{10^{-4},5\times10^{-4},10^{-3}\}$ using the common inner folds and mean per-inner-subject AUC; ties select the smaller rate. Every inner fit uses seed 3001 and at most 300 FP32 steps. Validation occurs every 10 steps. Termination is permitted from step 50 after five consecutive evaluations without an improvement greater than $10^{-12}$ in mean inner-validation AUC. The best-score checkpoint retains the earlier step on ties.
+}
+
+\DIFadd{After selecting the learning rate from all 19 outer-training subjects' best-checkpoint AUCs, the final refit budget is the median of the three inner best steps for that rate. Final fits use all outer-training subjects and seeds 3001--3003. Training uses batch size 64, evaluation batch size 128, weight decay 0.01, AdamW betas $(0.9,0.999)$, 30-step }\DIFaddend linear warm-up \DIFdelbegin \DIFdel{, gradient }\DIFdelend \DIFaddbegin \DIFadd{followed by a constant rate, gradient-norm }\DIFaddend clipping at 1.0\DIFdelbegin \DIFdel{. Defensive NaN handling and a try/except around the per-fold AUC
+computation are required because the random-initialized classifier
+occasionally produces degenerate logits at the first few steps. All other
+hyperparameters match the pretrained setup. }\DIFdelend \DIFaddbegin \DIFadd{, and training-partition balanced cross-entropy weights. No outer-test subject influences early stopping, checkpoint selection, or the final budget. The previous fixed-300-step results remain sensitivity evidence and are not mixed with this primary early-stopping analysis.
+}\DIFaddend 
+
+\DIFdelbegin \paragraph{\DIFdel{No-pretraining control.}}
+%DIFAUXCMD
+\addtocounter{paragraph}{-1}%DIFAUXCMD
+\DIFdel{For every probe number reported, we run an identical-architecture model with random initialization through the }\DIFdelend \DIFaddbegin \subsection{\DIFadd{Pretrained-initialization control}}
+\label{sec:experiments:initialization}
+
+\DIFadd{The initialization control repeats supervised JEPA with the same data, folds, model construction, learning-rate grid, nested early stopping, and seeds. Every fit first constructs the seed-matched random classifier. It then strictly loads all 19 encoder parameter tensors and BatchNorm buffers from the selected checkpoint, leaving the random classification head and caller random-number-generator state unchanged. No predictor, SIGReg module, reconstruction decoder, pretrained head, or optimizer state is loaded. Every encoder and head parameter remains trainable.
+}
+
+\DIFadd{Consequently, the only changed model input within each arm is the initial encoder state. Learning rates and final budgets are selected independently within each arm using the }\DIFaddend same \DIFdelbegin \DIFdel{feature-extraction and LOSO
+classification pipeline. This control isolates the contribution of SSL
+pretraining from any contribution of the architecture or probe protocol}\DIFdelend \DIFaddbegin \DIFadd{inner-only rule. The primary descriptive contrasts are pretrained-initialization minus random-initialization AUC after averaging downstream final seeds and then pretraining seeds within subject. The historical checkpoint remains a separate reference. These are not balanced frozen-versus-fine-tuned factorial contrasts, upstream-compute-matched comparisons, or confirmatory tests across architectures}\DIFaddend .
+
+
+\section{Results}
+\label{sec:results}
+
+\subsection{\DIFdelbegin \DIFdel{Headline results}\DIFdelend\ \DIFaddbegin \DIFadd{Frozen SIGReg features outperform random and masked-reconstruction features}\DIFaddend }
+\DIFdelbegin \label{sec:results:headline}
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \label{sec:results:frozen}
+\DIFaddend 
+
+\DIFdelbegin \DIFdel{Table~\ref{tab:headline} reports the linear-probe LOSO numbers for our
+default configuration (2.86\,M parameters; pretrained on subjects
+51--100, 10}%DIFDELCMD < {%%%
+\DIFdel{,}%DIFDELCMD < }%%%
+\DIFdel{000 steps at $\lambda{=}1.0$; evaluated on the strictly
+held-out subjects 1--20) on both EEGMMIDB binary tasks. The strongest and
+}\emph{\DIFdel{only consistently significant}} %DIFAUXCMD
+\DIFdel{feature source on both tasks is the
+simple }\texttt{\DIFdel{encoder\_mean}}%DIFAUXCMD
+\DIFdel{: 68.6\,\%\,$\pm$\,9.9 accuracy / 0.751 AUC }\DIFdelend \DIFaddbegin \DIFadd{\mbox{%DIFAUXCMD
+\Cref{tab:frozen} }\hskip0pt%DIFAUXCMD
+reports the common-protocol frozen-feature results after averaging the three same-host pretraining seeds within each subject. SIGReg features attain mean AUC 0.68388 on left--right and 0.76556 }\DIFaddend on \DIFdelbegin \DIFdel{rest-vs-activity ($+11.7$\,pp over the no-pretraining control; $p{<}10^{-5}$) and 62.1\,\%\,$\pm$\,8.4 }\DIFdelend \DIFaddbegin \DIFadd{rest--activity, compared with 0.55238 and 0.61877 for seed-averaged random features. The paired SIGReg-minus-random differences are $+0.13149$ (subject-difference SD 0.07735; 20}\DIFaddend /\DIFdelbegin \DIFdel{0.690 AUC on left-vs-right MI
+($+10.9$\,pp; $p{=}4{\times}10^{-4}$). All $p$-values are exact paired
+sign-flip permutation tests over the }\DIFdelend 20 \DIFdelbegin \DIFdel{LOSO folds, Benjamini--Hochberg
+corrected (\mbox{%DIFAUXCMD
+\cref{sec:results:significance}}\hskip0pt%DIFAUXCMD
+).
+}%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\setcounter{table}{0}
+\begin{table*}[t]
+\caption{\DIFdelFL{Linear-probe LOSO accuracy and AUC on EEGMMIDB across 20
+strictly held-out subjects (subjects~1--20; pretraining on 51--100).
+\emph{pre}~=~pretrained checkpoint; \emph{rnd}~=~random-initialized
+identical architecture. $\Delta$ is the pretrained$-$random accuracy gap;
+$q$ is the Benjamini--Hochberg-corrected $p$-value from the paired
+permutation test. Best per task in bold;
+\textsuperscript{$\dagger$} marks gaps that survive correction
+($q<0.05$).}}
+\label{tab:headline}
+\centering
+\small
+\begin{tabular}{l l c c c c c}
+\toprule
+ \DIFdelFL{Task} & \DIFdelFL{Source} & \DIFdelFL{pre acc} & \DIFdelFL{pre AUC} & \DIFdelFL{rnd acc} & \DIFdelFL{$\Delta$ (pp)} & \DIFdelFL{$q$}  \\
+\midrule
+ \DIFdelFL{left vs.\ right MI} & \DIFdelFL{\textbf{encoder\_mean}} & \DIFdelFL{\textbf{0.621\,$\pm$\,0.084}} & \DIFdelFL{\textbf{0.690}} & \DIFdelFL{0.512} & \DIFdelFL{$\mathbf{+10.9}$\textsuperscript{$\dagger$}} & \DIFdelFL{0.001}  \\
+                       & \DIFdelFL{predictor\_mean} & \DIFdelFL{0.606\,$\pm$\,0.082} & \DIFdelFL{0.623} & \DIFdelFL{0.596} & \DIFdelFL{$+1.0$} & \DIFdelFL{0.81}  \\
+                       & \DIFdelFL{both\_mean} & \DIFdelFL{0.612\,$\pm$\,0.075} & \DIFdelFL{0.678} & \DIFdelFL{0.603} & \DIFdelFL{$+0.9$} & \DIFdelFL{0.81}  \\
+\midrule
+ \DIFdelFL{rest vs.\ activity} & \DIFdelFL{\textbf{encoder\_mean}} & \DIFdelFL{\textbf{0.686\,$\pm$\,0.099}} & \DIFdelFL{\textbf{0.751}} & \DIFdelFL{0.569} & \DIFdelFL{$\mathbf{+11.7}$\textsuperscript{$\dagger$}} & \DIFdelFL{1.5\textsc{e}-5}  \\
+                       & \DIFdelFL{predictor\_mean} & \DIFdelFL{0.673\,$\pm$\,0.088} & \DIFdelFL{0.756} & \DIFdelFL{0.618} & \DIFdelFL{$+5.4$\textsuperscript{$\dagger$}} & \DIFdelFL{0.002}  \\
+                       & \DIFdelFL{both\_mean} & \DIFdelFL{0.679\,$\pm$\,0.100} & \DIFdelFL{0.757} & \DIFdelFL{0.638} & \DIFdelFL{$+4.2$\textsuperscript{$\dagger$}} & \DIFdelFL{0.022}  \\
+\bottomrule
+\end{tabular}
+\end{table*}%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{A clear pattern emerges. }\texttt{\DIFdel{encoder\_mean}}%DIFAUXCMD
+\DIFdel{---the simplest source, i.e.\ mean-pooled per-patch encoder embeddings with no temporal
+context---delivers the largest pretraining benefit on both tasks and is
+the only source whose gap over random is significant on the harder
+left-vs-right task ($+10.9$\,pp vs.\ $+1.0$ and $+0.9$\,pp, both n.s., for
+}\texttt{\DIFdel{predictor\_mean}}%DIFAUXCMD
+\DIFdelend \DIFaddbegin \DIFadd{subjects higher) and $+0.14679$ (SD 0.08347; 19}\DIFaddend /\DIFdelbegin \texttt{\DIFdel{both\_mean}}%DIFAUXCMD
+\DIFdel{). On rest-vs-activity all
+three sources beat random, but the gap is again largest for the encoder.
+We note that an earlier configuration that did not strictly hold out the
+evaluation subjects from pretraining produced a markedly larger and more
+predictor-favorable picture; under the leakage-free split reported here, the predictor-derived sources lose most of their apparent advantage, which we attribute to subject-level information having leaked through the
+predictor's temporal aggregation
+(\mbox{%DIFAUXCMD
+\cref{sec:results:significance,sec:disc:predictor}}\hskip0pt%DIFAUXCMD
+).
+}%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\subsection{\DIFdel{Scaling behaviour}}
+%DIFAUXCMD
+\addtocounter{subsection}{-1}%DIFAUXCMD
+\label{sec:results:scaling}
+%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{We characterise the small-scale regime by training six configurations
+spanning $\sim$$170\times$ in pretraining-data scale ($3$ to $109$
+subjects) and $150\times$ in step count ($200$ to $30{,}000$ steps). All operating points pretrain on subjects disjoint from the evaluation set
+(eval $=$ subjects 1--20; pretraining drawn from 21--109; the full-corpus
+points use the 89 subjects 21--109). \mbox{%DIFAUXCMD
+\Cref{fig:scaling} }\hskip0pt%DIFAUXCMD
+plots best-source
+AUC }\DIFdelend \DIFaddbegin \DIFadd{20 higher), respectively. The three pretraining-seed mean AUCs are 0.69840, 0.67370, and 0.67953 on left--right (SD 0.01291), and 0.76827, 0.76054, and 0.76785 }\DIFaddend on \DIFdelbegin \DIFdel{rest-vs-activity against }\emph{\DIFdel{total window-presentations}}%DIFAUXCMD
+\DIFdel{, defined
+as $N_\text{steps} \times \text{batch}$---the number of 4\,s EEG windows the
+optimizer consumed (counting repeats), on a logarithmic axis.
+}\DIFdelend \DIFaddbegin \DIFadd{rest--activity (SD 0.00435). These seed summaries describe upstream variability separately from the 20-subject SDs in the table.
+}\DIFaddend 
+
+\DIFdelbegin \setcounter{figure}{1}
+\begin{figure}[t]
+  \centering
+  \DIFdelincludegraphics[width=\columnwidth]{figures/scaling_original.png}
+  \caption{\DIFdelFL{Compact-regime scaling (leakage-free; eval subjects 1--20 held
+  out from all pretraining). Best-source rest-vs-activity LOSO AUC vs.\
+  total window-presentations ($N_\text{steps}\times\text{batch}$, log axis).
+  The base 2.86\,M model rises then plateaus near 0.76\,AUC; the
+  7\,M-parameter model (diamond) sits \emph{above} the plateau at matched
+  data and compute, indicating the base-model plateau reflects model
+  capacity rather than a hard data limit.}}
+  \label{fig:scaling}
+\end{figure}%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{Three observations frame the scaling picture. First, best-source AUC
+improves steeply over the first two orders of magnitude of compute, from 0.710 at the 3-subject}\DIFdelend \DIFaddbegin \DIFadd{Masked raw-patch reconstruction does not show the same benefit. Its mean AUC is 0.55299 on left--right, a paired difference of only $+0.00061$ from random features (SD 0.05897; 8}\DIFaddend /\DIFdelbegin \DIFdel{200-step pilot to $\sim$0.76 by
+$\sim$}\DIFdelend \DIFaddbegin \DIFadd{20 subjects higher). On rest--activity, masked reconstruction attains 0.51363 and is 0.10514 below random features (SD 0.09030; }\DIFaddend 3\DIFdelbegin \DIFdel{$\times$10$^{5}$ window-presentations. Second, the base model then
+}\emph{\DIFdel{plateaus}} %DIFAUXCMD
+\DIFdel{near 0.75--0.77\,AUC: the 50-subject}\DIFdelend /\DIFdelbegin \DIFdel{10k, 89-subject}\DIFdelend \DIFaddbegin \DIFadd{20 higher). Direct matched SIGReg-minus-masked differences are $+0.13089$ on left--right (SD 0.09835; 18}\DIFaddend /\DIFdelbegin \DIFdel{10k,
+and 89-subject}\DIFdelend \DIFaddbegin \DIFadd{20 higher) and $+0.25193$ on rest--activity (SD 0.14255; 19}\DIFaddend /\DIFdelbegin \DIFdel{30k runs all land in this band, and pushing the 89-subject
+corpus from 10k to 30k steps slightly }\emph{\DIFdel{lowers}} %DIFAUXCMD
+\DIFdel{AUC (0.768
+$\rightarrow$ 0.750), a mild SSL-overfitting effect at fixed corpus. At
+matched window-presentations, more subjects help (89-subject}\DIFdelend \DIFaddbegin \DIFadd{20 higher). Thus, the frozen-probe benefit is objective-dependent under this encoder}\DIFaddend /\DIFdelbegin \DIFdel{10k $>$
+50-subject}\DIFdelend \DIFaddbegin \DIFadd{data/steps}\DIFaddend /\DIFdelbegin \DIFdel{10k) , consistent with data still mattering within the base
+model's capacity. Third---and unlike the contaminated configuration we
+initially examined---the 2.4$\times$ larger 7\,M model trained on the same
+89-subject corpus reaches the highest AUC of all (0.774), sitting above the
+base-model plateau. The base-model plateau therefore reflects a
+}\emph{\DIFdel{capacity}} %DIFAUXCMD
+\DIFdel{limit at 2.86\,M parameters, not a hard data limit
+(\mbox{%DIFAUXCMD
+\cref{sec:results:capacity}}\hskip0pt%DIFAUXCMD
+).
+}%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\subsection{\DIFdel{\texorpdfstring{$\lambda$}{lambda} ablation}}
+%DIFAUXCMD
+\addtocounter{subsection}{-1}%DIFAUXCMD
+\label{sec:results:lambda}
+%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{We swept the SIGReg weight across
+$\lambda \in \{0, 0.1, 0.3, 1.0, 3.0, 10.0\}$ at our default training
+recipe (subjects 51--100, 10}%DIFDELCMD < {%%%
+\DIFdel{,}%DIFDELCMD < }%%%
+\DIFdel{000 steps, batch 64).
+}\texttt{\DIFdel{encoder\_mean}} %DIFAUXCMD
+\DIFdel{rest-vs-activity accuracy is summarised in Table~\ref{tab:lambda}}\DIFdelend \DIFaddbegin \DIFadd{optimizer-matched comparison; it is not attributable to self-supervision in general}\DIFaddend .
+
+
+
+\DIFdelbegin \setcounter{table}{1}
+\begin{table}[t]
+\caption{\DIFdelFL{SIGReg-weight ablation. \texttt{encoder\_mean} accuracy / AUC on
+EEGMMIDB rest-vs-activity LOSO, 20 held-out subjects. $\Delta$ is over the
+random-init baseline (0.569 acc). The $\lambda{=}0$ row is the SIGReg-off
+control; it collapses to exactly chance.}}
+\label{tab:lambda}
+\centering
+\small
+\begin{tabular}{c c c c}
+\toprule
+ \DIFdelFL{$\lambda$} & \DIFdelFL{accuracy} & \DIFdelFL{AUC} & \DIFdelFL{$\Delta$ (pp)}  \\
+\midrule
+ \DIFdelFL{0.0} & \DIFdelFL{0.500} & \DIFdelFL{0.500} & \DIFdelFL{$-6.8$}  \\
+ \DIFdelFL{0.1} & \DIFdelFL{0.649} & \DIFdelFL{0.711} & \DIFdelFL{$+8.1$}  \\
+ \DIFdelFL{0.3} & \DIFdelFL{0.678} & \DIFdelFL{0.738} & \DIFdelFL{$+11.1$}  \\
+ \DIFdelFL{\textbf{1.0}} & \DIFdelFL{\textbf{0.686}} & \DIFdelFL{\textbf{0.751}} & \DIFdelFL{\textbf{$+11.8$}}  \\
+ \DIFdelFL{3.0} & \DIFdelFL{0.671} & \DIFdelFL{0.731} & \DIFdelFL{$+10.3$}  \\
+ \DIFdelFL{10.0} & \DIFdelFL{0.619} & \DIFdelFL{0.661} & \DIFdelFL{$+5.2$}  \\
+\bottomrule
+\end{tabular}
+\end{table}\DIFdelend \DIFaddbegin \setcounter{table}{0}
+\begin{table*}[t]
+\caption{\DIFaddFL{Frozen-feature LOSO results on subjects 1--20. Entries are mean $\pm$ sample SD across outer subjects. SIGReg and masked reconstruction average pretraining seeds 42/4201/4202 within subject; random features additionally average control seeds 1001--1005 within subject. FBCSP and the single public CBraMod checkpoint have no pretraining-seed averaging. AUC is primary; accuracy is secondary.}}
+\label{tab:frozen}
+\centering
+\small
+\begin{tabular}{l l c c}
+\toprule
+ \DIFaddFL{Task} & \DIFaddFL{Method} & \DIFaddFL{Accuracy} & \DIFaddFL{AUC}  \\
+\midrule
+ \DIFaddFL{Left--right} & \DIFaddFL{Random encoder + linear probe} & \DIFaddFL{0.53933 $\pm$ 0.04227} & \DIFaddFL{0.55238 $\pm$ 0.05711}  \\
+  & \DIFaddFL{Masked reconstruction + linear probe} & \DIFaddFL{0.53407 $\pm$ 0.04591} & \DIFaddFL{0.55299 $\pm$ 0.06181}  \\
+  & \DIFaddFL{SIGReg + linear probe} & \DIFaddFL{0.63222 $\pm$ 0.07785} & \DIFaddFL{0.68388 $\pm$ 0.08264}  \\
+  & \DIFaddFL{FBCSP + logistic regression} & \DIFaddFL{0.55111 $\pm$ 0.05972} & \DIFaddFL{0.59859 $\pm$ 0.09887}  \\
+  & \DIFaddFL{Public CBraMod + linear probe} & \DIFaddFL{0.56333 $\pm$ 0.07605} & \DIFaddFL{0.60051 $\pm$ 0.09953}  \\
+\midrule
+ \DIFaddFL{Rest--activity} & \DIFaddFL{Random encoder + linear probe} & \DIFaddFL{0.58589 $\pm$ 0.08624} & \DIFaddFL{0.61877 $\pm$ 0.11459}  \\
+  & \DIFaddFL{Masked reconstruction + linear probe} & \DIFaddFL{0.51204 $\pm$ 0.03987} & \DIFaddFL{0.51363 $\pm$ 0.05360}  \\
+  & \DIFaddFL{SIGReg + linear probe} & \DIFaddFL{0.65944 $\pm$ 0.12664} & \DIFaddFL{0.76556 $\pm$ 0.15078}  \\
+  & \DIFaddFL{FBCSP + logistic regression} & \DIFaddFL{0.56111 $\pm$ 0.09152} & \DIFaddFL{0.72143 $\pm$ 0.14512}  \\
+  & \DIFaddFL{Public CBraMod + linear probe} & \DIFaddFL{0.60333 $\pm$ 0.14416} & \DIFaddFL{0.72284 $\pm$ 0.16765}  \\
+\bottomrule
+\end{tabular}
+\end{table*}\DIFaddend 
+
+
+
+\DIFdelbegin \DIFdel{Two findings are worth highlighting. First, $\lambda{=}1.0$ is a clean
+optimum: a 10$\times$ decrease ($\lambda{=}0.1$) costs $\sim$4\,pp accuracy
+and a 10$\times$ increase ($\lambda{=}10.0$) costs $\sim$7\,pp accuracy. The downstream-accuracy curve is U-shaped with a sharp minimum, but the
+training itself never destabilizes across the full 100$\times$ swing in
+$\lambda$, validating SIGReg's reported stability claim from the original
+LeJEPA paper.
+}%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{Second---and more importantly---the $\lambda{=}0$ run }\emph{\DIFdel{collapses to
+exactly chance accuracy}} %DIFAUXCMD
+\DIFdel{across both downstream tasks and all three
+feature sources. This is the JEPA-collapse failure mode that SIGReg was
+designed to prevent: without the distribution-matching regularizer, the
+model finds the trivial solution of mapping every input to the same
+embedding, and the linear probe receives no signal. The collapse is
+total, not partial, which makes it the empirically-cleanest possible
+validation of SIGReg's anti-collapse function. This complements the
+theoretical analysis of \mbox{%DIFAUXCMD
+\cite{lejepa2025}}\hskip0pt%DIFAUXCMD
+.
+}%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\subsection{\DIFdel{Capacity test}}
+%DIFAUXCMD
+\addtocounter{subsection}{-1}%DIFAUXCMD
+\label{sec:results:capacity}
+%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{To test whether the base-model plateau reflects a data limit or a capacity
+limit, we trained a 2.4$\times$ larger variant ($7$\,M parameters; encoder
+dim 256}\DIFdelend \DIFaddbegin \DIFadd{For context, mean FBCSP AUCs are 0.59859 and 0.72143. The public CBraMod comparator attains 0.60051 and 0.72284. SIGReg-minus-CBraMod paired AUC differences are $+0.08337$ on left--right (SD 0.13021; 14}\DIFaddend /\DIFdelbegin \DIFdel{mlp\_depth 3, predictor dim 256}\DIFdelend \DIFaddbegin \DIFadd{20 subjects higher) and $+0.04272$ on rest--activity (SD 0.06939; 15}\DIFaddend /\DIFdelbegin \DIFdel{depth 6) on the same leakage-free
+89-subject corpus (subjects 21--109) for 30}%DIFDELCMD < {%%%
+\DIFdel{,}%DIFDELCMD < }%%%
+\DIFdel{000 steps. To separate
+capacity from the SIGReg projection count $M$, we ran the larger model at
+two projection counts ($M{=}1024$ and $M{=}256$) and repeated both the base
+and large $M{=}1024$ configurations across three seeds (42--44). All
+variants trained stably.
+}%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\setcounter{table}{2}
+\begin{table}[t]
+\caption{\DIFdelFL{Capacity test: base (2.86\,M params) vs.\ large (7\,M params),
+both trained leakage-free on the 89-subject corpus (subjects 21--109) for
+30{,}000 steps at matched SIGReg projection count $M{=}1024$. EEGMMIDB LOSO
+across 20 held-out subjects; accuracy as mean\,$\pm$\,std over three seeds
+(42--44). $\Delta$ is large $-$ base. The larger model wins on five of six
+cells and on both \texttt{encoder\_mean} (our primary source) rows.}}
+\label{tab:capacity}
+\centering
+\small
+\begin{tabular}{l l c c c}
+\toprule
+ \DIFdelFL{Task} & \DIFdelFL{Source} & \DIFdelFL{base} & \DIFdelFL{large} & \DIFdelFL{$\Delta$ (pp)}  \\
+\midrule
+ \DIFdelFL{rva} & \DIFdelFL{\textbf{encoder\_mean}} & \DIFdelFL{0.678\,$\pm$\,0.008} & \DIFdelFL{0.692\,$\pm$\,0.011} & \DIFdelFL{$+1.3$}  \\
+ \DIFdelFL{rva} & \DIFdelFL{predictor\_mean} & \DIFdelFL{0.681\,$\pm$\,0.005} & \DIFdelFL{0.690\,$\pm$\,0.010} & \DIFdelFL{$+0.9$}  \\
+ \DIFdelFL{rva} & \DIFdelFL{both\_mean} & \DIFdelFL{0.678\,$\pm$\,0.006} & \DIFdelFL{0.691\,$\pm$\,0.010} & \DIFdelFL{$+1.3$}  \\
+\midrule
+ \DIFdelFL{lr} & \DIFdelFL{\textbf{encoder\_mean}} & \DIFdelFL{0.630\,$\pm$\,0.006} & \DIFdelFL{0.650\,$\pm$\,0.009} & \DIFdelFL{$+2.0$}  \\
+ \DIFdelFL{lr} & \DIFdelFL{predictor\_mean} & \DIFdelFL{0.598\,$\pm$\,0.017} & \DIFdelFL{0.617\,$\pm$\,0.011} & \DIFdelFL{$+2.0$}  \\
+ \DIFdelFL{lr} & \DIFdelFL{both\_mean} & \DIFdelFL{0.642\,$\pm$\,0.006} & \DIFdelFL{0.641\,$\pm$\,0.007} & \DIFdelFL{$-0.1$}  \\
+\bottomrule
+\end{tabular}
+\end{table}%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{At matched projection count ($M{=}1024$) the larger model outperforms the
+base on five of six (task, source) cells (Table~\ref{tab:capacity}); on our
+primary }\texttt{\DIFdel{encoder\_mean}} %DIFAUXCMD
+\DIFdel{source it wins on both tasks ($+2.0$\,pp on
+left-vs-right, $+1.3$\,pp on rest-vs-activity). The margins are small but
+remarkably stable: on left-vs-right }\texttt{\DIFdel{encoder\_mean}} %DIFAUXCMD
+\DIFdel{every large-model
+seed (0.641--0.659) exceeds every base-model seed (0.623--0.636)---the two
+seed distributions do not overlap---despite a per-seed spread under 1\,pp. More capacity therefore helps at this data scale, }\DIFdelend \DIFaddbegin \DIFadd{20 higher). Masked-reconstruction-minus-CBraMod differences are $-0.04752$ on left--right (SD 0.12768; 9/20 subjects higher) }\DIFaddend and \DIFdelbegin \DIFdel{the base-model plateau
+of \mbox{%DIFAUXCMD
+\cref{sec:results:scaling} }\hskip0pt%DIFAUXCMD
+is a (mild) capacity limit rather than a hard
+data limit.
+We nonetheless frame the effect as ``modestly better'' rather
+than a scaling law: the $\sim$1--2\,pp margins,though seed-stable,remain
+within the per-subject noise band. }\DIFdelend \DIFaddbegin \DIFadd{$-0.20921$ on rest--activity (SD 0.16215; 2/20 higher). CBraMod uses an external corpus and different architecture, parameter count, preprocessing, and upstream compute; these are descriptive public-model comparisons, not matched superiority tests.
+}\DIFaddend 
+
+\DIFdelbegin \DIFdel{A separate run isolates why an earlier, contaminated version of this
+experiment (evaluation subjects present in pretraining; $M{=}256$ SIGReg
+slices) had shown the }\emph{\DIFdel{opposite}} %DIFAUXCMD
+\DIFdel{result, with the larger model
+appearing to regress. Holding architecture, data, and step count fixed and varying only the projection count, the large model's left-vs-right
+}\texttt{\DIFdel{encoder\_mean}} %DIFAUXCMD
+\DIFdel{accuracy collapses from 0.650 at $M{=}1024$ to 0.567
+at $M{=}256$---an 8.3\,pp drop that pushes it }\emph{\DIFdel{below}} %DIFAUXCMD
+\DIFdel{the base model
+(0.630)and reproduces the original ``large regresses'' artifact.
+Rest-vs-activity, the easier task, is nearly unaffected (0.692 $\to$ 0.687}\DIFdelend \DIFaddbegin \subsection{\DIFadd{Early-stopped end-to-end models outperform both frozen objectives}}
+\label{sec:results:deep}
+
+\DIFadd{The nested early-stopping rule was active throughout the deep evaluation: 3,122 of 3,600 inner fits stopped by patience and the remainder reached the 300-step maximum. Final refit budgets, determined independently for each outer fold from the three selected-learning-rate inner best steps, ranged from 30 to 290 steps. \mbox{%DIFAUXCMD
+\Cref{tab:endtoend} }\hskip0pt%DIFAUXCMD
+shows that random-initialized supervised JEPA, EEGNet, and ShallowConvNet all outperform frozen SIGReg and masked reconstruction on mean AUC for both tasks. EEGNet has the highest left--right mean AUC (0.90865), and ShallowConvNet has the highest rest--activity mean AUC (0.87853}\DIFaddend ). The \DIFdelbegin \DIFdel{larger model's 256-dimensional embedding is under-regularized at
+$M{=}256$: the Cram\'er--Wold projection count must scale with embedding
+dimension, so the $M{=}256$ default that suffices for the 192-dimensional
+base model is not safe for wider encoders. We flag this as a practical
+pitfall when applying SIGReg-style isotropy regularizers across model
+widths.
+}%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{The practical takeaway is unchanged: the compact 2.86\,M model captures most
+of the achievable accuracy---within $\sim$1--2\,pp of the 2.4$\times$ larger
+model on }\texttt{\DIFdel{encoder\_mean}}%DIFAUXCMD
+\DIFdel{---while being markedly cheaper to store and
+run, the relevant trade-off for edge deployment}\DIFdelend \DIFaddbegin \DIFadd{frozen-probe advantage over random features therefore does not extend to the evaluated end-to-end supervised baselines}\DIFaddend .
+
+
+
+\DIFdelbegin \subsection{\DIFdel{Cross-dataset transfer}}
+%DIFAUXCMD
+\addtocounter{subsection}{-1}%DIFAUXCMD
+\label{sec:results:transfer}
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \setcounter{table}{1}
+\begin{table*}[t]
+\caption{\DIFaddFL{End-to-end supervised LOSO results with nested early stopping. For every neural model, downstream final seeds 3001--3003 are averaged within each outer subject before computing mean $\pm$ sample SD across subjects. Pretrained rows additionally average three pretraining seeds within subject. The frozen SIGReg row is repeated from \cref{tab:frozen} for context and has no downstream final-seed averaging.}}
+\label{tab:endtoend}
+\centering
+\small
+\begin{tabular}{l l c c}
+\toprule
+ \DIFaddFL{Task} & \DIFaddFL{Model and initialization} & \DIFaddFL{Accuracy} & \DIFaddFL{AUC}  \\
+\midrule
+ \DIFaddFL{Left--right} & \DIFaddFL{Frozen SIGReg + linear probe} & \DIFaddFL{0.63222 $\pm$ 0.07785} & \DIFaddFL{0.68388 $\pm$ 0.08264}  \\
+  & \DIFaddFL{Supervised JEPA, random initialization} & \DIFaddFL{0.71778 $\pm$ 0.09652} & \DIFaddFL{0.82501 $\pm$ 0.09052}  \\
+  & \DIFaddFL{Fine-tuned JEPA, SIGReg initialization} & \DIFaddFL{0.75975 $\pm$ 0.10285} & \DIFaddFL{0.84210 $\pm$ 0.10110}  \\
+  & \DIFaddFL{Fine-tuned JEPA, masked-reconstruction initialization} & \DIFaddFL{0.60593 $\pm$ 0.05294} & \DIFaddFL{0.71864 $\pm$ 0.09372}  \\
+  & \DIFaddFL{EEGNet, random initialization} & \DIFaddFL{0.84000 $\pm$ 0.09429} & \DIFaddFL{0.90865 $\pm$ 0.08148}  \\
+  & \DIFaddFL{ShallowConvNet, random initialization} & \DIFaddFL{0.75407 $\pm$ 0.09013} & \DIFaddFL{0.85238 $\pm$ 0.09395}  \\
+\midrule
+ \DIFaddFL{Rest--activity} & \DIFaddFL{Frozen SIGReg + linear probe} & \DIFaddFL{0.65944 $\pm$ 0.12664} & \DIFaddFL{0.76556 $\pm$ 0.15078}  \\
+  & \DIFaddFL{Supervised JEPA, random initialization} & \DIFaddFL{0.70926 $\pm$ 0.09112} & \DIFaddFL{0.80943 $\pm$ 0.11044}  \\
+  & \DIFaddFL{Fine-tuned JEPA, SIGReg initialization} & \DIFaddFL{0.69858 $\pm$ 0.10522} & \DIFaddFL{0.79159 $\pm$ 0.12093}  \\
+  & \DIFaddFL{Fine-tuned JEPA, masked-reconstruction initialization} & \DIFaddFL{0.60537 $\pm$ 0.08344} & \DIFaddFL{0.68004 $\pm$ 0.13131}  \\
+  & \DIFaddFL{EEGNet, random initialization} & \DIFaddFL{0.76759 $\pm$ 0.08851} & \DIFaddFL{0.85452 $\pm$ 0.09245}  \\
+  & \DIFaddFL{ShallowConvNet, random initialization} & \DIFaddFL{0.77741 $\pm$ 0.07529} & \DIFaddFL{0.87853 $\pm$ 0.08105}  \\
+\bottomrule
+\end{tabular}
+\end{table*}\DIFaddend 
+
+
+
+\DIFdelbegin \DIFdel{We evaluate cross-dataset transfer from EEGMMIDB (64 channels, motor
+imagery) to BCI-IV-2a (22 channels, four-class motor imagery) under two
+protocols: }\emph{\DIFdel{channel-padded}} %DIFAUXCMD
+\DIFdel{(the 64-channel pretrained encoder
+applied at inference with the 42 missing channels zero-padded), and
+}\emph{\DIFdel{channel-matched}} %DIFAUXCMD
+\DIFdel{(re-pretrain the same architecture on the 22-channel
+intersection of EEGMMIDB before probing BCI-IV-2a). Results appear in
+Table~\ref{tab:transfer}.
+}\DIFdelend \DIFaddbegin \subsection{\DIFadd{Initialization benefits remain task-, objective-, and seed-dependent}}
+\label{sec:results:initialization}
+\DIFaddend 
+
+\DIFdelbegin \setcounter{table}{3}
+\begin{table}[t]
+\caption{\DIFdelFL{Cross-dataset transfer EEGMMIDB $\to$ BCI-IV-2a 4-class MI,
+LOSO across 9 subjects. $\Delta$ is accuracy over the random-initialized
+identical architecture (chance $=0.25$). The padded protocol applies the
+64-channel pretrained encoder and zero-pads the 42 missing channels at
+inference; the matched protocol re-pretrains on the 22-channel
+intersection. Higher $\Delta$ is better; the padded protocol wins on every
+source.}}
+\label{tab:transfer}
+\centering
+\small
+\begin{tabular}{l c c c}
+\toprule
+ \DIFdelFL{Source} & \DIFdelFL{Padded $\Delta$} & \DIFdelFL{Matched $\Delta$} & \DIFdelFL{Padded $-$ Matched}  \\
+\midrule
+ \DIFdelFL{\textbf{encoder\_mean}} & \DIFdelFL{$\mathbf{+4.9}$} & \DIFdelFL{$+1.5$} & \DIFdelFL{$+3.4$}  \\
+ \DIFdelFL{predictor\_mean} & \DIFdelFL{$+4.2$} & \DIFdelFL{$+0.4$} & \DIFdelFL{$+3.8$}  \\
+ \DIFdelFL{both\_mean} & \DIFdelFL{$+2.0$} & \DIFdelFL{$-1.5$} & \DIFdelFL{$+3.5$}  \\
+\bottomrule
+\end{tabular}
+\end{table}%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{Two findings stand out. First, pretraining transfers across datasets, but
+only modestly: the best configuration---}\texttt{\DIFdel{encoder\_mean}} %DIFAUXCMD
+\DIFdel{under the
+padded protocol---reaches 0.314 accuracy }\DIFdelend \DIFaddbegin \DIFadd{The paired initialization control isolates the downstream contribution of each encoder state. Averaging three pretraining seeds within subject, SIGReg initialization changes left--right AUC from 0.82501 to 0.84210, a paired difference of $+0.01710$ (SD 0.04187; median $+0.00801$; range $-0.05423$ to $+0.10233$; 12}\DIFaddend /\DIFdelbegin \DIFdel{0.583 macro-AUC on the 4-class
+task ($+4.9$\,pp over the random-init control; chance $=0.25$). Absolute
+accuracy stays well below the within-dataset numbers of
+\mbox{%DIFAUXCMD
+\cref{sec:results:headline}}\hskip0pt%DIFAUXCMD
+, consistent with our scope: we transfer to a
+channel }\emph{\DIFdel{subset}} %DIFAUXCMD
+\DIFdel{of the pretraining montage, and a fully disjoint
+layout would require the dynamic channel-mixing of \mbox{%DIFAUXCMD
+\cite{laya2026}
+}\hskip0pt%DIFAUXCMD
+(\mbox{%DIFAUXCMD
+\cref{sec:discussion}}\hskip0pt%DIFAUXCMD
+). }%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{Second, }\DIFdelend \DIFaddbegin \DIFadd{20 subjects higher). The three pretraining-seed mean differences are $+0.04093$, $-0.00230$, and $+0.01267$, so the positive average is not uniform across upstream seeds. On rest--activity, SIGReg initialization changes AUC from 0.80943 to 0.79159: the paired difference is $-0.01783$ (SD 0.04278; median $-0.02005$; range $-0.10831$ to $+0.08768$; 8/20 higher), }\DIFaddend and \DIFdelbegin \DIFdel{more usefully for practitioners, }\DIFdelend the \DIFdelbegin \DIFdel{naive channel-padded
+protocol }\emph{\DIFdel{outperforms}} %DIFAUXCMD
+\DIFdel{channel-matched re-pretraining on every feature
+source (Table~\ref{tab:transfer}). On }\texttt{\DIFdel{encoder\_mean}}%DIFAUXCMD
+\DIFdel{, padding the full 64-channel encoder beats re-pretraining on the 22-channel intersection
+by 3.4\,pp ($+4.9$ vs.\ $+1.5$); the matched protocol even goes slightly
+negative on }\texttt{\DIFdel{both\_mean}}%DIFAUXCMD
+\DIFdel{. This is counterintuitive---training the
+encoder on the channel layout it will see at inference ``should'' help---but
+points to a representational-redundancy effect: the 64-channel encoder, trained on spatially redundant motor-cortex data, learns several spatial
+views of each underlying signal and degrades gracefully to one of them when
+the non-overlapping channels are zeroed, whereas the 22-channel encoder is
+forced into a tighter, less redundant representation that transfers less
+well to subjects with different spatial activation patterns. The practical
+recommendation is therefore to pretrain at the richest available channel
+topology and zero-pad at inference, rather than re-pretrain per downstream
+montage}\DIFdelend \DIFaddbegin \DIFadd{three seed-mean differences are $-0.01902$, $-0.00790$, and $-0.02658$}\DIFaddend .
+
+\DIFdelbegin \subsection{\DIFdel{Per-subject variance}}
+%DIFAUXCMD
+\addtocounter{subsection}{-1}%DIFAUXCMD
+\label{sec:results:perfold}
+%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{Fig.~\ref{fig:perfold} shows the per-subject LOSO accuracy of the clean
+}\texttt{\DIFdel{encoder\_mean}} %DIFAUXCMD
+\DIFdel{checkpoint. Two subjects fall below chance on left-vs-right MI and one on rest-vs-activity---matching the
+supervised-from-scratch baseline (two and one, respectively). Per-fold
+standard deviation is comparable to or slightly above supervised
+(0.084 vs.\ 0.077 on left-vs-right; 0.099 vs.\ 0.072 on rest-vs-activity).
+SSL pretraining at this scale therefore neither reduces per-fold variance
+nor eliminates below-chance subjects ; its advantage over supervised
+training is reuse across tasks (\mbox{%DIFAUXCMD
+\cref{sec:results:supervised}}\hskip0pt%DIFAUXCMD
+) , not
+per-subject robustness.
+}%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\setcounter{figure}{2}
+\begin{figure}[t]
+  \centering
+  \DIFdelincludegraphics[width=\columnwidth]{figures/per_fold_original.png}
+  \caption{\DIFdelFL{Per-subject LOSO accuracy of the clean \texttt{encoder\_mean}
+  checkpoint on the two EEGMMIDB binary tasks (left: left-vs-right MI;
+  right: rest-vs-activity), pretrained vs.\ random-init, with chance and
+  mean reference lines.}}
+  \label{fig:perfold}
+\end{figure}%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\subsection{\DIFdel{Supervised comparison}}
+%DIFAUXCMD
+\addtocounter{subsection}{-1}%DIFAUXCMD
+\label{sec:results:supervised}
+%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{To anchor the SSL$+$probe results against an end-to-end alternative,
+we trained the same encoder architecture from scratch with a linear
+classification head on each LOSO fold (cross-entropy, 500 steps, batch
+16, AdamW at $5{\times}10^{-4}$). Both pipelines use the
+identical 1.08\,M-parameter encoder.
+}%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\setcounter{table}{4}
+\begin{table}[t]
+\caption{\DIFdelFL{SSL$+$linear probe (\texttt{encoder\_mean}) vs.\
+supervised-from-scratch on EEGMMIDB, LOSO across 20 held-out subjects,
+accuracy$\,\pm\,$std / AUC. $\Delta$ is the SSL$-$supervised accuracy
+gap; \textsuperscript{$\dagger$} marks $q<0.05$ (paired permutation,
+BH-corrected).}}
+\label{tab:supervised}
+\centering
+\small
+\begin{tabular}{l c c c}
+\toprule
+ \DIFdelFL{Task} & \DIFdelFL{Supervised} & \DIFdelFL{SSL$+$probe} & \DIFdelFL{$\Delta$ (pp)}  \\
+\midrule
+ \DIFdelFL{left vs.\ right} & \DIFdelFL{0.623\,$\pm$\,0.077 / 0.707} & \DIFdelFL{0.621\,$\pm$\,0.084 / 0.690} & \DIFdelFL{$-0.2$}  \\
+ \DIFdelFL{rest vs.\ activity} & \DIFdelFL{0.601\,$\pm$\,0.072 / 0.663} & \DIFdelFL{0.686\,$\pm$\,0.099 / 0.751} & \DIFdelFL{$+8.4$\textsuperscript{$\dagger$}}  \\
+\bottomrule
+\end{tabular}
+\end{table}%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{SSL$+$probe ties supervised-from-scratch on left-vs-right MI ($-0.2$\,pp;
+not significant, $p{=}0.97$) and significantly exceeds it on rest-vs-activity ($+8.4$\,pp; $p{<}10^{-3}$, $q{=}4\times10^{-4}$). The
+per-fold standard deviation and below-chance counts are comparable across
+the two pipelines (\mbox{%DIFAUXCMD
+\cref{sec:results:perfold}}\hskip0pt%DIFAUXCMD
+), so the value of SSL here is
+not lower variance but reuse: a single pretrained encoder serves both
+downstream tasks (and any future task) at sub-second per-task probing cost, whereas the supervised baseline retrains the full network per task. }%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{Compute economy makes the comparison even sharper. The supervised
+pipeline retrains the full network per LOSO fold and per task: $20$
+folds $\times 2$ tasks $= 40$ training runs at $\sim$45 seconds each on
+the M1. The SSL pipeline pretrains once (10 minutes on the RTX 5090),
+extracts features once per task ($<$10 seconds), then fits
+}\texttt{\DIFdel{LogisticRegression}} %DIFAUXCMD
+\DIFdel{per fold (sub-second). The pretrained
+encoder is reused across both downstream tasks; the supervised model is not }\DIFdelend \DIFaddbegin \DIFadd{Masked-reconstruction initialization has larger negative effects: $-0.10637$ AUC on left--right (SD 0.08625; 3/20 subjects higher) and $-0.12939$ on rest--activity (SD 0.06016; 0/20 higher). Matched SIGReg-minus-masked fine-tuning differences are $+0.12346$ and $+0.11155$, respectively. \mbox{%DIFAUXCMD
+\Cref{tab:paired} }\hskip0pt%DIFAUXCMD
+reports the subject-level contrasts, and \mbox{%DIFAUXCMD
+\cref{fig:paired_effects} }\hskip0pt%DIFAUXCMD
+shows their distributions alongside the separate pretraining-seed means. The historical RTX checkpoint is retained as a separate reference and yields initialization differences of $+0.02381$ and $-0.02332$; it is not pooled with the same-host seed-42 bridge as an independent replication}\DIFaddend .
+
+
+
+\DIFdelbegin \subsection{\DIFdel{Statistical significance}}
+%DIFAUXCMD
+\addtocounter{subsection}{-1}%DIFAUXCMD
+\label{sec:results:significance}
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \setcounter{table}{2}
+\begin{table*}[t]
+\caption{\DIFaddFL{Paired subject-level AUC contrasts after pretraining-seed averaging within subject. SD, median, and range summarize 20 subject differences; ``higher'' counts positive differences. No confirmatory $p$-values are assigned to these retrospective contrasts.}}
+\label{tab:paired}
+\centering
+\scriptsize
+\begin{tabular}{l l l c c c c c}
+\toprule
+ \DIFaddFL{Adaptation} & \DIFaddFL{Contrast} & \DIFaddFL{Task} & \DIFaddFL{Mean $\Delta$AUC} & \DIFaddFL{SD} & \DIFaddFL{Median} & \DIFaddFL{Range} & \DIFaddFL{Higher}  \\
+\midrule
+ \DIFaddFL{Frozen} & \DIFaddFL{SIGReg $-$ random} & \DIFaddFL{Left--right} & \DIFaddFL{$+0.13149$} & \DIFaddFL{0.07735} & \DIFaddFL{$+0.12269$} & \DIFaddFL{$[+0.01376,+0.28235]$} & \DIFaddFL{20/20}  \\
+  &  & \DIFaddFL{Rest--activity} & \DIFaddFL{$+0.14679$} & \DIFaddFL{0.08347} & \DIFaddFL{$+0.14935$} & \DIFaddFL{$[-0.04467,+0.27835]$} & \DIFaddFL{19/20}  \\
+ \DIFaddFL{Frozen} & \DIFaddFL{Masked $-$ random} & \DIFaddFL{Left--right} & \DIFaddFL{$+0.00061$} & \DIFaddFL{0.05897} & \DIFaddFL{$-0.01162$} & \DIFaddFL{$[-0.10329,+0.11884]$} & \DIFaddFL{8/20}  \\
+  &  & \DIFaddFL{Rest--activity} & \DIFaddFL{$-0.10514$} & \DIFaddFL{0.09030} & \DIFaddFL{$-0.11042$} & \DIFaddFL{$[-0.26492,+0.03269]$} & \DIFaddFL{3/20}  \\
+ \DIFaddFL{Frozen} & \DIFaddFL{SIGReg $-$ masked} & \DIFaddFL{Left--right} & \DIFaddFL{$+0.13089$} & \DIFaddFL{0.09835} & \DIFaddFL{$+0.13241$} & \DIFaddFL{$[-0.06456,+0.30105]$} & \DIFaddFL{18/20}  \\
+  &  & \DIFaddFL{Rest--activity} & \DIFaddFL{$+0.25193$} & \DIFaddFL{0.14255} & \DIFaddFL{$+0.26370$} & \DIFaddFL{$[-0.07737,+0.48642]$} & \DIFaddFL{19/20}  \\
+ \DIFaddFL{Fine-tuned} & \DIFaddFL{SIGReg $-$ random} & \DIFaddFL{Left--right} & \DIFaddFL{$+0.01710$} & \DIFaddFL{0.04187} & \DIFaddFL{$+0.00801$} & \DIFaddFL{$[-0.05423,+0.10233]$} & \DIFaddFL{12/20}  \\
+  &  & \DIFaddFL{Rest--activity} & \DIFaddFL{$-0.01783$} & \DIFaddFL{0.04278} & \DIFaddFL{$-0.02005$} & \DIFaddFL{$[-0.10831,+0.08768]$} & \DIFaddFL{8/20}  \\
+ \DIFaddFL{Fine-tuned} & \DIFaddFL{Masked $-$ random} & \DIFaddFL{Left--right} & \DIFaddFL{$-0.10637$} & \DIFaddFL{0.08625} & \DIFaddFL{$-0.10791$} & \DIFaddFL{$[-0.25011,+0.04150]$} & \DIFaddFL{3/20}  \\
+  &  & \DIFaddFL{Rest--activity} & \DIFaddFL{$-0.12939$} & \DIFaddFL{0.06016} & \DIFaddFL{$-0.13410$} & \DIFaddFL{$[-0.26508,-0.03018]$} & \DIFaddFL{0/20}  \\
+ \DIFaddFL{Fine-tuned} & \DIFaddFL{SIGReg $-$ masked} & \DIFaddFL{Left--right} & \DIFaddFL{$+0.12346$} & \DIFaddFL{0.09614} & \DIFaddFL{$+0.13179$} & \DIFaddFL{$[-0.05666,+0.29886]$} & \DIFaddFL{17/20}  \\
+  &  & \DIFaddFL{Rest--activity} & \DIFaddFL{$+0.11155$} & \DIFaddFL{0.07409} & \DIFaddFL{$+0.11429$} & \DIFaddFL{$[-0.05844,+0.25185]$} & \DIFaddFL{19/20}  \\
+\bottomrule
+\end{tabular}
+\end{table*}\DIFaddend 
+
+
+
+
+
+\DIFdelbegin \DIFdel{Because per-fold standard deviations are large relative to several reported
+gaps, we test each headline difference for significance across the LOSO
+folds rather than relying on mean differences alone. For each comparison we
+compute the mean paired difference, a 95\,\% percentile bootstrap confidence
+interval (10}%DIFDELCMD < {%%%
+\DIFdel{,}%DIFDELCMD < }%%%
+\DIFdel{000 resamples), an exact paired sign-flip permutation
+$p$-value (full $2^{n}$ enumeration at $n{=}20$ folds), a Wilcoxon
+signed-rank $p$-value (normal approximation with tie and continuity
+correction) as a rank-based cross-check, and Cohen's $d_z$ effect size. Across the family of accuracy comparisons we control the false-discovery
+rate with the Benjamini--Hochberg procedure. The full procedure is implemented dependency-free in }\texttt{\DIFdel{scripts/12\_significance.py}} %DIFAUXCMD
+\DIFdel{(with a
+correctness self-test) and the table below is generated automatically from
+the per-fold outputs. After correction, both }\texttt{\DIFdel{encoder\_mean}} %DIFAUXCMD
+\DIFdel{gaps over random remain
+strongly significant ($q{=}0.001$ on left-vs-right MI; $q{=}1.5\times
+10^{-5}$ on rest-vs-activity). The }\texttt{\DIFdel{predictor\_mean}} %DIFAUXCMD
+\DIFdel{and
+}\texttt{\DIFdel{both\_mean}} %DIFAUXCMD
+\DIFdel{gaps on left-vs-right MI do }\emph{\DIFdel{not}} %DIFAUXCMD
+\DIFdel{survive
+correction ($q{>}0.8$), confirming that the apparent advantage of the
+predictor-derived sources was a function of the (now-removed) subject
+leakage rather than a robust effect.
+}\DIFdelend \DIFaddbegin \setcounter{figure}{1}
+\begin{figure*}[t]
+\centering
+\DIFaddincludegraphics[width=0.99\textwidth]{figures/paired_effects.pdf}
+\caption{\DIFaddFL{Paired subject-level AUC effects for frozen probing and fine-tuning. Points are the 20 outer-subject differences after averaging pretraining seeds 42/4201/4202 within subject. Diamonds and bars show mean $\pm$ sample SD across subjects; crosses show the three pretraining-seed means. Random controls average seeds 1001--1005 for frozen probes and downstream final seeds 3001--3003 for fine-tuning before pretraining-seed aggregation. Positive values favour the first method in each contrast. All summaries are descriptive; the bars are not inferential intervals.}}
+\label{fig:paired_effects}
+\end{figure*}\DIFaddend 
+
+
+
+%DIF <  Auto-generated by scripts/12_significance.py
+\DIFdelbegin %DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\setcounter{table}{5}
+\begin{table*}[t]
+\caption{\DIFdelFL{Paired significance of the headline gaps (LOSO folds). $\Delta$ is mean paired difference in accuracy (pp); CI is a 95\% percentile bootstrap; $p$ is an exact paired sign-flip permutation test; $q$ is the Benjamini--Hochberg FDR-adjusted value across the accuracy family; $d_z$ is the paired effect size.}}
+\label{tab:significance}
+\centering\small
+\begin{tabular}{l l l c c c c}
+\toprule
+ \DIFdelFL{Comparison} & \DIFdelFL{Task} & \DIFdelFL{Source} & \DIFdelFL{$\Delta$ (pp)} & \DIFdelFL{95\% CI (pp)} & \DIFdelFL{$p$ / $q$} & \DIFdelFL{$d_z$}  \\
+\midrule
+ \DIFdelFL{Pre $-$ Rand} & \DIFdelFL{L-vs-R MI} & \DIFdelFL{both} & \DIFdelFL{+0.9} & \DIFdelFL{[-2.9, +4.4]} & \DIFdelFL{0.690 / 0.808} & \DIFdelFL{+0.10}  \\
+ \DIFdelFL{Pre $-$ Rand} & \DIFdelFL{L-vs-R MI} & \DIFdelFL{enc} & \DIFdelFL{+10.9} & \DIFdelFL{[+6.2, +16.0]} & \DIFdelFL{0.000 / 0.001} & \DIFdelFL{+0.94}  \\
+ \DIFdelFL{Pre $-$ Rand} & \DIFdelFL{L-vs-R MI} & \DIFdelFL{pred} & \DIFdelFL{+1.0} & \DIFdelFL{[-3.7, +5.1]} & \DIFdelFL{0.707 / 0.808} & \DIFdelFL{+0.10}  \\
+ \DIFdelFL{Pre $-$ Rand} & \DIFdelFL{rest-vs-act} & \DIFdelFL{both} & \DIFdelFL{+4.2} & \DIFdelFL{[+1.3, +6.9]} & \DIFdelFL{0.014 / 0.022} & \DIFdelFL{+0.63}  \\
+ \DIFdelFL{Pre $-$ Rand} & \DIFdelFL{rest-vs-act} & \DIFdelFL{enc} & \DIFdelFL{+11.7} & \DIFdelFL{[+9.1, +14.6]} & \DIFdelFL{0.000 / 0.000} & \DIFdelFL{+1.81}  \\
+ \DIFdelFL{Pre $-$ Rand} & \DIFdelFL{rest-vs-act} & \DIFdelFL{pred} & \DIFdelFL{+5.4} & \DIFdelFL{[+2.9, +7.8]} & \DIFdelFL{0.001 / 0.002} & \DIFdelFL{+0.95}  \\
+\midrule
+ \DIFdelFL{SSL $-$ Sup} & \DIFdelFL{L-vs-R MI} & \DIFdelFL{enc} & \DIFdelFL{-0.2} & \DIFdelFL{[-5.0, +4.7]} & \DIFdelFL{0.965 / 0.965} & \DIFdelFL{-0.02}  \\
+ \DIFdelFL{SSL $-$ Sup} & \DIFdelFL{rest-vs-act} & \DIFdelFL{enc} & \DIFdelFL{+8.4} & \DIFdelFL{[+5.3, +11.8]} & \DIFdelFL{0.000 / 0.000} & \DIFdelFL{+1.10}  \\
+\bottomrule
+\end{tabular}
+\end{table*}\DIFdelend \DIFaddbegin \DIFadd{Taken together, the results reject a uniform narrative in either direction. SIGReg is beneficial under frozen probing and better than the matched masked objective in these experiments, but its fine-tuning effect is modest and task dependent. Masked reconstruction is frequently harmful relative to random initialization. Three seeds per objective quantify limited upstream variability; they do not establish population-level significance or general algorithmic rankings.
+}\DIFaddend 
+
+
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{\DIFdelbegin \DIFdel{The simplest feature source is the most robust}\DIFdelend\ \DIFaddbegin \DIFadd{Pretraining value depends on objective and downstream comparison}\DIFaddend }
+\DIFdelbegin \label{sec:disc:predictor}
+%DIFDELCMD < %%%
+\DIFdelend 
+
+\DIFdelbegin \DIFdel{A methodological lesson emerges from the leakage-free evaluation. Mean-pooled per-patch encoder embeddings (}\texttt{\DIFdel{encoder\_mean}}%DIFAUXCMD
+\DIFdel{)---the
+simplest feature source, with no temporal context---deliver the largest and
+only consistently significant pretraining benefit on both tasks ($+10.9$ and $+11.7$\,pp over random ; $q<0.002$). The predictor-derived
+sources (}\texttt{\DIFdel{predictor\_mean}}%DIFAUXCMD
+\DIFdel{, }\texttt{\DIFdel{both\_mean}}%DIFAUXCMD
+\DIFdel{) appeared stronger in
+an earlier configuration that did not strictly hold the evaluation subjects
+out of pretraining; under the corrected disjoint split their advantage on left-vs-right MI vanishes (gaps of $+1.0$ and $+0.9$\,pp, both non-significant). We attribute the inflation to subject-level information
+leaking through the causal predictor's temporal aggregation: when the same
+subjects appear in pretraining and evaluation, the predictor can encode
+subject-specific temporal regularities that the linear probe then exploits.
+The lesson generalizes beyond our setup---for cross-subject EEG evaluation, feature sources that aggregate temporal context warrant particular scrutiny
+for subject leakage, and a strictly held-out split is essential before
+attributing downstream gains to the pretraining objective.
+The plain encoder
+mean-pool, by contrast, is both the strongest and the most trustworthy
+source, consistent with the design philosophy of
+LeWorldModel~\mbox{%DIFAUXCMD
+\cite{lewm2026}}\hskip0pt%DIFAUXCMD
+, which positions the predictor as a
+training-time helper rather than the deliberate downstream representation }\DIFdelend \DIFaddbegin \DIFadd{The experiments answer different questions. Frozen SIGReg-versus-random probes show that these checkpoints contain more useful information for the evaluated tasks than architecture-matched random encoders under the same linear-probe protocol. The matched masked-reconstruction control shows that this benefit is not produced by self-supervision alone: masked features are nearly identical to random features on left--right and substantially worse on rest--activity. Direct SIGReg-minus-masked contrasts favour SIGReg for most subjects under both frozen probing and fine-tuning. This supports an objective-specific finding for the present architecture, corpus, and optimization settings, not a general ranking of SSL families.
+}
+
+\DIFadd{The public CBraMod comparator adds an external-corpus reference point. Frozen SIGReg has higher mean AUC on both tasks, whereas masked reconstruction has lower mean AUC. However, CBraMod differs in architecture, parameter count, pretraining corpus, preprocessing, and compute. The comparison therefore addresses public-model performance under a common downstream probe, not the isolated value of SIGReg or a compute-matched algorithmic advantage.
+}
+
+\DIFadd{Neither frozen result establishes superiority over supervised learning. Random-initialized supervised JEPA, EEGNet, and ShallowConvNet outperform both frozen objectives on both tasks under inner-only learning-rate selection and early stopping. The initialization control further separates downstream pretraining value from the frozen-versus-end-to-end fitting difference. SIGReg initialization gives a modest positive average left--right AUC difference but a negative rest--activity difference, and one left--right pretraining-seed mean is negative. Masked-reconstruction initialization is consistently harmful on average. These mixed findings are compatible with the broad SSL literature's emphasis on evaluating representation quality, objective choice, and adaptation procedure~\mbox{%DIFAUXCMD
+\cite{banville2021,brookshire2024}}\hskip0pt%DIFAUXCMD
+}\DIFaddend .
+
+\subsection{\DIFdelbegin \DIFdel{On-device deployment economics}\DIFdelend\ \DIFaddbegin \DIFadd{Pretraining-seed variability changes the strength of the conclusion}\DIFaddend }
+
+\DIFdelbegin \DIFdel{A 2.86\,M-parameter model occupies $\sim$12\,MB in float32 }\DIFdelend \DIFaddbegin \DIFadd{Three same-host seeds per objective reveal variability that a single checkpoint could not quantify. For frozen SIGReg, the SD of the three pretraining-seed mean AUCs is 0.01291 on left--right and 0.00435 on rest--activity. For fine-tuned SIGReg, the corresponding values are 0.02195 }\DIFaddend and \DIFdelbegin \DIFdel{$\sim$3\,MB at INT4. Inference on an Apple M1 MPS device at our default
+4-second window takes well under 50\,ms per inference call. Both the parameter footprint and }\DIFdelend \DIFaddbegin \DIFadd{0.00940. More importantly, the left--right SIGReg initialization effect has seed-mean differences of $+0.04093$, $-0.00230$, and $+0.01267$. The direction reported for one checkpoint therefore need not hold for every upstream run. We retain subject-level effects after averaging pretraining seeds within subject and report seed-mean dispersion separately; random-encoder and downstream final seeds are not substituted for this upstream replication.
+}
+
+\subsection{\DIFadd{Compactness is not a deployment result}}
+
+\DIFadd{Only the 1.08-million-parameter encoder is required for encoder-mean inference; the 1.78-million-parameter predictor is a SIGReg pretraining component and }\DIFaddend the \DIFdelbegin \DIFdel{latency are compatible with on-device
+deployment on the current generation of consumer EEG hardware (Muse 2, OpenBCI Cyton, Neurosity Crown, and Smartbuds-class earbud-format
+devices). The complete pretraining$+$probe pipeline runs in under 15
+minutes on a single consumer GPU at a total compute cost we estimate at
+under \$1 per runon commodity cloud GPU, making this recipe directly
+accessible to individual research labs and small startups.
+The
+compute differential against concurrent work---Laya pretrains for $\sim$$16\times$ more sample-views on two L40S GPUs~\mbox{%DIFAUXCMD
+\cite{laya2026}}\hskip0pt%DIFAUXCMD
+---is
+real but the operating regimes are complementary rather than
+substitutable: foundation-scale pretraining buys cross-dataset
+generalization across many corpora, and compact pretraining buys
+single-corpus in-distribution accuracyat a budget realistic for
+applied research and edge deployment }\DIFdelend \DIFaddbegin \DIFadd{masked-reconstruction decoder is likewise discarded. End-to-end classifiers discard both pretraining-only components. This distinction reduces the downstream model relative to the complete pretraining system, but parameter count alone does not establish deployability. We report no MACs, embedded latency, peak memory, energy, quantized accuracy, or wearable-channel evaluation. Accordingly, the manuscript makes no edge-readiness claim and does not compare its results with embedded decoders such as EEG-TCNet on deployment grounds~\mbox{%DIFAUXCMD
+\cite{ingolfsson2020eegtcnet}}\hskip0pt%DIFAUXCMD
+}\DIFaddend .
+
+\subsection{Limitations}
+\DIFaddbegin \label{sec:discussion:limitations}
+\DIFaddend 
+
+\DIFdelbegin \DIFdel{We are upfront about four limitations }\DIFdelend \DIFaddbegin \DIFadd{Several limitations bound interpretation}\DIFaddend . First, \DIFdelbegin \DIFdel{absolute downstream
+accuracy on motor imagery ($\sim$66\,\% on left-vs-right MI)
+lags task-specific BCI methods such as FBCSP~\mbox{%DIFAUXCMD
+\cite{fbcsp2008} }\hskip0pt%DIFAUXCMD
+and
+EEGNet~\mbox{%DIFAUXCMD
+\cite{eegnet2018}}\hskip0pt%DIFAUXCMD
+, which reach $\sim$70--75\,\% under
+within-subject training on similar data with $<$5}%DIFDELCMD < {%%%
+\DIFdelend \DIFaddbegin \DIFadd{the study is retrospective. Subjects 1--20 were used in earlier development, and subjects 1--3 informed the historical $\lambda$ and projection-count pilot. Although these subjects are absent from final pretraining and every outer-test fit is nested, the cohort is not an untouched confirmatory test set. No new confirmatory significance claim is made.
+}
+
+\DIFadd{Second, three pretraining seeds per objective provide only limited upstream replication. One inner-tuning seed, three learning rates, and a 300-step maximum still bound the downstream search. Early stopping selects fold-specific budgets but does not prove the grid or schedule optimal. Upstream pretraining compute is additional and is not compute matched to random initialization. The historical RTX checkpoint also comes from a different device/software execution and remains separate from the same-host seed-42 bridge.
+}
+
+\DIFadd{Third, the comparison covers one corpus, 64 channels, two binary tasks, one matched alternative SSL objective, and one public pretrained comparator. The public comparison is not architecture-}\DIFaddend , \DIFdelbegin %DIFDELCMD < }%%%
+\DIFdel{000 parameters. Our
+SSL$+$linear-probe pipeline trades absolute accuracy for cross-task
+reusability and edge deployability; we do not claim superiority over
+specialized supervised classifiers on a single task.
+Second}\DIFdelend \DIFaddbegin \DIFadd{parameter-}\DIFaddend , \DIFdelbegin \DIFdel{we pretrain
+on a single corpus (EEGMMIDB); our capacity comparison spans three seeds
+but a single larger width, so the modest advantage of the larger model is seed-stable yet should not be read as a scaling law; our recipe
+itself has not been validated against the multi-corpus regime that
+foundation models such as LaBraM~\mbox{%DIFAUXCMD
+\cite{labram2024}}\hskip0pt%DIFAUXCMD
+,
+EEGPT~\mbox{%DIFAUXCMD
+\cite{eegpt2024}}\hskip0pt%DIFAUXCMD
+, NeuroLM~\mbox{%DIFAUXCMD
+\cite{neurolm2025}}\hskip0pt%DIFAUXCMD
+, and Laya~\mbox{%DIFAUXCMD
+\cite{laya2026} }\hskip0pt%DIFAUXCMD
+address; we frame the small-corpus regime as
+complementary rather than as a replacement.
+Third, we evaluate two datasets (EEGMMIDB and }\DIFdelend \DIFaddbegin \DIFadd{compute-, or preprocessing-matched. The full }\DIFaddend BCI-IV-2a \DIFdelbegin \DIFdel{). Clinical tasks (sleep staging, seizure detection, abnormal-EEG detection) on which Laya~\mbox{%DIFAUXCMD
+\cite{laya2026}
+}\hskip0pt%DIFAUXCMD
+reports competitive results are not addressed by our recipe.
+Fourth, our
+}\DIFdelend \DIFaddbegin \DIFadd{compliance gate was not completed, so }\DIFaddend cross-dataset \DIFdelbegin \DIFdel{transfer experiment covers only the case in which the
+downstream channel set is a subset of the pretraining channel set;
+transfer to disjoint channel layouts requires the alternative approach
+of Laya's Dynamic Channel Mixer~\mbox{%DIFAUXCMD
+\cite[Sec.~3.3]{laya2026}}\hskip0pt%DIFAUXCMD
+. }\DIFdelend \DIFaddbegin \DIFadd{transfer and channel-padding recommendations remain unevaluated scope reductions. The experiments do not establish scaling behaviour, clinical utility, or general algorithmic rankings. Cross-study within-subject and multi-class scores are not directly comparable with these cross-subject binary results.
+}
+
+\DIFadd{Fourth, no artifact rejection, ocular/muscular control, spectral/topographic analysis, or band-limited sensitivity experiment was added. Rest--activity especially may reflect cue-evoked or non-neural differences and should not be interpreted as a pure motor-imagery result. Finally, outer LOSO training folds are dependent, and subject-level descriptive summaries do not by themselves provide population-level confirmatory inference.
+}\DIFaddend 
+
+\subsection{Future work}
+
+\DIFdelbegin \DIFdel{Three directions are immediate. First, our isolation run shows the Cram\'er--Wold projection count $M$ must scale with embedding dimension
+(\mbox{%DIFAUXCMD
+\cref{sec:results:capacity}}\hskip0pt%DIFAUXCMD
+); a fuller capacity/SIGReg-projection sweep
+(varying width and $M$ jointly across several widths) would pin down the
+exact scaling ruleand map how far the accuracy/size frontier extends. Combined with scaling to TUH-EEG ($\sim$1}%DIFDELCMD < {%%%
+\DIFdel{,}%DIFDELCMD < }%%%
+\DIFdel{000$\times$ more data), this
+}\DIFdelend \DIFaddbegin \DIFadd{A confirmatory follow-up should freeze the model, objective, feature source, adaptation rule, and analysis before evaluating an untouched cohort. More independently pretrained checkpoints are needed to characterize the observed upstream variability. Broader matched SSL objectives and public models }\DIFaddend would test whether \DIFdelbegin \DIFdel{larger compact models keep paying off while preserving
+edge-deployability. Second, multi-corpus
+pretraining---mixing EEGMMIDB and BCI-IV-2a in the pretraining batch, together with the channel-padded transfer trick---may resolve the
+between-dataset performance gap we observed under channel-matched
+re-pretraining. Third, quantization-aware training for INT4 or INT8
+deployment on microcontroller-class hardware would close the
+on-device-deployment story end-to-end; per-fold variance suggests
+per-subject test-time adaptation (e.g., through TTT layers) could
+further stabilize cross-subject performance. The most interesting
+methodological extension---combining SIGReg's distribution-matching
+view with an ICA-style latent-source factorization of the
+embedding---is the subject of a forthcoming paper}\DIFdelend \DIFaddbegin \DIFadd{the SIGReg-versus-masked contrast persists across architectures and training regimes. A complete cross-dataset gate requires absolute scores, independent random controls, nested tuning, matched channel protocols, multiple seeds, and compute accounting. Artifact-aware and band-limited controls are needed before physiological interpretation. Embedded claims should be resumed only after measuring MACs, peak memory, latency, energy, and quantized accuracy on a representative target with a compatible channel montage}\DIFaddend .
+
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We \DIFdelbegin \DIFdel{presented EEG-LeJEPA, a 2.86\,M-parameter SIGReg-pretrained EEG
+encoder runnable on a single consumer GPU in 10 minutes. The model
+achieves 68.6\,\% / 0.751 AUC on EEGMMIDB rest-vs-activity and 62.1\,\% /
+0.690 AUC on left-vs-right motor imagery (encoder mean-pool features) via
+linear probe under leave-one-subject-out evaluation with subjects~1--20
+strictly held out of pretraining ; both gains over a }\DIFdelend \DIFaddbegin \DIFadd{retrospectively evaluated three SIGReg and three matched masked-reconstruction checkpoints with subject-disjoint pretraining, nested downstream tuning, and matched controls on two EEGMMIDB tasks. Frozen SIGReg features outperformed random and masked-reconstruction features in mean AUC, while all evaluated }\DIFaddend random-initialized \DIFdelbegin \DIFdel{identical architecture are statistically significant ($+11.7$ }\DIFdelend \DIFaddbegin \DIFadd{end-to-end supervised baselines outperformed both frozen objectives. SIGReg initialization increased average left--right AUC by 0.01710 yet decreased rest--activity AUC by 0.01783, with additional variation across pretraining seeds. Masked-reconstruction initialization reduced AUC on both tasks. Public CBraMod provided an external-corpus reference but not a matched algorithmic control. The supported conclusion is therefore deliberately narrow: downstream pretraining effects depend on the objective, task, adaptation procedure, }\DIFaddend and \DIFdelbegin \DIFdel{$+10.9$\,pp; $q<0.002$). We characterized the compact-scale regime across six (data,
+compute) operating points under a leakage-free split, observing a
+best-source AUC plateau near 0.76 that a 2.4$\times$ larger model modestly
+exceeds (so the compact model is an accuracy/size trade-off for edge
+deployment, not a capacity-optimal point), validated the SIGReg
+anti-collapse mechanism via an explicit
+$\lambda$ ablation including the $\lambda{=}0$ collapse-to-exactly-chance
+demonstration, established a counterintuitive cross-dataset transfer
+finding (channel-padded $>$ channel-matched), and showed that the SSL$+$linear
+probe ties supervised-from-scratch training of the same architecture on
+left-vs-right MI ($-0.2$\,pp, n.s.) and significantly exceeds it on rest-vs-activity ($+8.4$\,pp, $p<0.001$), with one frozen encoder serving
+both downstream tasks. Together these results
+argue that compact single-GPU SSL pretraining at the right scale produces
+useful, edge-deployable EEG representations, complementing the
+foundation-scale recipe of concurrent work~\mbox{%DIFAUXCMD
+\cite{laya2026} }\hskip0pt%DIFAUXCMD
+along the
+in-distribution single-corpus axis}\DIFdelend \DIFaddbegin \DIFadd{upstream seed. Confirmatory evaluation on untouched subjects and datasets, broader replication, artifact-specific controls, and direct deployment measurements remain necessary before wider claims can be made}\DIFaddend .
+
+
+\section*{Acknowledgements}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+\section*{Data availability}
+
+\DIFdelbegin \DIFdel{All datasets used in this study are publicly available: the }\DIFdelend \DIFaddbegin \DIFadd{The }\DIFaddend PhysioNet EEG Motor Movement/Imagery Database (EEGMMIDB) \DIFdelbegin \DIFdel{and the BCI Competition~IV Dataset~2a}\DIFdelend \DIFaddbegin \DIFadd{is publicly available}\DIFaddend . Code, configurations, \DIFdelbegin \DIFdel{trained }\DIFdelend \DIFaddbegin \DIFadd{evaluated }\DIFaddend checkpoints, and per-fold outputs are released at \url{https://github.com/lifeinpassion/eeg-lejepa}.
+
+\section*{Author contributions}
+\textbf{Ping Liang:} Software, Investigation, Formal Analysis, Data Curation, Visualization, Writing -- Original Draft Preparation. \textbf{Anton Louise P.
+De Ocampo:} Conceptualization, Methodology, Supervision, Project Administration, Writing -- Review and Editing. All authors have read and
+agreed to the published version of the manuscript.
+\section*{Conflict of interest}
+The authors declare no conflicts of interest.
+\section*{Ethics statement}
+
+The research adhered to all applicable laws and ethics standards. This study used only \DIFaddbegin \DIFadd{the }\DIFaddend publicly available, de-identified \DIFdelbegin \DIFdel{datasets (the }\DIFdelend PhysioNet EEG Motor Movement/Imagery Database\DIFdelbegin \DIFdel{and the BCI Competition~IV Dataset~2a)}\DIFdelend ; no new data were collected from human participants, and therefore no ethics committee approval or informed consent was required.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+\section*{Biographies}
+\noindent
+\begin{tabular}{@{}p{2.8cm}@{\hspace{0.2cm}}p{\dimexpr\textwidth-3.0cm\relax}@{}}
+  \IfFileExists{bio_liang.jpg}%
+    {\includegraphics[width=2.5cm]{bio_liang.jpg}}%
+    {\fbox{\parbox[c][3.2cm][c]{2.3cm}{\centering\small photo}}}
+  &
+  \textbf{Ping Liang} is currently pursuing Ph.D. in Electronics Engineering in the Department of Electronics Engineering at Batangas State University, Batangas City, Philippines. He is an IEEE Member. His research interests include self-supervised representation learning for biosignals, EEG-based brain--computer interfaces, and edge-deployable deep learning.
+  \\[10pt]
+  \IfFileExists{bio_deocampo.jpg}%
+    {\includegraphics[width=2.5cm]{bio_deocampo.jpg}}%
+    {\fbox{\parbox[c][3.2cm][c]{2.3cm}{\centering\small photo}}}
+  &
+  \textbf{Anton Louise P. De Ocampo} received the Ph.D. in Electronics and Communications Engineering degree from De La Salle University, Philippines in 2020. He is currently with the Department of Electronics Engineering, Batangas State University, Batangas City, Philippines. His research interests include machine learning for signal processing and estimation.
+\end{tabular}
+
+\end{document}

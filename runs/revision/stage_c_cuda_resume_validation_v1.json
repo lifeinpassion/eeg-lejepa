@@ -1,0 +1,69 @@
+{
+  "status": "passed",
+  "started_utc": "2026-12-21T06:17:41.695444+00:00",
+  "validation": "Real post-commit KeyboardInterrupt and CLI resume versus fresh uninterrupted four-step real-data controls on the same accelerator and code identity.",
+  "device": "cuda",
+  "objectives": {
+    "sigreg": {
+      "status": "passed",
+      "reference_dir": "/root/autodl-tmp/eeg_lejepa/runs/revision/stage_c_cuda_resume_smoke_v1_sigreg_control",
+      "resumed_dir": "/root/autodl-tmp/eeg_lejepa/runs/revision/stage_c_cuda_resume_smoke_v1_sigreg_resumed",
+      "interrupted_status": "interrupted",
+      "interrupted_completed_steps": 2,
+      "resume_count": 1,
+      "final_tensor_count": 72,
+      "training_checkpoint_tensor_count": 272,
+      "non_timing_log_rows_compared": 2,
+      "metadata_keys_compared": [
+        "protocol",
+        "analysis_role",
+        "objective",
+        "seed",
+        "subjects",
+        "runs",
+        "channel_subset",
+        "preprocessing",
+        "model_config",
+        "training_config",
+        "device",
+        "code_sha256",
+        "data_files",
+        "completed_steps",
+        "n_log_rows"
+      ],
+      "model_final_file_hashes_identical": false,
+      "differences": []
+    },
+    "masked_reconstruction": {
+      "status": "passed",
+      "reference_dir": "/root/autodl-tmp/eeg_lejepa/runs/revision/stage_c_cuda_resume_smoke_v1_masked_reconstruction_control",
+      "resumed_dir": "/root/autodl-tmp/eeg_lejepa/runs/revision/stage_c_cuda_resume_smoke_v1_masked_reconstruction_resumed",
+      "interrupted_status": "interrupted",
+      "interrupted_completed_steps": 2,
+      "resume_count": 1,
+      "final_tensor_count": 19,
+      "training_checkpoint_tensor_count": 77,
+      "non_timing_log_rows_compared": 2,
+      "metadata_keys_compared": [
+        "protocol",
+        "analysis_role",
+        "objective",
+        "seed",
+        "subjects",
+        "runs",
+        "channel_subset",
+        "preprocessing",
+        "model_config",
+        "training_config",
+        "device",
+        "code_sha256",
+        "data_files",
+        "completed_steps",
+        "n_log_rows"
+      ],
+      "model_final_file_hashes_identical": false,
+      "differences": []
+    }
+  },
+  "completed_utc": "2026-12-21T06:18:38.730360+00:00"
+}
